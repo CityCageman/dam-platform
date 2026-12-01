@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.spec.GCMParameterSpec;
+import java.security.SecureRandom;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -32,7 +34,10 @@ import java.util.Base64;
 public class CryptoService {
 
     private static final String RSA_TRANSFORMATION = "RSA/ECB/PKCS1Padding";
-    private static final String AES_TRANSFORMATION = "AES/ECB/PKCS5Padding";
+    private static final String AES_TRANSFORMATION = "AES/GCM/NoPadding";
+    private static final String LEGACY_AES_TRANSFORMATION = "AES/ECB/PKCS5Padding";
+    private static final String GCM_STORAGE_PREFIX = "ENC:GCM:";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     /** 存储密文前缀，用于区分加密存储与旧明文数据 */
     private static final String STORAGE_PREFIX = "ENC:";
@@ -44,7 +49,11 @@ public class CryptoService {
     /** 数据库存储加密用 AES 密钥 */
     private final SecretKeySpec aesKey;
 
-    public CryptoService(@Value("${dam.security.crypto.secret:dam-platform-crypto-secret-2026}") String secret) {
+    public CryptoService(@Value("${dam.security.crypto.secret:}") String secret) {
+        if (secret == null || secret.isBlank() || secret.startsWith("dam-platform-crypto")
+                || secret.startsWith("dam-dev-credential")) {
+            throw new IllegalStateException("必须配置非默认的 DAM_SECURITY_CRYPTO_SECRET");
+        }
         try {
             KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
             kpg.initialize(2048);
@@ -90,13 +99,18 @@ public class CryptoService {
     public String encryptStorage(String plain) {
         if (plain == null || plain.isEmpty()) return plain;
         try {
+            byte[] iv = new byte[12];
+            SECURE_RANDOM.nextBytes(iv);
             Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
-            cipher.init(Cipher.ENCRYPT_MODE, aesKey);
+            cipher.init(Cipher.ENCRYPT_MODE, aesKey, new GCMParameterSpec(128, iv));
             byte[] enc = cipher.doFinal(plain.getBytes(StandardCharsets.UTF_8));
-            return STORAGE_PREFIX + Base64.getEncoder().encodeToString(enc);
+            byte[] out = new byte[iv.length + enc.length];
+            System.arraycopy(iv, 0, out, 0, iv.length);
+            System.arraycopy(enc, 0, out, iv.length, enc.length);
+            return GCM_STORAGE_PREFIX + Base64.getEncoder().encodeToString(out);
         } catch (Exception e) {
-            log.error("AES 加密失败", e);
-            return plain;
+            log.error("AES-GCM 加密失败", e);
+            throw new BusinessException("凭据加密失败，请检查加密密钥配置");
         }
     }
 
@@ -108,13 +122,23 @@ public class CryptoService {
             return stored;
         }
         try {
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+            if (stored.startsWith(GCM_STORAGE_PREFIX)) {
+                byte[] all = Base64.getDecoder().decode(stored.substring(GCM_STORAGE_PREFIX.length()));
+                byte[] iv = Arrays.copyOfRange(all, 0, 12);
+                byte[] enc = Arrays.copyOfRange(all, 12, all.length);
+                Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+                cipher.init(Cipher.DECRYPT_MODE, aesKey, new GCMParameterSpec(128, iv));
+                return new String(cipher.doFinal(enc), StandardCharsets.UTF_8);
+            }
+            // 旧 ENC: AES-ECB 兼容
+            Cipher cipher = Cipher.getInstance(LEGACY_AES_TRANSFORMATION);
             cipher.init(Cipher.DECRYPT_MODE, aesKey);
             byte[] plain = cipher.doFinal(Base64.getDecoder().decode(stored.substring(STORAGE_PREFIX.length())));
             return new String(plain, StandardCharsets.UTF_8);
         } catch (Exception e) {
             log.error("AES 解密失败", e);
-            return stored;
+            throw new BusinessException("凭据解密失败，请检查加密密钥或历史数据");
         }
     }
+
 }

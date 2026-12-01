@@ -35,6 +35,18 @@ import java.util.List;
 @Slf4j
 public class ImportService {
 
+    private static final long MAX_UPLOAD_BYTES = 10L * 1024 * 1024;
+    private static final int MAX_IMPORT_ROWS = 10000;
+
+    private void validateFile(MultipartFile file) {
+        if (file == null || file.isEmpty()) throw new BusinessException("上传文件为空");
+        if (file.getSize() > MAX_UPLOAD_BYTES) throw new BusinessException("上传文件不能超过10MB");
+        String name = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase();
+        if (!(name.endsWith(".csv") || name.endsWith(".xlsx") || name.endsWith(".xls"))) {
+            throw new BusinessException("仅支持 CSV/XLS/XLSX 文件");
+        }
+    }
+
     /** 资产 Mapper */
     private final DamAssetMapper assetMapper;
 
@@ -53,6 +65,8 @@ public class ImportService {
      */
     @Transactional
     public List<String> importFromCsv(MultipartFile file, Long categoryId, String sourceSystem) {
+        validateFile(file);
+        validateFile(file);
         List<String> results = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
             String headerLine = reader.readLine(); // 跳过标题行
@@ -64,6 +78,7 @@ public class ImportService {
             // 逐行解析导入（单行失败不中断）
             while ((line = reader.readLine()) != null) {
                 lineNum++;
+                if (lineNum > MAX_IMPORT_ROWS) throw new BusinessException("导入行数不能超过" + MAX_IMPORT_ROWS);
                 String[] fields = parseCsvLine(line);
                 // 至少需要 资产名称/类型/描述 三列
                 if (fields.length < 3) {
@@ -104,11 +119,14 @@ public class ImportService {
      */
     @Transactional
     public List<String> importFromExcel(MultipartFile file, Long categoryId, String sourceSystem) {
+        validateFile(file);
+        validateFile(file);
         List<String> results = new ArrayList<>();
         try (Workbook workbook = new XSSFWorkbook(file.getInputStream())) {
             Sheet sheet = workbook.getSheetAt(0);
             // 从第2行（索引1）开始，跳过标题行
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+                if (i > MAX_IMPORT_ROWS) throw new BusinessException("导入行数不能超过" + MAX_IMPORT_ROWS);
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
                 try {
@@ -154,6 +172,7 @@ public class ImportService {
             int sortOrder = 0;
             while ((line = reader.readLine()) != null) {
                 lineNum++;
+                if (lineNum > MAX_IMPORT_ROWS) throw new BusinessException("导入行数不能超过" + MAX_IMPORT_ROWS);
                 String[] fields = parseCsvLine(line);
                 // 至少需要 字段名/别名/类型 三列
                 if (fields.length < 3) {
@@ -202,6 +221,7 @@ public class ImportService {
             Sheet sheet = workbook.getSheetAt(0);
             int sortOrder = 0;
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+                if (i > MAX_IMPORT_ROWS) throw new BusinessException("导入行数不能超过" + MAX_IMPORT_ROWS);
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
                 try {

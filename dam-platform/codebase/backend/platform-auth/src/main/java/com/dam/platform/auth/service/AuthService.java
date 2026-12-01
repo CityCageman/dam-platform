@@ -31,6 +31,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 认证服务
@@ -78,6 +79,12 @@ public class AuthService {
     /** 超级管理员通配权限 */
     private static final String WILDCARD_PERMISSION = "*";
 
+    /** 登录失败限流：同一用户名+IP 10 分钟内最多 5 次，锁定 15 分钟 */
+    private static final int MAX_LOGIN_FAILURES = 5;
+    private static final long LOGIN_FAILURE_WINDOW_MS = 10 * 60 * 1000L;
+    private static final long LOGIN_LOCK_MS = 15 * 60 * 1000L;
+    private static final Map<String, LoginAttempt> LOGIN_ATTEMPTS = new ConcurrentHashMap<>();
+
     /** 用户数据访问对象 */
     private final SysUserMapper userMapper;
 
@@ -104,22 +111,35 @@ public class AuthService {
      * @return 携带 token 与用户信息的成功结果
      */
     public Result<Map<String, Object>> login(LoginRequest req) {
+        // 只按用户名限流，避免伪造 X-Forwarded-For 绕过；IP 仍写入登录审计字段
+        String attemptKey = String.valueOf(req.getUsername()).toLowerCase(Locale.ROOT);
+        ensureLoginAllowed(attemptKey);
+
         // 按用户名查询用户记录
         SysUser user = userMapper.selectOne(
                 new LambdaQueryWrapper<SysUser>().eq(SysUser::getUsername, req.getUsername())
         );
         // 用户不存在：统一提示（避免暴露用户名是否存在）
         if (user == null) {
+            recordLoginFailure(attemptKey);
             throw new BusinessException("用户名或密码错误");
         }
         // 密码校验（BCrypt 哈希比对；前端传输为 RSA 密文，先解密再比对）
-        if (!BCrypt.checkpw(cryptoService.decryptPassword(req.getPassword()), user.getPassword())) {
-            throw new BusinessException("用户名或密码错误");
+        try {
+            if (!BCrypt.checkpw(cryptoService.decryptPassword(req.getPassword()), user.getPassword())) {
+                recordLoginFailure(attemptKey);
+                throw new BusinessException("用户名或密码错误");
+            }
+        } catch (BusinessException e) {
+            recordLoginFailure(attemptKey);
+            throw e;
         }
         // 账号状态校验：0-禁用
         if (user.getStatus() == 0) {
             throw new BusinessException("账号已被禁用");
         }
+
+        LOGIN_ATTEMPTS.remove(attemptKey);
 
         // 更新最后登录信息（时间+IP，写入 sys_user 真实列）
         user.setLastLoginAt(java.time.LocalDateTime.now());
@@ -143,6 +163,40 @@ public class AuthService {
         result.put("token", tokenInfo.getTokenValue());
         result.put("userInfo", userInfo);
         return Result.success(result);
+    }
+
+    private void ensureLoginAllowed(String key) {
+        LoginAttempt attempt = LOGIN_ATTEMPTS.get(key);
+        if (attempt == null) return;
+        long now = System.currentTimeMillis();
+        if (attempt.lockedUntil > now) {
+            throw new BusinessException(429, "登录失败次数过多，请稍后再试");
+        }
+        if (now - attempt.firstFailureAt > LOGIN_FAILURE_WINDOW_MS) {
+            LOGIN_ATTEMPTS.remove(key);
+        }
+    }
+
+    private void recordLoginFailure(String key) {
+        long now = System.currentTimeMillis();
+        LOGIN_ATTEMPTS.compute(key, (k, old) -> {
+            LoginAttempt attempt = old;
+            if (attempt == null || now - attempt.firstFailureAt > LOGIN_FAILURE_WINDOW_MS) {
+                attempt = new LoginAttempt();
+                attempt.firstFailureAt = now;
+            }
+            attempt.failures++;
+            if (attempt.failures >= MAX_LOGIN_FAILURES) {
+                attempt.lockedUntil = now + LOGIN_LOCK_MS;
+            }
+            return attempt;
+        });
+    }
+
+    private static final class LoginAttempt {
+        private int failures;
+        private long firstFailureAt;
+        private long lockedUntil;
     }
 
     /**

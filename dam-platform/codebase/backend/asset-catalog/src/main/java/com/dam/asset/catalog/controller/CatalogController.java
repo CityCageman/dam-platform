@@ -18,6 +18,8 @@ import com.dam.asset.metadata.service.VersionService;
 import com.dam.platform.common.exception.BusinessException;
 import com.dam.platform.common.vo.PageResult;
 import com.dam.platform.common.vo.Result;
+import cn.dev33.satoken.stp.StpUtil;
+import com.dam.platform.common.exception.BusinessException;
 import cn.hutool.core.util.StrUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -230,6 +232,7 @@ public class CatalogController {
     public Result<List<String>> importCsv(@RequestParam("file") MultipartFile file,
                                           @RequestParam(required = false) Long categoryId,
                                           @RequestParam(required = false) String sourceSystem) {
+        requireAdmin();
         return Result.success(importService.importFromCsv(file, categoryId, sourceSystem));
     }
 
@@ -240,6 +243,7 @@ public class CatalogController {
     public Result<List<String>> importExcel(@RequestParam("file") MultipartFile file,
                                             @RequestParam(required = false) Long categoryId,
                                             @RequestParam(required = false) String sourceSystem) {
+        requireAdmin();
         return Result.success(importService.importFromExcel(file, categoryId, sourceSystem));
     }
 
@@ -251,6 +255,7 @@ public class CatalogController {
      */
     @PostMapping("/assets/recalc-security")
     public Result<Map<String, Object>> recalculateSecurityLevels(@RequestBody(required = false) Map<String, Object> params) {
+        requireAdmin();
         if (params != null && params.containsKey("assetId")) {
             Long assetId = ((Number) params.get("assetId")).longValue();
             catalogService.calculateAssetSecurityLevel(assetId);
@@ -351,6 +356,7 @@ public class CatalogController {
      */
     @PostMapping("/discovery/scan")
     public Result<Map<String, Object>> scanDataSource(@RequestBody Map<String, Object> params) {
+        requireAdmin();
         @SuppressWarnings("unchecked")
         List<String> schemas = (List<String>) params.get("schemas");
         Number dataSourceId = (Number) params.get("dataSourceId");
@@ -374,6 +380,7 @@ public class CatalogController {
      */
     @PostMapping("/discovery/sync-fields")
     public Result<Map<String, Object>> syncTableFields(@RequestBody Map<String, Object> params) {
+        requireAdmin();
         Long dataSourceId = params.get("dataSourceId") != null
                 ? ((Number) params.get("dataSourceId")).longValue() : null;
         Long assetId = params.get("assetId") != null
@@ -391,6 +398,7 @@ public class CatalogController {
      */
     @PostMapping("/discovery/sync-fields/confirm")
     public Result<Void> confirmSyncFields(@RequestBody Map<String, Object> params) {
+        requireAdmin();
         Long assetId = params.get("assetId") != null
                 ? ((Number) params.get("assetId")).longValue() : null;
         @SuppressWarnings("unchecked")
@@ -407,6 +415,7 @@ public class CatalogController {
      */
     @PostMapping("/discovery/schemas")
     public Result<List<String>> listSchemas(@RequestBody Map<String, Object> params) {
+        requireAdmin();
         Number dataSourceId = (Number) params.get("dataSourceId");
         if (dataSourceId == null) {
             throw new BusinessException("请传 dataSourceId，数据源凭据由后端安全读取");
@@ -417,6 +426,7 @@ public class CatalogController {
 
     @PostMapping("/discovery/register")
     public Result<List<DamAsset>> batchRegister(@RequestBody Map<String, Object> params) {
+        requireAdmin();
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> tables = (List<Map<String, Object>>) params.get("tables");
         String sourceSystem = (String) params.get("sourceSystem");
@@ -732,5 +742,15 @@ public class CatalogController {
     public Result<Void> deleteDictData(@PathVariable Long id) {
         dictService.deleteDictData(id);
         return Result.success();
+    }
+
+    /** 数据源扫描、批量注册、导入和安全重算仅允许系统管理员。 */
+    private static void requireAdmin() {
+        StpUtil.checkLogin();
+        Object extra = StpUtil.getExtra("roles");
+        String roles = String.valueOf(extra == null ? "" : extra);
+        if (!(roles.contains("super_admin") || roles.contains("admin"))) {
+            throw new BusinessException(403, "仅系统管理员可执行该操作");
+        }
     }
 }

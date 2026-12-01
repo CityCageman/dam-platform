@@ -56,13 +56,6 @@
           </el-button>
         </el-form>
         <div class="login-foot">内网部署 · {{ brandName }} v1.0.0</div>
-        <div class="demo-accounts">
-          <div class="demo-title">演示账号（点击填充）</div>
-          <div class="demo-row" v-for="d in demoAccounts" :key="d.u" @click="fill(d)">
-            <span class="demo-role" :style="{ color: d.color, borderColor: d.color }">{{ d.role }}</span>
-            <span class="mono">{{ d.u }} / {{ d.p }}</span>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -85,18 +78,9 @@ const userStore = useUserStore()
 const formRef = ref()
 const loading = ref(false)
 
-const form = reactive({ username: 'admin', password: 'Dam@2026' })
+const form = reactive({ username: '', password: '' })
 
-const demoAccounts = [
-  { u: 'admin', p: 'Dam@2026', role: '系统管理员', color: '#F5222D' },
-  { u: 'governor', p: 'Dam@2026', role: '数据管家', color: '#FA8C16' },
-  { u: 'data_ops', p: 'Dam@2026', role: '数据运维', color: '#1677FF' }
-]
 
-function fill(d: any) {
-  form.username = d.u
-  form.password = d.p
-}
 
 const rules = {
   username: [{ required: true, message: '请输入用户名' }],

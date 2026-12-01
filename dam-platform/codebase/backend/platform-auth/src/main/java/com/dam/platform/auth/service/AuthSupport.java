@@ -37,7 +37,7 @@ import java.util.Set;
 public class AuthSupport {
 
     /** 允许访问系统配置的角色编码（兼容 super_admin、init-all 的 ADMIN 与初始化.sql 的 governor） */
-    private static final Set<String> ADMIN_ROLE_CODES = Set.of("super_admin", "admin", "governor");
+    private static final Set<String> ADMIN_ROLE_CODES = Set.of("super_admin", "admin");
 
     /** 用户数据访问对象 */
     private final SysUserMapper userMapper;

@@ -444,7 +444,7 @@ public class ReportService {
             }
         } catch (SQLException e) {
             log.warn("报表 SQL 执行失败: {}", e.getMessage());
-            throw new BusinessException("SQL 执行失败: " + e.getMessage());
+            throw new BusinessException("SQL 执行失败，请检查查询语句或联系数据管理员");
         }
     }
 
@@ -532,7 +532,7 @@ public class ReportService {
             }
         } catch (SQLException e) {
             log.warn("报表执行失败: {}", e.getMessage());
-            throw new BusinessException("报表执行失败: " + e.getMessage());
+            throw new BusinessException("报表执行失败，请检查参数或联系数据管理员");
         }
     }
 

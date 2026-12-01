@@ -61,8 +61,8 @@ public class CryptoService {
             byte[] plain = cipher.doFinal(Base64.getDecoder().decode(encrypted));
             return new String(plain, StandardCharsets.UTF_8);
         } catch (Exception e) {
-            log.warn("RSA 解密失败(可能为明文直传): {}", e.getMessage());
-            return encrypted;
+            log.warn("RSA 解密失败: {}", e.getMessage());
+            throw new com.dam.platform.common.exception.BusinessException("密码必须使用服务端公钥加密");
         }
     }
 }

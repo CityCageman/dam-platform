@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.spec.GCMParameterSpec;
+import java.security.SecureRandom;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
@@ -39,7 +41,10 @@ public class AccessCryptoService {
     private static final String RSA_TRANSFORMATION = "RSA/ECB/PKCS1Padding";
 
     /** AES 变换算法 */
-    private static final String AES_TRANSFORMATION = "AES/ECB/PKCS5Padding";
+    private static final String AES_TRANSFORMATION = "AES/GCM/NoPadding";
+    private static final String LEGACY_AES_TRANSFORMATION = "AES/ECB/PKCS5Padding";
+    private static final String GCM_STORAGE_PREFIX = "ENC:GCM:";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     /** 存储密文前缀，用于区分 AES 密文与历史明文 */
     private static final String STORAGE_PREFIX = "ENC:";
@@ -62,7 +67,10 @@ public class AccessCryptoService {
      * @param secret AES 密钥派生配置，与 catalog 保持相同默认值以兼容存量密文
      */
     public AccessCryptoService(
-            @Value("${dam.security.crypto.secret:dam-platform-crypto-secret-2026}") String secret) {
+            @Value("${dam.security.crypto.secret:}") String secret) {
+        if (secret == null || secret.isBlank() || secret.startsWith("dam-platform-crypto")) {
+            throw new IllegalStateException("必须配置非默认的 DAM_SECURITY_CRYPTO_SECRET");
+        }
         try {
             KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
             kpg.initialize(2048);
@@ -129,17 +137,19 @@ public class AccessCryptoService {
      * @return {@code ENC:} 前缀密文；空密码原样返回
      */
     public String encryptStorage(String plain) {
-        if (plain == null || plain.isEmpty()) {
-            return plain;
-        }
+        if (plain == null || plain.isEmpty()) return plain;
         try {
+            byte[] iv = new byte[12];
+            SECURE_RANDOM.nextBytes(iv);
             Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
-            cipher.init(Cipher.ENCRYPT_MODE, aesKey);
+            cipher.init(Cipher.ENCRYPT_MODE, aesKey, new GCMParameterSpec(128, iv));
             byte[] enc = cipher.doFinal(plain.getBytes(StandardCharsets.UTF_8));
-            return STORAGE_PREFIX + Base64.getEncoder().encodeToString(enc);
+            byte[] out = new byte[iv.length + enc.length];
+            System.arraycopy(iv, 0, out, 0, iv.length);
+            System.arraycopy(enc, 0, out, iv.length, enc.length);
+            return GCM_STORAGE_PREFIX + Base64.getEncoder().encodeToString(out);
         } catch (Exception e) {
-            // 加密失败时绝不降级保存明文
-            log.error("数据源密码 AES 加密失败", e);
+            log.error("数据源密码 AES-GCM 加密失败", e);
             throw new BusinessException("数据源密码加密失败，请稍后重试");
         }
     }
@@ -151,19 +161,23 @@ public class AccessCryptoService {
      * @return 明文密码；历史明文原样返回
      */
     public String decryptStorage(String stored) {
-        if (stored == null || !stored.startsWith(STORAGE_PREFIX)) {
-            return stored;
-        }
+        if (stored == null || !stored.startsWith(STORAGE_PREFIX)) return stored;
         try {
-            Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+            if (stored.startsWith(GCM_STORAGE_PREFIX)) {
+                byte[] all = Base64.getDecoder().decode(stored.substring(GCM_STORAGE_PREFIX.length()));
+                byte[] iv = Arrays.copyOfRange(all, 0, 12);
+                byte[] enc = Arrays.copyOfRange(all, 12, all.length);
+                Cipher cipher = Cipher.getInstance(AES_TRANSFORMATION);
+                cipher.init(Cipher.DECRYPT_MODE, aesKey, new GCMParameterSpec(128, iv));
+                return new String(cipher.doFinal(enc), StandardCharsets.UTF_8);
+            }
+            Cipher cipher = Cipher.getInstance(LEGACY_AES_TRANSFORMATION);
             cipher.init(Cipher.DECRYPT_MODE, aesKey);
-            byte[] plain = cipher.doFinal(
-                    Base64.getDecoder().decode(stored.substring(STORAGE_PREFIX.length())));
-            return new String(plain, StandardCharsets.UTF_8);
+            return new String(cipher.doFinal(Base64.getDecoder().decode(stored.substring(STORAGE_PREFIX.length()))), StandardCharsets.UTF_8);
         } catch (Exception e) {
-            // 不返回密文冒充密码，也不记录密文内容
-            log.error("数据源密码 AES 解密失败: {}", e.getClass().getSimpleName());
-            throw new BusinessException("数据源密码解密失败，请重新保存数据源密码");
+            log.error("数据源密码 AES 解密失败", e);
+            throw new BusinessException("数据源密码解密失败，请检查加密密钥或历史数据");
         }
     }
+
 }

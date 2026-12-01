@@ -62,6 +62,7 @@ public class DataAccessController {
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String dsType,
             @RequestParam(required = false) Integer status) {
+        requireLogin();
         return Result.success(sourceService.list(keyword, dsType, status));
     }
 
@@ -73,6 +74,7 @@ public class DataAccessController {
      */
     @GetMapping("/data-sources/{id}")
     public Result<DataAccessSource> detail(@PathVariable Long id) {
+        requireLogin();
         return Result.success(sourceService.detail(id));
     }
 
@@ -84,7 +86,7 @@ public class DataAccessController {
      */
     @PostMapping("/data-sources")
     public Result<DataAccessSource> create(@RequestBody DataAccessSource source) {
-        requireLogin();
+        requireAdmin();
         return Result.success(sourceService.create(source));
     }
 
@@ -96,7 +98,7 @@ public class DataAccessController {
      */
     @PutMapping("/data-sources")
     public Result<DataAccessSource> update(@RequestBody DataAccessSource source) {
-        requireLogin();
+        requireAdmin();
         return Result.success(sourceService.update(null, source));
     }
 
@@ -110,7 +112,7 @@ public class DataAccessController {
     @PutMapping("/data-sources/{id}")
     public Result<DataAccessSource> updateById(@PathVariable Long id,
                                                @RequestBody DataAccessSource source) {
-        requireLogin();
+        requireAdmin();
         return Result.success(sourceService.update(id, source));
     }
 
@@ -122,7 +124,7 @@ public class DataAccessController {
      */
     @DeleteMapping("/data-sources/{id}")
     public Result<Void> delete(@PathVariable Long id) {
-        requireLogin();
+        requireAdmin();
         sourceService.delete(id);
         return Result.success();
     }
@@ -138,7 +140,7 @@ public class DataAccessController {
     @PostMapping("/data-sources/test-connection")
     public Result<Map<String, Object>> testConnection(
             @RequestBody(required = false) Map<String, Object> params) {
-        requireLogin();
+        requireAdmin();
         return Result.success(sourceService.testConnection(params));
     }
 
@@ -163,6 +165,18 @@ public class DataAccessController {
                 .map(DataSourceTypeDefinition::toMap)
                 .toList();
         return Result.success(types);
+    }
+
+    /**
+     * 数据源配置属于高风险管理操作，仅允许系统管理员。
+     */
+    private static void requireAdmin() {
+        requireLogin();
+        Object extra = StpUtil.getExtra("roles");
+        String roles = String.valueOf(extra == null ? "" : extra);
+        if (!(roles.contains("super_admin") || roles.contains("admin"))) {
+            throw new BusinessException(403, "仅系统管理员可管理数据源");
+        }
     }
 
     /**

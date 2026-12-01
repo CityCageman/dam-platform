@@ -113,6 +113,9 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:5432/dam_${PRODUCT_FOLDER}
 SPRING_DATASOURCE_USERNAME=dam
 SPRING_DATASOURCE_PASSWORD=ChangeMe_2026
 SA_TOKEN_JWT_SECRET_KEY=ChangeMe_JWT_Secret_At_Least_32_Chars
+DAM_SECURITY_CRYPTO_SECRET=
+DAM_CREDENTIAL_SECRET=
+DAM_CORS_ORIGINS=https://dam.example.com
 ENV
 ROUTE_DIR="\${ROUTE_DIR:-/etc/dam-products/routes}"
 if [ -f "\$BASE/deploy/gateway-routes.yaml" ]; then

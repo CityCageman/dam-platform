@@ -45,8 +45,11 @@ public class CredentialCipher {
      * @param secret 密钥材料，长度建议 >= 32 字符；通过 SHA-256 派生 128 位 AES key
      */
     public CredentialCipher(
-            @Value("${dam.security.credential-secret:${DAM_CREDENTIAL_SECRET:dam-dev-credential-secret-change-me}}")
+            @Value("${dam.security.credential-secret:${DAM_CREDENTIAL_SECRET:}}")
             String secret) {
+        if (secret == null || secret.isBlank() || secret.startsWith("dam-dev-credential")) {
+            throw new IllegalStateException("必须配置非默认的 DAM_CREDENTIAL_SECRET");
+        }
         try {
             byte[] hash = MessageDigest.getInstance("SHA-256")
                     .digest(secret.getBytes(StandardCharsets.UTF_8));

@@ -14,6 +14,7 @@ spring:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
     gateway:
       server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
         webflux:
           routes:
             - id: platform-auth
@@ -129,9 +130,7 @@ spring:
             cors-configurations:
               '[/**]':
                 allowedOriginPatterns:
-                  - ${DAM_CORS_ORIGINS:http://localhost:5173}
-                  - http://127.0.0.1:3000
-                  - http://localhost:3000
+                  - ${DAM_CORS_ORIGINS:https://dam.example.com}
                 allowedMethods: "GET,POST,PUT,DELETE,OPTIONS"
                 allowedHeaders: "token,Content-Type,Authorization,X-API-Key"
                 allowCredentials: true

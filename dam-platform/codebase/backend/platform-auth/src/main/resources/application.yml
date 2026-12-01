@@ -1,4 +1,5 @@
 server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
   port: 8081
 spring:
   application:
@@ -16,7 +17,7 @@ spring:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
 sa-token:
   token-name: token
-  timeout: 86400
+  timeout: 900
   is-concurrent: true
   is-share: false
   token-style: jwt
