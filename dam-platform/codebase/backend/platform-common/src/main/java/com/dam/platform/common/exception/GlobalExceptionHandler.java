@@ -24,7 +24,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public Result<Void> handleBusinessException(BusinessException e) {
         log.warn("业务异常: code={}, message={}", e.getCode(), e.getMessage());
-        return Result.error(e.getCode(), e.getMessage());
+        String message = e.getMessage();
+        if (e.getCode() >= 500 && containsInternalDetail(message)) {
+            message = "操作失败，请联系管理员排查";
+        }
+        return Result.error(e.getCode(), message);
+    }
+
+    /** 避免 SQL、驱动、表名等内部细节通过业务异常返回客户端。 */
+    private static boolean containsInternalDetail(String message) {
+        if (message == null) return false;
+        String m = message.toLowerCase();
+        return m.contains("sql") || m.contains("jdbc") || m.contains("postgres")
+                || m.contains("mysql") || m.contains("ora-") || m.contains("table")
+                || m.contains("column") || m.contains("schema");
     }
 
     /**
@@ -34,7 +47,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public Result<Void> handleIllegalArgument(IllegalArgumentException e) {
         log.warn("参数异常: {}", e.getMessage());
-        return Result.error(400, e.getMessage());
+        return Result.error(400, "请求参数不合法");
     }
 
     /**

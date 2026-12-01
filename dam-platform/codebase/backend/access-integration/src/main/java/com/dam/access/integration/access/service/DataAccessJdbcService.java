@@ -1,6 +1,7 @@
 package com.dam.access.integration.access.service;
 
 import com.dam.platform.common.exception.BusinessException;
+import com.dam.platform.common.security.JdbcUrlGuard;
 import com.dam.access.integration.access.config.AccessDriverLoader;
 import com.dam.access.integration.access.model.DataSourceTypeDefinition;
 import lombok.RequiredArgsConstructor;
@@ -176,6 +177,7 @@ public class DataAccessJdbcService {
         if (safeHost == null) {
             throw new BusinessException(400, "数据源主机(dsIp)不能为空，或请直接提供 jdbcUrl");
         }
+        JdbcUrlGuard.check("jdbc://" + safeHost);
         String safeDatabase = trimToNull(databaseName);
         if (safeDatabase == null) {
             throw new BusinessException(400,
@@ -312,6 +314,7 @@ public class DataAccessJdbcService {
         if (url == null) {
             throw new BusinessException(400, "JDBC URL 不能为空");
         }
+        JdbcUrlGuard.check(url);
         String driver = trimToNull(driverClass);
         if (driver == null) {
             throw new BusinessException(400, "JDBC 驱动类不能为空");

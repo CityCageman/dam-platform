@@ -17,6 +17,7 @@ import com.dam.asset.metadata.repository.*;
 import com.dam.asset.catalog.repository.*;
 import com.dam.asset.service.adapter.*;
 import com.dam.platform.common.exception.BusinessException;
+import com.dam.platform.common.security.JdbcUrlGuard;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -170,6 +171,7 @@ public class DiscoveryService {
 
         long t0 = System.currentTimeMillis();
 
+        JdbcUrlGuard.check(url);
         try (Connection conn = DriverManager.getConnection(url, props)) {
             conn.setNetworkTimeout(java.util.concurrent.Executors.newSingleThreadExecutor(), 300000);
             DatabaseMetaData metaData = conn.getMetaData();
@@ -449,6 +451,7 @@ public class DiscoveryService {
         props.setProperty("loginTimeout", "15");
         props.setProperty("connectTimeout", "15000");
 
+        JdbcUrlGuard.check(url);
         try (Connection conn = DriverManager.getConnection(url, props)) {
             DataSourceAdapter adapter = resolveAdapter(conn, typeKey);
             String catalog = adapter.resolveCatalog(databaseName);
@@ -514,6 +517,7 @@ public class DiscoveryService {
         props.setProperty("loginTimeout", "10");
         props.setProperty("connectTimeout", "10000");
 
+        JdbcUrlGuard.check(url);
         try (Connection conn = DriverManager.getConnection(url, props)) {
             conn.isValid(5);
         } catch (SQLException e) {
@@ -937,6 +941,7 @@ public class DiscoveryService {
         props.setProperty("loginTimeout", "10");
         props.setProperty("connectTimeout", "10000");
     
+        JdbcUrlGuard.check(url);
         try (Connection conn = DriverManager.getConnection(url, props)) {
             // 获取适配器
             DataSourceAdapter adapter = resolveAdapter(conn, typeKey);
