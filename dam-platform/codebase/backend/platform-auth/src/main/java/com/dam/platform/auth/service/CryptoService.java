@@ -30,7 +30,10 @@ public class CryptoService {
     /** 下发前端的 RSA 公钥（Base64 / X.509 编码） */
     private final String publicKeyBase64;
 
-    public CryptoService(@Value("${dam.security.crypto.secret:dam-platform-crypto-secret-2026}") String secret) {
+    public CryptoService(@Value("${dam.security.crypto.secret:}") String secret) {
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException("必须配置 DAM_SECURITY_CRYPTO_SECRET");
+        }
         try {
             KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
             kpg.initialize(2048);
