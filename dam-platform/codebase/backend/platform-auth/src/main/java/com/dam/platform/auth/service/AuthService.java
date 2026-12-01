@@ -16,6 +16,7 @@ import com.dam.platform.auth.repository.SysRoleMapper;
 import com.dam.platform.auth.repository.SysRolePermissionMapper;
 import com.dam.platform.auth.repository.SysUserMapper;
 import com.dam.platform.auth.repository.SysUserRoleMapper;
+import com.dam.platform.auth.repository.TokenRevocationMapper;
 import com.dam.platform.common.exception.BusinessException;
 import com.dam.platform.common.vo.Result;
 import lombok.RequiredArgsConstructor;
@@ -102,6 +103,9 @@ public class AuthService {
 
     /** 密码加解密服务（登录密码 RSA 解密） */
     private final CryptoService cryptoService;
+
+    /** token 撤销表 */
+    private final TokenRevocationMapper tokenRevocationMapper;
 
     /**
      * 用户登录
@@ -474,8 +478,47 @@ public class AuthService {
      * 使当前会话失效（Sa-Token）
      */
     public Result<Void> logout() {
+        try {
+            String token = StpUtil.getTokenValue();
+            if (token != null && !token.isBlank()) {
+                String hash = sha256(token);
+                tokenRevocationMapper.insert(hash, java.time.LocalDateTime.now().plusMinutes(15));
+                try { tokenRevocationMapper.cleanExpired(); } catch (Exception ignored) { }
+            }
+        } catch (Exception ignored) {
+            // 退出仍向前端成功，避免因审计表异常阻断用户退出
+        }
         StpUtil.logout();
         return Result.success();
+    }
+
+    /** 供网关 introspection 使用：token 未撤销且用户仍有效。 */
+    public Result<Map<String, Object>> introspect() {
+        try {
+            StpUtil.checkLogin();
+        } catch (cn.dev33.satoken.exception.NotLoginException e) {
+            throw new BusinessException(401, "登录已失效，请重新登录");
+        }
+        String token = StpUtil.getTokenValue();
+        if (token != null && tokenRevocationMapper.active(sha256(token)) > 0) {
+            throw new BusinessException(401, "登录已退出，请重新登录");
+        }
+        long userId = StpUtil.getLoginIdAsLong();
+        SysUser user = userMapper.selectById(userId);
+        if (user == null || user.getStatus() == null || user.getStatus() == 0) {
+            throw new BusinessException(401, "用户不存在或已被禁用");
+        }
+        return Result.success(Map.of("userId", userId, "valid", true));
+    }
+
+    private static String sha256(String value) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(digest);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     /**

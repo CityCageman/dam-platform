@@ -382,7 +382,8 @@ CREATE TABLE dam_dam.asset_info (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone
+    deleted_at timestamp without time zone,
+    department character varying(100)
 );
 
 
@@ -5261,7 +5262,10 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone
+    deleted_at timestamp without time zone,
+    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
+    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
+    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
 );
 
 
@@ -5333,6 +5337,20 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
+
+
+--
+-- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
+--
+
+COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
+
+
+--
+-- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
+--
+
+COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -5592,6 +5610,17 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
+
+
+--
+-- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.sys_token_revocation (
+    token_hash character varying(64) NOT NULL,
+    expires_at timestamp without time zone NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
 
 
 --
@@ -6950,6 +6979,14 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
+-- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.sys_token_revocation
+    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
+
+
+--
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -7030,6 +7067,13 @@ CREATE INDEX idx_asset_favorite_asset_id ON dam_dam.asset_favorite USING btree (
 --
 
 CREATE INDEX idx_asset_info_category_id ON dam_dam.asset_info USING btree (category_id);
+
+
+--
+-- Name: idx_asset_info_department; Type: INDEX; Schema: dam_dam; Owner: -
+--
+
+CREATE INDEX idx_asset_info_department ON dam_dam.asset_info USING btree (department);
 
 
 --
@@ -7275,6 +7319,13 @@ CREATE INDEX idx_ticket_order_related_application_id ON dam_dpm.ticket_order USI
 --
 
 CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btree (related_asset_id);
+
+
+--
+-- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
+--
+
+CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
 
 
 --

@@ -52,6 +52,14 @@ public class AuthController {
     }
 
     /**
+     * 网关 introspection：校验 token 是否被撤销、用户是否仍有效。
+     */
+    @GetMapping("/introspect")
+    public Result<Map<String, Object>> introspect() {
+        return authService.introspect();
+    }
+
+    /**
      * 获取当前登录用户信息
      */
     @GetMapping("/me")
