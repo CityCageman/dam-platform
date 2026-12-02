@@ -39,6 +39,27 @@ PY
 echo "=== build $CODE $VERSION"
 echo "services: $SERVICES"
 SERVICE_PORTS="$(python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print(" ".join(s+":"+str(c[s]["port"]) for s in sys.argv[2].split()))' "$ROOT/products/service-catalog.json" "$SERVICES")"
+ROUTE_ENV="$(python3 - "$SERVICE_PORTS" <<'PY'
+import sys
+pairs=sys.argv[1].split()
+m={
+'platform-auth':'AUTH','asset-catalog':'CATALOG','asset-mdm':'MDM','processing-model':'PROCESSING_MODEL',
+'app-studio':'APP_STUDIO','app-market':'APP_MARKET','analytics-report':'ANALYTICS_REPORT',
+'platform-system':'PLATFORM_SYSTEM','governance-lineage':'LINEAGE','governance-standard':'STANDARD',
+'governance-quality':'QUALITY','governance-security':'SECURITY','governance-lifecycle':'LIFECYCLE',
+'platform-operations':'OPERATIONS','platform-scheduler':'SCHEDULER','service-api':'DATA_SERVICE',
+'platform-task-center':'TASK_CENTER','processing-develop':'DEVELOP','platform-portal':'PORTAL',
+'analytics-metric':'METRIC','access-integration':'ACCESS','ai-model-gateway':'MODEL_GATEWAY',
+'ai-workbench':'AI_WORKBENCH','ai-knowledge':'KNOWLEDGE'}
+for pair in pairs:
+    svc,port=pair.rsplit(':',1)
+    key=m.get(svc)
+    if key:
+        print(f'export DAM_ROUTE_{key}=http://127.0.0.1:{port}')
+        if key == 'ACCESS':
+            print(f'export DAM_ROUTE_INTEGRATION=http://127.0.0.1:{port}')
+PY
+)"
 cd "$ROOT/codebase/backend"
 JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 21 2>/dev/null || true)}"
 MAVEN_OPTS=()
@@ -85,6 +106,10 @@ set -euo pipefail
 BASE="\$(cd "\$(dirname "\$0")/.." && pwd)"
 ENV_FILE="\${ENV_FILE:-/etc/dam-products/${PRODUCT_FOLDER}.env}"
 [ -f "\$ENV_FILE" ] && set -a && . "\$ENV_FILE" && set +a
+# standalone 包显式直连本包服务，不依赖 Nacos/lb
+export SPRING_CLOUD_NACOS_DISCOVERY_ENABLED="\${SPRING_CLOUD_NACOS_DISCOVERY_ENABLED:-false}"
+export SPRING_CLOUD_NACOS_CONFIG_ENABLED="\${SPRING_CLOUD_NACOS_CONFIG_ENABLED:-false}"
+${ROUTE_ENV}
 mkdir -p "\$BASE/logs"
 for j in "\$BASE"/jars/*-exec.jar; do
   n="\$(basename "\$j" -1.0.0-exec.jar)"
@@ -113,8 +138,8 @@ if ! mkdir -p "\$ENV_DIR" 2>/dev/null; then ENV_DIR="\$PREFIX/etc"; mkdir -p "\$
 [ -f "\$ENV_DIR/${PRODUCT_FOLDER}.env" ] || cat > "\$ENV_DIR/${PRODUCT_FOLDER}.env" <<'ENV'
 SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:5432/dam_${PRODUCT_FOLDER}
 SPRING_DATASOURCE_USERNAME=dam
-SPRING_DATASOURCE_PASSWORD=ChangeMe_2026
-SA_TOKEN_JWT_SECRET_KEY=ChangeMe_JWT_Secret_At_Least_32_Chars
+SPRING_DATASOURCE_PASSWORD=
+SA_TOKEN_JWT_SECRET_KEY=
 DAM_SECURITY_CRYPTO_SECRET=
 DAM_CREDENTIAL_SECRET=
 DAM_CORS_ORIGINS=https://dam.example.com

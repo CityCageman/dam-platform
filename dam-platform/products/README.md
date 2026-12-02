@@ -52,3 +52,24 @@ platform-common
 产品包会提供 `deploy/gateway-routes.yaml`，安装时合并到共享网关。
 
 前端 remote、独立 product-ui 尚未打包进当前后端产品包。
+
+
+## 产品文档与交付套件
+
+每个产品包内包含：
+
+```text
+docs/PRODUCT_DESIGN.md
+docs/API.md
+docs/openapi.yaml
+docs/DEPLOYMENT.md
+docs/CONFIGURATION.md
+```
+
+带依赖的产品使用：
+
+```bash
+bash products/build-delivery.sh DGP 1.0.0
+```
+
+详见 `document/PRODUCT_DELIVERY_MATRIX.md`。
