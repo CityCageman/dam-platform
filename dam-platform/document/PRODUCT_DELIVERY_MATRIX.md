@@ -1,5 +1,8 @@
 # 产品独立交付矩阵
 
+- 产品文档中心：`document/products/README.md`
+- 总体架构：`document/PRODUCT_ARCHITECTURE_FULL.md`
+
 > 版本：1.0.0  
 > 依据：`products/*/product.yaml`、`products/build-product.sh`、`products/build-delivery.sh`
 

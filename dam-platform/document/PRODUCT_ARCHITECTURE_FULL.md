@@ -4,6 +4,11 @@
 > 范围：DAM、DPM、DAP、DGP、DPP、DSP、DAN、DAPP、AI 能力包、platform-base  
 > 依据：当前仓库实际代码、`products/*/product.yaml`、网关配置、各服务 `application.yml`
 
+配套交付物：
+
+- 产品文档中心：`document/products/README.md`
+- 产品交付矩阵：`document/PRODUCT_DELIVERY_MATRIX.md`
+
 ---
 
 ## 1. 总体结论
