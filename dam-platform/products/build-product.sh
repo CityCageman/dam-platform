@@ -48,6 +48,8 @@ mvn -B "${MAVEN_OPTS[@]}" -DskipTests -Dmaven.repo.local="${MAVEN_REPO:-$ROOT/..
 RELEASE="$PRODUCT_DIR/dist/$VERSION"
 rm -rf "$RELEASE"
 mkdir -p "$RELEASE"/{jars,bin,db,systemd,frontend}
+mkdir -p "$RELEASE/docs"
+if [ -d "$ROOT/document/products/$CODE" ]; then cp -a "$ROOT/document/products/$CODE/." "$RELEASE/docs/"; fi
 FRONTEND_SRC="$ROOT/codebase/frontend/dist-products/$CODE"
 [ -d "$FRONTEND_SRC" ] || FRONTEND_SRC="$ROOT/codebase/frontend/dist"
 if [ -d "$FRONTEND_SRC" ] && [ "${COPY_FRONTEND:-1}" = "1" ]; then

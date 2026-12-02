@@ -1,0 +1,492 @@
+openapi: 3.0.3
+info:
+  title: DAN 数据分析 API
+  version: 1.0.0
+  description: 指标、报表与维度分析；路径来自当前 Controller 扫描。
+servers:
+- url: http://127.0.0.1:8080
+  description: gateway
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
+security:
+- token: []
+paths:
+  /api/catalog/internal/ai/metrics/sql:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/internal/ai/metrics/sql
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/reports/generate:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/internal/ai/reports/generate
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/reports/save-generated:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/internal/ai/reports/save-generated
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/reports/title:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/internal/ai/reports/title
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/reports/{id}:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/internal/ai/reports/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report/execute:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/report/execute
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/cards:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/cards
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/reports/dimensions:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/dimensions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/reports/{id}:
+    delete:
+      tags:
+      - analytics-report
+      summary: DELETE /api/catalog/reports/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - analytics-report
+      summary: PUT /api/catalog/reports/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/{id}/drill:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/{id}/drill
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/internal/active:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/internal/active
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/metrics/internal/by-data-source/{dataSourceId}:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/internal/by-data-source/{dataSourceId:\}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/metrics/status:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/metrics/{id}:
+    delete:
+      tags:
+      - analytics-metric
+      summary: DELETE /api/metrics/{id:\}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/{id:\}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - analytics-metric
+      summary: PUT /api/metrics/{id:\}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/{id}/ai-sql:
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/{id:\}/ai-sql
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/{id}/values:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/{id:\}/values
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/{id:\}/values
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/{id}/values/{valueId}:
+    delete:
+      tags:
+      - analytics-metric
+      summary: DELETE /api/metrics/{id:\}/values/{valueId:\}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效

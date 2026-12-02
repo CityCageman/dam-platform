@@ -1,0 +1,1086 @@
+openapi: 3.0.3
+info:
+  title: DPM 数据中台管理 API
+  version: 1.0.0
+  description: 门户、系统配置、任务中心、调度与运维；路径来自当前 Controller 扫描。
+servers:
+- url: http://127.0.0.1:8080
+  description: gateway
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
+security:
+- token: []
+paths:
+  /api/catalog/menus:
+    get:
+      tags:
+      - platform-system
+      summary: GET /api/catalog/menus
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/dashboard:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/dashboard
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/dashboard/overview:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/dashboard/overview
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/tickets:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/tickets
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-operations
+      summary: POST /api/operations/tickets
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/operations/tickets/sla:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/tickets/sla
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/tickets/{id}/assign:
+    put:
+      tags:
+      - platform-operations
+      summary: PUT /api/operations/tickets/{id}/assign
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/operations/tickets/{id}/sla:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/tickets/{id}/sla
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/tickets/{id}/status:
+    put:
+      tags:
+      - platform-operations
+      summary: PUT /api/operations/tickets/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/operations/tickets/{ticketId}/comments:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/tickets/{ticketId}/comments
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-operations
+      summary: POST /api/operations/tickets/{ticketId}/comments
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/operations/usage-stats:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/usage-stats
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/user-behavior:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/user-behavior
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/valuation/distribution:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/valuation/distribution
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/operations/valuation/evaluate-all:
+    post:
+      tags:
+      - platform-operations
+      summary: POST /api/operations/valuation/evaluate-all
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/operations/valuation/{assetId}:
+    get:
+      tags:
+      - platform-operations
+      summary: GET /api/operations/valuation/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/portal/domains:
+    get:
+      tags:
+      - platform-portal
+      summary: GET /api/portal/domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/portal/domains/{code}:
+    get:
+      tags:
+      - platform-portal
+      summary: GET /api/portal/domains/{code}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/portal/home/summary:
+    get:
+      tags:
+      - platform-portal
+      summary: GET /api/portal/home/summary
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/portal/status:
+    get:
+      tags:
+      - platform-portal
+      summary: GET /api/portal/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/scheduler/dags:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/dags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/dags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/dags/{code}:
+    delete:
+      tags:
+      - platform-scheduler
+      summary: DELETE /api/scheduler/dags/{code}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/dags/{code}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - platform-scheduler
+      summary: PUT /api/scheduler/dags/{code}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/dispatch/run:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/dispatch/run
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/dispatch/status:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/dispatch/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/scheduler/engine/dolphin/test:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/engine/dolphin/test
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/engine/status:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/engine/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/scheduler/jobs:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/jobs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/jobs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/jobs/{id}:
+    delete:
+      tags:
+      - platform-scheduler
+      summary: DELETE /api/scheduler/jobs/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/jobs/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - platform-scheduler
+      summary: PUT /api/scheduler/jobs/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/jobs/{id}/runs:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/jobs/{id}/runs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/scheduler/jobs/{id}/status:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/jobs/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/jobs/{id}/trigger:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/jobs/{id}/trigger
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/status:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/task-center/callbacks/start:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/callbacks/start
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/callbacks/{instanceId}:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/callbacks/{instanceId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/task-center/callbacks/{instanceId}/finish:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/callbacks/{instanceId}/finish
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/callbacks/{instanceId}/log:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/callbacks/{instanceId}/log
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/definitions:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/definitions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/definitions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/definitions/{id}:
+    delete:
+      tags:
+      - platform-task-center
+      summary: DELETE /api/task-center/definitions/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/definitions/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - platform-task-center
+      summary: PUT /api/task-center/definitions/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/definitions/{id}/trigger:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/definitions/{id}/trigger
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/instances:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/instances
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/task-center/instances/{id}:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/instances/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/task-center/instances/{id}/cancel:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/instances/{id}/cancel
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/instances/{id}/logs:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/instances/{id}/logs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/instances/{id}/logs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/instances/{id}/retry:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/instances/{id}/retry
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/instances/{id}/status:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/instances/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/recovery/run:
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/recovery/run
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/recovery/status:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/recovery/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/task-center/status:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效

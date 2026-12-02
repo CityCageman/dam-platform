@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: DAPP 数据应用 API
+  version: 1.0.0
+  description: 数据应用开发与市场；路径来自当前 Controller 扫描。
+servers:
+- url: http://127.0.0.1:8080
+  description: gateway
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
+security:
+- token: []
+paths:
+  /api/app-market/status:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/app-studio/status:
+    get:
+      tags:
+      - app-studio
+      summary: GET /api/app-studio/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效

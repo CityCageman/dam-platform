@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: BASE 平台底座 API
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8080
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code: {type: integer}
+        message: {type: string}
+        data: {}
+security:
+  - token: []
+paths:
+  /api/auth/login:
+    post:
+      security: []
+      responses:
+        '200': {description: 登录结果, content: {application/json: {schema: {$ref: '#/components/schemas/Result'}}}}
+  /api/auth/public-key:
+    get:
+      security: []
+      responses:
+        '200': {description: RSA 公钥, content: {application/json: {schema: {$ref: '#/components/schemas/Result'}}}}
+  /api/auth/introspect:
+    get:
+      responses:
+        '200': {description: token 有效}
+        '401': {description: token 已退出或用户失效}
+  /api/auth/logout:
+    post:
+      responses:
+        '200': {description: 已退出}
+  /api/auth/me:
+    get:
+      responses:
+        '200': {description: 当前用户}

@@ -1,0 +1,59 @@
+# DAN API 契约
+
+Base URL：`/api`（经网关）
+
+## 鉴权
+
+```http
+token: <JWT>
+```
+
+登录接口：`POST /api/auth/login`。除登录/公钥外，网关要求 token。
+
+## 统一响应
+
+```json
+{"code":200,"message":"success","data":{}}
+```
+
+## 网关路由
+
+- `/api/metrics/**`
+- `/api/catalog/reports/**`
+- `/api/catalog/internal/ai/**`
+
+## 端点清单（25 个）
+
+| 服务 | 方法 | 路径 |
+|---|---|---|
+| analytics-report | POST | `/api/catalog/internal/ai/metrics/sql` |
+| analytics-report | POST | `/api/catalog/internal/ai/reports/generate` |
+| analytics-report | POST | `/api/catalog/internal/ai/reports/save-generated` |
+| analytics-report | POST | `/api/catalog/internal/ai/reports/title` |
+| analytics-report | GET | `/api/catalog/internal/ai/reports/{id}` |
+| analytics-report | POST | `/api/catalog/report/execute` |
+| analytics-report | POST | `/api/catalog/reports` |
+| analytics-report | GET | `/api/catalog/reports/cards` |
+| analytics-report | GET | `/api/catalog/reports/dimensions` |
+| analytics-report | DELETE | `/api/catalog/reports/{id}` |
+| analytics-report | GET | `/api/catalog/reports/{id}` |
+| analytics-report | PUT | `/api/catalog/reports/{id}` |
+| analytics-report | POST | `/api/catalog/reports/{id}/drill` |
+| analytics-metric | GET | `/api/metrics` |
+| analytics-metric | POST | `/api/metrics` |
+| analytics-metric | GET | `/api/metrics/internal/active` |
+| analytics-metric | GET | `/api/metrics/internal/by-data-source/{dataSourceId:\}` |
+| analytics-metric | GET | `/api/metrics/status` |
+| analytics-metric | DELETE | `/api/metrics/{id:\}` |
+| analytics-metric | GET | `/api/metrics/{id:\}` |
+| analytics-metric | PUT | `/api/metrics/{id:\}` |
+| analytics-metric | POST | `/api/metrics/{id:\}/ai-sql` |
+| analytics-metric | GET | `/api/metrics/{id:\}/values` |
+| analytics-metric | POST | `/api/metrics/{id:\}/values` |
+| analytics-metric | DELETE | `/api/metrics/{id:\}/values/{valueId:\}` |
+
+## 跨产品调用
+
+- DAM `/api/catalog/report-data/**`：报表数据源、资产、指标、知识
+
+> `openapi.yaml` 是路径级契约骨架；请求/响应字段需在后续版本补全。

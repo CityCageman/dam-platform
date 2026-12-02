@@ -1,0 +1,385 @@
+openapi: 3.0.3
+info:
+  title: DSP 数据服务 API
+  version: 1.0.0
+  description: 数据 API、订阅和调用日志；路径来自当前 Controller 扫描。
+servers:
+- url: http://127.0.0.1:8080
+  description: gateway
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
+security:
+- token: []
+paths:
+  /api/data-service/api-keys:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/api-keys
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/api-keys
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/api-keys/{id}/revoke:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/api-keys/{id}/revoke
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{id}:
+    delete:
+      tags:
+      - service-api
+      summary: DELETE /api/data-service/apis/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - service-api
+      summary: PUT /api/data-service/apis/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{id}/execute:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{id}/execute
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{id}/execute/schema:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{id}/execute/schema
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/data-service/apis/{id}/offline:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{id}/offline
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{id}/publish:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{id}/publish
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{id}/subscriptions:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{id}/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{id}/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/status:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/data-service/subscriptions:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/data-service/subscriptions/{id}/status:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/subscriptions/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /open-api/v1/{apiCode}:
+    post:
+      tags:
+      - service-api
+      summary: POST /open-api/v1/{apiCode}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /open-api/v1/{apiCode}/schema:
+    get:
+      tags:
+      - service-api
+      summary: GET /open-api/v1/{apiCode}/schema
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效

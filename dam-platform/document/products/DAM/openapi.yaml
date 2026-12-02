@@ -1,0 +1,2166 @@
+openapi: 3.0.3
+info:
+  title: DAM 数据资产与主数据 API
+  version: 1.0.0
+  description: 资产目录、资产 360、元数据与主数据管理；路径来自当前 Controller 扫描。
+servers:
+- url: http://127.0.0.1:8080
+  description: gateway
+components:
+  securitySchemes:
+    token:
+      type: apiKey
+      in: header
+      name: token
+  schemas:
+    Result:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+        data: {}
+security:
+- token: []
+paths:
+  /api/catalog/assets:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/assets
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/ai-classify:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/ai-classify
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/ai-classify/async:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/ai-classify/async
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/exact-count/{assetId}:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/exact-count/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/import/csv:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/import/csv
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/import/excel:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/import/excel
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/recalc-security:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/recalc-security
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/refresh-counts:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/refresh-counts
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/search:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/search
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{assetId}/categories:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/assets/{assetId}/categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/{assetId}/fields:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/fields
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{assetId}/ratings:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/ratings
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{assetId}/tags:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/tags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/assets/{assetId}/tags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/assets/{assetId}/tags/{tagId}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/assets/{assetId}/tags/{tagId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{assetId}/versions:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{assetId}/versions/compare:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{assetId}/versions/compare
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/assets/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/assets/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/assets/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/categories:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/categories/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/categories/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/category-domains:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/category-domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/category-domains/all:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/category-domains/all
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/category-types:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/category-types
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/collections:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/collections
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/collections
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/collections/compare/{idA}/{idB}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/collections/compare/{idA}/{idB}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/collections/{id}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/collections/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/config:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/config
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/config
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/config/{configType}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/config/{configType}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/config/{configType}/tree:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/config/{configType}/tree
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/config/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/config/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict-types:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/dict-types
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict-types/page:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/dict-types/page
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict/data:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/dict/data
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/dict/data
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/dict/data/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/dict/data/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict/type:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/dict/type
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/dict/type
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/dict/type/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/dict/type/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict/{typeCode}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/dict/{typeCode}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict/{typeCode}/all:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/dict/{typeCode}/all
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/dict/{typeCode}/page:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/dict/{typeCode}/page
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/discovery/public-key:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/discovery/public-key
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/discovery/register:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/discovery/register
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/discovery/scan:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/discovery/scan
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/discovery/schemas:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/discovery/schemas
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/discovery/sync-fields:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/discovery/sync-fields
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/discovery/sync-fields/confirm:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/discovery/sync-fields/confirm
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/favorites:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/favorites
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/favorites/{assetId}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/favorites/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/favorites/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/fields:
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/fields
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/fields/comment-dict:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/fields/comment-dict
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/internal/ai/annotate:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/internal/ai/annotate
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/apply-annotation:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/internal/ai/apply-annotation
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/apply-classification:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/internal/ai/apply-classification
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/internal/ai/classify:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/internal/ai/classify
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/lineage-data/search-columns:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/lineage-data/search-columns
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/lineage-data/search-tables:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/lineage-data/search-tables
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/lineage-data/source-systems:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/lineage-data/source-systems
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/lineage-data/table-layers:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/lineage-data/table-layers
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/lineage-data/table-name/{id}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/lineage-data/table-name/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/lineage/ai-recognize:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/lineage/ai-recognize
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/lineage/ai-recognize-tables:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/lineage/ai-recognize-tables
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/ai-annotate:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/ai-annotate
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/ai-annotate/async:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/ai-annotate/async
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/business/{assetId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/business/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/data-source-schema-stats:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/data-source-schema-stats
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/data-sources:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/data-sources
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/ext:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/ext
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/ext/batch:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/ext/batch
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/ext/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/metadata/ext/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/layer-overview:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/layer-overview
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/management:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/management
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/related/{assetId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/related/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/schemas:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/schemas
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/tables:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/tables
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/tables/{tableId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/tables/{tableId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/metadata/tables/{tableId}/ai-annotate:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/metadata/tables/{tableId}/ai-annotate
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/metadata/technical/{assetId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/metadata/technical/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/navigation:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/navigation
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/ratings:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/ratings
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/report-data/asset-categories:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/report-data/asset-categories
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/report-data/asset-categories/{assetId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/asset-categories/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/asset-category-paths:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/asset-category-paths
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/asset-comments:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/asset-comments
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/asset-domain-ids/{assetId}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/asset-domain-ids/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/asset-ids-for-domains:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/asset-ids-for-domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/assets:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/assets
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/assets/upsert:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/report-data/assets/upsert
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/report-data/assets/{id}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/assets/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/assets/{id}/delete:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/report-data/assets/{id}/delete
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/report-data/category-by-code:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/category-by-code
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/data-source/{id}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/data-source/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/domains:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/knowledge/search:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/report-data/knowledge/search
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/report-data/metrics:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/metrics
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/tables:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/tables
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/report-data/visible-domains:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/report-data/visible-domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/roles:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/roles
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/roles/{roleId}/subject-domains:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/roles/{roleId}/subject-domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/scan-jobs:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/scan-jobs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/scan-jobs/{id}:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/scan-jobs/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/source-systems:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/source-systems
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/source-systems
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/source-systems
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/source-systems/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/source-systems/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/tags:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/tags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/tags
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/tags/{id}:
+    delete:
+      tags:
+      - asset-catalog
+      summary: DELETE /api/catalog/tags/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/mdm/status:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
