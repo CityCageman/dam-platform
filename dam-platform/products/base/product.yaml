@@ -1,7 +1,7 @@
 code: BASE
-name: 平台底座
+name: 平台基础运行时（非产品）
 version: 1.0.0
-description: 共享网关注册、认证与公共能力
+description: 认证/网关基础运行时，不作为独立产品交付
 services:
   - platform-gateway
   - platform-auth

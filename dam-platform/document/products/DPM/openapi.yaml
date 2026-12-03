@@ -40,6 +40,22 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/observability/status:
+    get:
+      tags:
+      - platform-observability
+      summary: GET /api/observability/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/operations/dashboard:
     get:
       tags:

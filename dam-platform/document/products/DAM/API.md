@@ -20,8 +20,9 @@ token: <JWT>
 
 - `/api/catalog/**`
 - `/api/mdm/**`
+- `/api/storage/**`
 
-## 端点清单（117 个）
+## 端点清单（118 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -142,6 +143,7 @@ token: <JWT>
 | asset-catalog | POST | `/api/catalog/tags` |
 | asset-catalog | DELETE | `/api/catalog/tags/{id}` |
 | asset-mdm | GET | `/api/mdm/status` |
+| asset-storage | GET | `/api/storage/status` |
 
 ## 跨产品调用
 

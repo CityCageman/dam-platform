@@ -18,6 +18,7 @@ Nginx（前端托管/反向代理）
 | platform-task-center | 8099 |
 | platform-scheduler | 8096 |
 | platform-operations | 8088 |
+| platform-observability | 8110 |
 | gateway（standalone 包含） | 8080 |
 | auth（standalone 包含） | 8081 |
 
@@ -27,7 +28,7 @@ Nginx（前端托管/反向代理）
 
 ```text
 数据库实例：dam_platform
-schema：dam_dpm
+schema：dam_dpm, dam_obs
 ```
 
 ```bash

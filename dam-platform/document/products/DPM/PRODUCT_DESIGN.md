@@ -24,6 +24,7 @@
 - 任务中心
 - 调度 DAG
 - 运维工单、SLA、资产价值
+- 可观测与告警（骨架）
 
 ## 4. 前端页面
 
@@ -43,6 +44,7 @@
 | platform-task-center | 8099 |
 | platform-scheduler | 8096 |
 | platform-operations | 8088 |
+| platform-observability | 8110 |
 
 ## 6. 主要业务流程
 
@@ -80,6 +82,7 @@
 ## 9. 已知限制
 
 - 依赖 DAM 资产统计 API
+- platform-observability 目前为状态服务，OBS 业务待实现
 - 系统配置管理角色收敛为 super_admin/admin
 
 ## 10. 关联文档

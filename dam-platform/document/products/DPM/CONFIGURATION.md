@@ -22,6 +22,7 @@
 | platform-task-center | 8099 | 数据中台管理服务 |
 | platform-scheduler | 8096 | 数据中台管理服务 |
 | platform-operations | 8088 | 数据中台管理服务 |
+| platform-observability | 8110 | 数据中台管理服务 |
 
 ## 3. 运行时依赖
 
@@ -73,7 +74,7 @@ Nacos 可选：
 
 ```text
 实例：dam_platform
-schema：dam_dpm
+schema：dam_dpm, dam_obs
 身份表：dam_dpm
 ```
 

@@ -15,6 +15,7 @@ Nginx（前端托管/反向代理）
 |---|---:|
 | asset-catalog | 8092 |
 | asset-mdm | 8106 |
+| asset-storage | 8109 |
 | gateway（standalone 包含） | 8080 |
 | auth（standalone 包含） | 8081 |
 
@@ -24,7 +25,7 @@ Nginx（前端托管/反向代理）
 
 ```text
 数据库实例：dam_asset
-schema：dam_dam, dam_dpm
+schema：dam_dam, dam_mdm, dam_sto, dam_dpm
 ```
 
 ```bash

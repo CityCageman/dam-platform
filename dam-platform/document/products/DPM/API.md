@@ -23,12 +23,14 @@ token: <JWT>
 - `/api/task-center/**`
 - `/api/scheduler/**`
 - `/api/operations/**`
+- `/api/observability/**`
 
-## 端点清单（58 个）
+## 端点清单（59 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | platform-system | GET | `/api/catalog/menus` |
+| platform-observability | GET | `/api/observability/status` |
 | platform-operations | GET | `/api/operations/dashboard` |
 | platform-operations | GET | `/api/operations/dashboard/overview` |
 | platform-operations | GET | `/api/operations/tickets` |

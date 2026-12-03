@@ -73,7 +73,7 @@ STO 和 OBS 更适合作为 DPP/DPM 的内部能力服务；
 
 3. 明确 STO、OBS 归属
    STO -> DAM（确认）
-   OBS -> DPM（建议，待确认）
+   OBS -> DPM（已确认）
 
 4. 明确跨产品契约
    DAM 资产/元数据 API

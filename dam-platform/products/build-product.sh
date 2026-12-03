@@ -49,7 +49,7 @@ m={
 'governance-quality':'QUALITY','governance-security':'SECURITY','governance-lifecycle':'LIFECYCLE',
 'platform-operations':'OPERATIONS','platform-scheduler':'SCHEDULER','service-api':'DATA_SERVICE',
 'platform-task-center':'TASK_CENTER','processing-develop':'DEVELOP','platform-portal':'PORTAL',
-'analytics-metric':'METRIC','access-integration':'ACCESS','ai-model-gateway':'MODEL_GATEWAY',
+'analytics-metric':'METRIC','asset-storage':'STORAGE','platform-observability':'OBSERVABILITY','access-integration':'ACCESS','ai-model-gateway':'MODEL_GATEWAY',
 'ai-workbench':'AI_WORKBENCH','ai-knowledge':'KNOWLEDGE'}
 for pair in pairs:
     svc,port=pair.rsplit(':',1)
@@ -177,7 +177,7 @@ $SERVICES
 
 安装：
 \`\`\`bash
-sudo ./bin/install-product.sh --prefix /opt/dam-products/$(basename "$PRODUCT_DIR")
+sudo ./bin/install-product.sh /opt/dam-products/$(basename "$PRODUCT_DIR")
 \`\`\`
 
 数据库迁移：

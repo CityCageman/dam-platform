@@ -30,15 +30,15 @@ bin/
 
 | 产品 | 交付模式 | 依赖产品 | 独立包 | 交付套件 |
 |---|---|---|---|---|
-| DAM 数据资产 | standalone | 无 | `products/asset/dist/DAM-1.0.0.tar.gz` | 不需要 |
+| DAM 数据资产（含 MDM/STO） | standalone | 无 | `products/asset/dist/DAM-1.0.0.tar.gz` | 不需要 |
 | DPM 数据中台管理 | suite | DAM | `products/platform/dist/DPM-1.0.0.tar.gz` | `DPM-suite-1.0.0.tar.gz` |
 | DAP 数据接入 | standalone | 无 | `products/access/dist/DAP-1.0.0.tar.gz` | 不需要 |
 | DGP 数据治理 | suite | DAM、DPM | `products/governance/dist/DGP-1.0.0.tar.gz` | `DGP-suite-1.0.0.tar.gz` |
-| DPP 数据处理 | suite | DAM | `products/processing/dist/DPP-1.0.0.tar.gz` | `DPP-suite-1.0.0.tar.gz` |
+| DPP 数据处理（MDL/DEV） | suite | DAM | `products/processing/dist/DPP-1.0.0.tar.gz` | `DPP-suite-1.0.0.tar.gz` |
 | DSP 数据服务 | standalone | 无 | `products/service/dist/DSP-1.0.0.tar.gz` | 不需要 |
 | DAN 数据分析 | suite | DAM | `products/analytics/dist/DAN-1.0.0.tar.gz` | `DAN-suite-1.0.0.tar.gz` |
 | DAPP 数据应用 | standalone | 无 | `products/app/dist/DAPP-1.0.0.tar.gz` | 不需要 |
-| BASE 平台底座 | standalone | 无 | `products/base/dist/BASE-1.0.0.tar.gz` | 不需要 |
+| BASE 平台基础运行时（非产品） | standalone | 无 | `products/base/dist/BASE-1.0.0.tar.gz` | 不需要 |
 
 ## 3. 依赖套件内容
 
@@ -122,8 +122,8 @@ DAM_TASK_CENTER_URL
 已完成：
 
 ```text
-9 个 standalone 包构建成功
-8 个产品 + BASE 的 docs 打入包
+8 个产品 standalone 包 + BASE 基础运行时构建成功
+8 个产品 + BASE 基础运行时的 docs 打入包
 bootstrap.sql 包含 sys_token_revocation
 DAM 包实际解压安装
 DAM 包内 auth/asset-catalog/gateway 可启动

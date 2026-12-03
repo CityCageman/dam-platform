@@ -20,3 +20,7 @@ routes:
     uri: lb://platform-operations
     predicates:
       - Path=/api/operations/**
+- id: platform-observability
+  uri: http://127.0.0.1:8110
+  predicates:
+    - Path=/api/observability/**

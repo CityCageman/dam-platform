@@ -73,3 +73,5 @@ bash products/build-delivery.sh DGP 1.0.0
 ```
 
 详见 `document/PRODUCT_DELIVERY_MATRIX.md`。
+
+> BASE 是认证/网关基础运行时，不是独立交付产品；AI 是基础能力层，不是产品。

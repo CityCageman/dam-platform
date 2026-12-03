@@ -2,8 +2,8 @@
 export const PRODUCT_CODE = String(import.meta.env.VITE_PRODUCT_CODE || '').toUpperCase()
 
 const PRODUCT_MODULES: Record<string, string[]> = {
-  DAM: ['DAM'],
-  DPM: ['SYS', 'TC', 'OPS', 'MGW'],
+  DAM: ['DAM', 'STO'],
+  DPM: ['SYS', 'TC', 'OPS', 'OBS', 'MGW'],
   DAP: ['INT'],
   DGP: ['STD', 'DQ', 'SEC', 'LIF', 'LIN'],
   DPP: ['MDL', 'DEV', 'SCH'],
@@ -31,8 +31,8 @@ export function productAllowsPath(path: string): boolean {
   if (path === '/login' || path === '/profile') return true
   if (path === '/portal' || path === '/') return true
   const allowed: Record<string, string[]> = {
-    DAM: ['/catalog', '/catalog-detail', '/metadata'],
-    DPM: ['/portal', '/task-center', '/operations', '/system-config', '/cockpit'],
+    DAM: ['/catalog', '/catalog-detail', '/metadata', '/storage'],
+    DPM: ['/portal', '/task-center', '/operations', '/system-config', '/cockpit', '/observability'],
     DAP: ['/integration', '/data-sources'],
     DGP: ['/standard', '/quality', '/security', '/lifecycle', '/lineage'],
     DPP: ['/models', '/develop', '/scheduler'],

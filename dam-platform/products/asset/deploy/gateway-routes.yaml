@@ -16,3 +16,7 @@ routes:
     uri: lb://asset-mdm
     predicates:
       - Path=/api/mdm/**
+- id: asset-storage
+  uri: http://127.0.0.1:8109
+  predicates:
+    - Path=/api/storage/**

@@ -1,23 +1,34 @@
 code: DPM
 name: 数据中台管理
 version: 1.0.0
-description: 门户、系统配置、任务中心、调度与运维
+description: 门户、系统配置、任务中心、调度、运维与可观测
 services:
-  - platform-portal
-  - platform-system
-  - platform-task-center
-  - platform-scheduler
-  - platform-operations
-schemas: [dam_dpm]
+- platform-portal
+- platform-system
+- platform-task-center
+- platform-scheduler
+- platform-operations
+- platform-observability
+schemas:
+- dam_dpm
+- dam_obs
 routes:
-  - /api/portal/**
-  - /api/catalog/menus/**
-  - /api/task-center/**
-  - /api/scheduler/**
-  - /api/operations/**
+- /api/portal/**
+- /api/catalog/menus/**
+- /api/task-center/**
+- /api/scheduler/**
+- /api/operations/**
+- /api/observability/**
 frontend:
   remote: platform-ui
   entry: /products/platform/remoteEntry.js
-permissions: [platform:view, task:manage, scheduler:manage, operations:manage]
-requiresProducts: [DAM]
-requiresPlatform: ">=1.0.0 <2.0.0"
+permissions:
+- platform:view
+- task:manage
+- scheduler:manage
+- operations:manage
+- observability:view
+- observability:manage
+requiresProducts:
+- DAM
+requiresPlatform: '>=1.0.0 <2.0.0'

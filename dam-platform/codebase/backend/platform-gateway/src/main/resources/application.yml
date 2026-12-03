@@ -48,6 +48,14 @@ spring:
               order: -1
               predicates:
                 - Path=/api/catalog/menus/**
+            - id: asset-storage
+              uri: ${DAM_ROUTE_STORAGE:lb://asset-storage}
+              predicates:
+                - Path=/api/storage/**
+            - id: platform-observability
+              uri: ${DAM_ROUTE_OBSERVABILITY:lb://platform-observability}
+              predicates:
+                - Path=/api/observability/**
             - id: asset-catalog
               uri: ${DAM_ROUTE_CATALOG:lb://asset-catalog}
               predicates:

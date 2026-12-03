@@ -19,6 +19,7 @@
 |---|---:|---|
 | asset-catalog | 8092 | 数据资产与主数据服务 |
 | asset-mdm | 8106 | 数据资产与主数据服务 |
+| asset-storage | 8109 | 数据资产与主数据服务 |
 
 ## 3. 运行时依赖
 
@@ -70,7 +71,7 @@ Nacos 可选：
 
 ```text
 实例：dam_asset
-schema：dam_dam, dam_dpm
+schema：dam_dam, dam_mdm, dam_sto, dam_dpm
 身份表：dam_dpm
 ```
 

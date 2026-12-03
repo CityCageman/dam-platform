@@ -76,6 +76,7 @@
         <module>platform-auth</module>
         <module>asset-catalog</module>
         <module>asset-mdm</module>
+        <module>asset-storage</module>
         <module>platform-task-center</module>
         <module>processing-develop</module>
         <module>processing-model</module>
@@ -95,6 +96,7 @@
         <module>service-api</module>
         <module>platform-portal</module>
         <module>platform-system</module>
+        <module>platform-observability</module>
         <module>app-market</module>
         <module>app-studio</module>
     </modules>
