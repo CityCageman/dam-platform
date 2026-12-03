@@ -2365,6 +2365,206 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: obs_alert; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_alert (
+    id bigint NOT NULL,
+    title character varying(255) NOT NULL,
+    severity character varying(16) DEFAULT 'WARNING'::character varying,
+    status character varying(16) DEFAULT 'OPEN'::character varying,
+    source character varying(128),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    resolved_at timestamp without time zone
+);
+
+
+--
+-- Name: obs_alert_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_alert_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_alert_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_alert_id_seq OWNED BY dam_obs.obs_alert.id;
+
+
+--
+-- Name: obs_log; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_log (
+    id bigint NOT NULL,
+    service_name character varying(128),
+    log_level character varying(16) DEFAULT 'INFO'::character varying,
+    message text,
+    occurred_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: obs_log_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_log_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_log_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_log_id_seq OWNED BY dam_obs.obs_log.id;
+
+
+--
+-- Name: obs_metric; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_metric (
+    id bigint NOT NULL,
+    metric_name character varying(128) NOT NULL,
+    metric_value numeric(18,4) DEFAULT 0,
+    unit character varying(32),
+    labels character varying(512),
+    recorded_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: obs_metric_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_metric_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_metric_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_metric_id_seq OWNED BY dam_obs.obs_metric.id;
+
+
+--
+-- Name: obs_service; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_service (
+    id bigint NOT NULL,
+    service_name character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'UNKNOWN'::character varying,
+    latency_ms integer DEFAULT 0,
+    error_rate numeric(8,4) DEFAULT 0,
+    last_check_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: obs_service_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_service_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_service_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_service_id_seq OWNED BY dam_obs.obs_service.id;
+
+
+--
+-- Name: obs_task_run; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_task_run (
+    id bigint NOT NULL,
+    task_name character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'UNKNOWN'::character varying,
+    started_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    finished_at timestamp without time zone,
+    duration_ms bigint DEFAULT 0,
+    message text
+);
+
+
+--
+-- Name: obs_task_run_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_task_run_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_task_run_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_task_run_id_seq OWNED BY dam_obs.obs_task_run.id;
+
+
+--
+-- Name: obs_trace; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_trace (
+    id bigint NOT NULL,
+    trace_id character varying(64) NOT NULL,
+    service_name character varying(128),
+    span_name character varying(128),
+    status character varying(16) DEFAULT 'UNKNOWN'::character varying,
+    duration_ms bigint DEFAULT 0,
+    started_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: obs_trace_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_trace_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_trace_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_trace_id_seq OWNED BY dam_obs.obs_trace.id;
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2481,6 +2681,48 @@ ALTER TABLE ONLY dam_dpm.ticket_flow_log ALTER COLUMN id SET DEFAULT nextval('da
 --
 
 ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_dpm.ticket_order_id_seq'::regclass);
+
+
+--
+-- Name: obs_alert id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_alert ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_alert_id_seq'::regclass);
+
+
+--
+-- Name: obs_log id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_log ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_log_id_seq'::regclass);
+
+
+--
+-- Name: obs_metric id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_metric ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_metric_id_seq'::regclass);
+
+
+--
+-- Name: obs_service id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_service ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_service_id_seq'::regclass);
+
+
+--
+-- Name: obs_task_run id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_task_run ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_task_run_id_seq'::regclass);
+
+
+--
+-- Name: obs_trace id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_trace_id_seq'::regclass);
 
 
 --
@@ -2628,6 +2870,54 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: obs_alert obs_alert_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_alert
+    ADD CONSTRAINT obs_alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_log obs_log_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_log
+    ADD CONSTRAINT obs_log_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_metric obs_metric_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_metric
+    ADD CONSTRAINT obs_metric_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_service obs_service_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_service
+    ADD CONSTRAINT obs_service_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_task_run obs_task_run_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_task_run
+    ADD CONSTRAINT obs_task_run_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_trace obs_trace_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_trace
+    ADD CONSTRAINT obs_trace_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: idx_sched_job_log_job_id; Type: INDEX; Schema: dam_dpm; Owner: -
 --
 
@@ -2688,6 +2978,20 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_obs_alert_status; Type: INDEX; Schema: dam_obs; Owner: -
+--
+
+CREATE INDEX idx_obs_alert_status ON dam_obs.obs_alert USING btree (status);
+
+
+--
+-- Name: idx_obs_log_time; Type: INDEX; Schema: dam_obs; Owner: -
+--
+
+CREATE INDEX idx_obs_log_time ON dam_obs.obs_log USING btree (occurred_at);
 
 
 --

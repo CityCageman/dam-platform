@@ -1,0 +1,135 @@
+package com.dam.platform.observability.controller;
+
+import com.dam.platform.common.vo.Result;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/observability")
+public class ObservabilityController {
+
+    private final JdbcTemplate jdbc;
+
+    public ObservabilityController(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/status")
+    public Result<Map<String, Object>> status() {
+        return Result.success(Map.of("service", "platform-observability", "status", "UP", "domain", "DPM/OBS"));
+    }
+
+    @GetMapping("/overview")
+    public Result<Map<String, Object>> overview() {
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("services", count("dam_obs.obs_service"));
+        data.put("taskRuns", count("dam_obs.obs_task_run"));
+        data.put("logs", count("dam_obs.obs_log"));
+        data.put("traces", count("dam_obs.obs_trace"));
+        data.put("metrics", count("dam_obs.obs_metric"));
+        data.put("openAlerts", jdbc.queryForObject("SELECT COUNT(*) FROM dam_obs.obs_alert WHERE status='OPEN'", Long.class));
+        data.put("serviceDown", jdbc.queryForObject("SELECT COUNT(*) FROM dam_obs.obs_service WHERE status='DOWN'", Long.class));
+        data.put("avgLatencyMs", jdbc.queryForObject("SELECT COALESCE(AVG(latency_ms),0) FROM dam_obs.obs_service", BigDecimal.class));
+        return Result.success(data);
+    }
+
+    @GetMapping("/services")
+    public Result<List<Map<String, Object>>> services() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_service ORDER BY id DESC"));
+    }
+
+    @PostMapping("/services")
+    public Result<Void> createService(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_service(service_name,status,latency_ms,error_rate) VALUES(?,?,?,?)",
+                text(b, "serviceName"), textOr(b, "status", "UNKNOWN"), integer(b, "latencyMs"), dec(b, "errorRate"));
+        return Result.success();
+    }
+
+    @PutMapping("/services/{id}")
+    public Result<Void> updateService(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_obs.obs_service SET service_name=?,status=?,latency_ms=?,error_rate=?,last_check_at=CURRENT_TIMESTAMP WHERE id=?",
+                text(b, "serviceName"), textOr(b, "status", "UNKNOWN"), integer(b, "latencyMs"), dec(b, "errorRate"), id);
+        return Result.success();
+    }
+
+    @GetMapping("/tasks")
+    public Result<List<Map<String, Object>>> tasks() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_task_run ORDER BY id DESC LIMIT 200"));
+    }
+
+    @PostMapping("/tasks")
+    public Result<Void> createTask(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_task_run(task_name,status,duration_ms,message) VALUES(?,?,?,?)",
+                text(b, "taskName"), textOr(b, "status", "UNKNOWN"), integer(b, "durationMs"), text(b, "message"));
+        return Result.success();
+    }
+
+    @GetMapping("/logs")
+    public Result<List<Map<String, Object>>> logs(@RequestParam(defaultValue = "100") int limit) {
+        int n = Math.max(1, Math.min(limit, 500));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_log ORDER BY id DESC LIMIT ?", n));
+    }
+
+    @PostMapping("/logs")
+    public Result<Void> createLog(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_log(service_name,log_level,message) VALUES(?,?,?)",
+                text(b, "serviceName"), textOr(b, "logLevel", "INFO"), text(b, "message"));
+        return Result.success();
+    }
+
+    @GetMapping("/traces")
+    public Result<List<Map<String, Object>>> traces(@RequestParam(defaultValue = "100") int limit) {
+        int n = Math.max(1, Math.min(limit, 500));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_trace ORDER BY id DESC LIMIT ?", n));
+    }
+
+    @PostMapping("/traces")
+    public Result<Void> createTrace(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_trace(trace_id,service_name,span_name,status,duration_ms) VALUES(?,?,?,?,?)",
+                text(b, "traceId"), text(b, "serviceName"), text(b, "spanName"), textOr(b, "status", "UNKNOWN"), integer(b, "durationMs"));
+        return Result.success();
+    }
+
+    @GetMapping("/metrics")
+    public Result<List<Map<String, Object>>> metrics(@RequestParam(defaultValue = "200") int limit) {
+        int n = Math.max(1, Math.min(limit, 1000));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_metric ORDER BY id DESC LIMIT ?", n));
+    }
+
+    @PostMapping("/metrics")
+    public Result<Void> createMetric(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_metric(metric_name,metric_value,unit,labels) VALUES(?,?,?,?)",
+                text(b, "metricName"), dec(b, "metricValue"), text(b, "unit"), text(b, "labels"));
+        return Result.success();
+    }
+
+    @GetMapping("/alerts")
+    public Result<List<Map<String, Object>>> alerts() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_alert ORDER BY id DESC LIMIT 200"));
+    }
+
+    @PostMapping("/alerts")
+    public Result<Void> createAlert(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_alert(title,severity,status,source) VALUES(?,?,?,?)",
+                text(b, "title"), textOr(b, "severity", "WARNING"), textOr(b, "status", "OPEN"), text(b, "source"));
+        return Result.success();
+    }
+
+    @PutMapping("/alerts/{id}/resolve")
+    public Result<Void> resolveAlert(@PathVariable long id) {
+        jdbc.update("UPDATE dam_obs.obs_alert SET status='RESOLVED',resolved_at=CURRENT_TIMESTAMP WHERE id=?", id);
+        return Result.success();
+    }
+
+    private long count(String table) {
+        Long n = jdbc.queryForObject("SELECT COUNT(*) FROM " + table, Long.class);
+        return n == null ? 0 : n;
+    }
+    private static String text(Map<String,Object> b, String k) { return b.get(k) == null ? null : String.valueOf(b.get(k)); }
+    private static String textOr(Map<String,Object> b, String k, String d) { String v=text(b,k); return v==null||v.isBlank()?d:v; }
+    private static Integer integer(Map<String,Object> b, String k) { Object v=b.get(k); return v==null?0:((Number)v).intValue(); }
+    private static BigDecimal dec(Map<String,Object> b, String k) { Object v=b.get(k); return v==null?BigDecimal.ZERO:new BigDecimal(String.valueOf(v)); }
+}

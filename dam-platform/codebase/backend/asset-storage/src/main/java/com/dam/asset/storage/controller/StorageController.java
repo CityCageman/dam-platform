@@ -1,0 +1,189 @@
+package com.dam.asset.storage.controller;
+
+import com.dam.platform.common.vo.Result;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/storage")
+public class StorageController {
+
+    private final JdbcTemplate jdbc;
+
+    public StorageController(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/status")
+    public Result<Map<String, Object>> status() {
+        return Result.success(Map.of("service", "asset-storage", "status", "UP", "domain", "DAM/STO"));
+    }
+
+    @GetMapping("/overview")
+    public Result<Map<String, Object>> overview() {
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("storageResources", count("dam_sto.sto_storage_resource"));
+        data.put("computeResources", count("dam_sto.sto_compute_resource"));
+        data.put("lakehouseTables", count("dam_sto.sto_lakehouse_table"));
+        data.put("quotas", count("dam_sto.sto_quota"));
+        data.put("tierPolicies", count("dam_sto.sto_tier_policy"));
+        data.put("totalCapacityGb", number("SELECT COALESCE(SUM(capacity_gb),0) FROM dam_sto.sto_storage_resource"));
+        data.put("usedCapacityGb", number("SELECT COALESCE(SUM(used_gb),0) FROM dam_sto.sto_storage_resource"));
+        data.put("tableSizeGb", number("SELECT COALESCE(SUM(size_gb),0) FROM dam_sto.sto_lakehouse_table"));
+        return Result.success(data);
+    }
+
+    @GetMapping("/resources")
+    public Result<List<Map<String, Object>>> resources() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_storage_resource ORDER BY id DESC"));
+    }
+
+    @PostMapping("/resources")
+    public Result<Void> createResource(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_storage_resource(name,resource_type,endpoint,capacity_gb,used_gb,status) VALUES(?,?,?,?,?,?)",
+                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PutMapping("/resources/{id}")
+    public Result<Void> updateResource(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_sto.sto_storage_resource SET name=?,resource_type=?,endpoint=?,capacity_gb=?,used_gb=?,status=? WHERE id=?",
+                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @DeleteMapping("/resources/{id}")
+    public Result<Void> deleteResource(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_sto.sto_storage_resource WHERE id=?", id);
+        return Result.success();
+    }
+
+    @GetMapping("/compute")
+    public Result<List<Map<String, Object>>> compute() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_compute_resource ORDER BY id DESC"));
+    }
+
+    @PostMapping("/compute")
+    public Result<Void> createCompute(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_compute_resource(name,engine,endpoint,queue_name,max_slots,used_slots,status) VALUES(?,?,?,?,?,?,?)",
+                text(b, "name"), text(b, "engine"), text(b, "endpoint"), text(b, "queueName"), integer(b, "maxSlots"), integer(b, "usedSlots"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PutMapping("/compute/{id}")
+    public Result<Void> updateCompute(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_sto.sto_compute_resource SET name=?,engine=?,endpoint=?,queue_name=?,max_slots=?,used_slots=?,status=? WHERE id=?",
+                text(b, "name"), text(b, "engine"), text(b, "endpoint"), text(b, "queueName"), integer(b, "maxSlots"), integer(b, "usedSlots"), textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @DeleteMapping("/compute/{id}")
+    public Result<Void> deleteCompute(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_sto.sto_compute_resource WHERE id=?", id);
+        return Result.success();
+    }
+
+    @GetMapping("/tables")
+    public Result<List<Map<String, Object>>> tables() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table ORDER BY id DESC"));
+    }
+
+    @PostMapping("/tables")
+    public Result<Void> createTable(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_lakehouse_table(table_name,database_name,storage_format,location,partition_spec,data_layer,row_count,size_gb,status) VALUES(?,?,?,?,?,?,?,?,?)",
+                text(b, "tableName"), text(b, "databaseName"), text(b, "storageFormat"), text(b, "location"), text(b, "partitionSpec"), text(b, "dataLayer"),
+                integer(b, "rowCount"), dec(b, "sizeGb"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PutMapping("/tables/{id}")
+    public Result<Void> updateTable(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_sto.sto_lakehouse_table SET table_name=?,database_name=?,storage_format=?,location=?,partition_spec=?,data_layer=?,row_count=?,size_gb=?,status=? WHERE id=?",
+                text(b, "tableName"), text(b, "databaseName"), text(b, "storageFormat"), text(b, "location"), text(b, "partitionSpec"), text(b, "dataLayer"),
+                integer(b, "rowCount"), dec(b, "sizeGb"), textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @DeleteMapping("/tables/{id}")
+    public Result<Void> deleteTable(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_sto.sto_lakehouse_table WHERE id=?", id);
+        return Result.success();
+    }
+
+    @GetMapping("/tables/{id}/partitions")
+    public Result<List<Map<String, Object>>> partitions(@PathVariable long id) {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_partition WHERE table_id=? ORDER BY id DESC", id));
+    }
+
+    @PostMapping("/tables/{id}/partitions")
+    public Result<Void> createPartition(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_partition(table_id,partition_name,row_count,size_gb) VALUES(?,?,?,?)",
+                id, text(b, "partitionName"), integer(b, "rowCount"), dec(b, "sizeGb"));
+        return Result.success();
+    }
+
+    @GetMapping("/quotas")
+    public Result<List<Map<String, Object>>> quotas() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_quota ORDER BY id DESC"));
+    }
+
+    @PostMapping("/quotas")
+    public Result<Void> createQuota(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_quota(resource_type,resource_name,quota_gb,used_gb,status) VALUES(?,?,?,?,?)",
+                text(b, "resourceType"), text(b, "resourceName"), dec(b, "quotaGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PutMapping("/quotas/{id}")
+    public Result<Void> updateQuota(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_sto.sto_quota SET resource_type=?,resource_name=?,quota_gb=?,used_gb=?,status=? WHERE id=?",
+                text(b, "resourceType"), text(b, "resourceName"), dec(b, "quotaGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @GetMapping("/tiering/policies")
+    public Result<List<Map<String, Object>>> tierPolicies() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_tier_policy ORDER BY id DESC"));
+    }
+
+    @PostMapping("/tiering/policies")
+    public Result<Void> createTierPolicy(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_tier_policy(name,hot_days,cold_days,archive_days,enabled) VALUES(?,?,?,?,?)",
+                text(b, "name"), integer(b, "hotDays"), integer(b, "coldDays"), integer(b, "archiveDays"), bool(b, "enabled"));
+        return Result.success();
+    }
+
+    @PostMapping("/tiering/execute")
+    public Result<Map<String, Object>> executeTiering() {
+        return Result.success(Map.of("executed", true, "tables", count("dam_sto.sto_lakehouse_table"), "policies", count("dam_sto.sto_tier_policy")));
+    }
+
+    @GetMapping("/file-scans")
+    public Result<List<Map<String, Object>>> fileScans() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_file_scan ORDER BY id DESC"));
+    }
+
+    @PostMapping("/file-scans")
+    public Result<Void> createFileScan(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_file_scan(table_id,file_count,small_file_count,status) VALUES(?,?,?,?)",
+                b.get("tableId"), integer(b, "fileCount"), integer(b, "smallFileCount"), textOr(b, "status", "PENDING"));
+        return Result.success();
+    }
+
+    private long count(String table) {
+        Long n = jdbc.queryForObject("SELECT COUNT(*) FROM " + table, Long.class);
+        return n == null ? 0 : n;
+    }
+    private BigDecimal number(String sql) {
+        BigDecimal n = jdbc.queryForObject(sql, BigDecimal.class);
+        return n == null ? BigDecimal.ZERO : n;
+    }
+    private static String text(Map<String,Object> b, String k) { return b.get(k) == null ? null : String.valueOf(b.get(k)); }
+    private static String textOr(Map<String,Object> b, String k, String d) { String v=text(b,k); return v==null||v.isBlank()?d:v; }
+    private static Integer integer(Map<String,Object> b, String k) { Object v=b.get(k); return v==null?0:((Number)v).intValue(); }
+    private static BigDecimal dec(Map<String,Object> b, String k) { Object v=b.get(k); return v==null?BigDecimal.ZERO:new BigDecimal(String.valueOf(v)); }
+    private static boolean bool(Map<String,Object> b, String k) { Object v=b.get(k); return v==null || Boolean.parseBoolean(String.valueOf(v)); }
+}

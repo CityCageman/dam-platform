@@ -6336,6 +6336,249 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: sto_compute_resource; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_compute_resource (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    engine character varying(64) NOT NULL,
+    endpoint character varying(255),
+    queue_name character varying(128),
+    max_slots integer DEFAULT 0,
+    used_slots integer DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_compute_resource_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_compute_resource_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_compute_resource_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_compute_resource_id_seq OWNED BY dam_sto.sto_compute_resource.id;
+
+
+--
+-- Name: sto_file_scan; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_file_scan (
+    id bigint NOT NULL,
+    table_id bigint,
+    file_count integer DEFAULT 0,
+    small_file_count integer DEFAULT 0,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    scanned_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_file_scan_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_file_scan_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_file_scan_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_file_scan_id_seq OWNED BY dam_sto.sto_file_scan.id;
+
+
+--
+-- Name: sto_lakehouse_table; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_lakehouse_table (
+    id bigint NOT NULL,
+    table_name character varying(128) NOT NULL,
+    database_name character varying(128),
+    storage_format character varying(32),
+    location character varying(512),
+    partition_spec character varying(255),
+    data_layer character varying(32),
+    row_count bigint DEFAULT 0,
+    size_gb numeric(18,2) DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_lakehouse_table_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_lakehouse_table_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_lakehouse_table_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_lakehouse_table_id_seq OWNED BY dam_sto.sto_lakehouse_table.id;
+
+
+--
+-- Name: sto_partition; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_partition (
+    id bigint NOT NULL,
+    table_id bigint NOT NULL,
+    partition_name character varying(128) NOT NULL,
+    row_count bigint DEFAULT 0,
+    size_gb numeric(18,2) DEFAULT 0,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_partition_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_partition_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_partition_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_partition_id_seq OWNED BY dam_sto.sto_partition.id;
+
+
+--
+-- Name: sto_quota; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_quota (
+    id bigint NOT NULL,
+    resource_type character varying(32) NOT NULL,
+    resource_name character varying(128) NOT NULL,
+    quota_gb numeric(18,2) DEFAULT 0,
+    used_gb numeric(18,2) DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_quota_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_quota_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_quota_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_quota_id_seq OWNED BY dam_sto.sto_quota.id;
+
+
+--
+-- Name: sto_storage_resource; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_storage_resource (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    resource_type character varying(32) NOT NULL,
+    endpoint character varying(255),
+    capacity_gb numeric(18,2) DEFAULT 0,
+    used_gb numeric(18,2) DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_storage_resource_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_storage_resource_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_storage_resource_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_storage_resource_id_seq OWNED BY dam_sto.sto_storage_resource.id;
+
+
+--
+-- Name: sto_tier_policy; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_tier_policy (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    hot_days integer DEFAULT 30,
+    cold_days integer DEFAULT 90,
+    archive_days integer DEFAULT 365,
+    enabled boolean DEFAULT true,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_tier_policy_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_tier_policy_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_tier_policy_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_tier_policy_id_seq OWNED BY dam_sto.sto_tier_policy.id;
+
+
+--
 -- Name: asset_category id; Type: DEFAULT; Schema: dam_dam; Owner: -
 --
 
@@ -6641,6 +6884,55 @@ ALTER TABLE ONLY dam_dpm.ticket_flow_log ALTER COLUMN id SET DEFAULT nextval('da
 --
 
 ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_dpm.ticket_order_id_seq'::regclass);
+
+
+--
+-- Name: sto_compute_resource id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_compute_resource ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_compute_resource_id_seq'::regclass);
+
+
+--
+-- Name: sto_file_scan id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_file_scan ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_file_scan_id_seq'::regclass);
+
+
+--
+-- Name: sto_lakehouse_table id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_lakehouse_table ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_lakehouse_table_id_seq'::regclass);
+
+
+--
+-- Name: sto_partition id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_partition ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_partition_id_seq'::regclass);
+
+
+--
+-- Name: sto_quota id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_quota ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_quota_id_seq'::regclass);
+
+
+--
+-- Name: sto_storage_resource id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_storage_resource ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_storage_resource_id_seq'::regclass);
+
+
+--
+-- Name: sto_tier_policy id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_tier_policy ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_tier_policy_id_seq'::regclass);
 
 
 --
@@ -7012,6 +7304,62 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: sto_compute_resource sto_compute_resource_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_compute_resource
+    ADD CONSTRAINT sto_compute_resource_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_file_scan sto_file_scan_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_file_scan
+    ADD CONSTRAINT sto_file_scan_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_lakehouse_table sto_lakehouse_table_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_lakehouse_table
+    ADD CONSTRAINT sto_lakehouse_table_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_partition sto_partition_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_partition
+    ADD CONSTRAINT sto_partition_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_quota sto_quota_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_quota
+    ADD CONSTRAINT sto_quota_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_storage_resource sto_storage_resource_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_storage_resource
+    ADD CONSTRAINT sto_storage_resource_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_tier_policy sto_tier_policy_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_tier_policy
+    ADD CONSTRAINT sto_tier_policy_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: idx_acr_asset; Type: INDEX; Schema: dam_dam; Owner: -
 --
 
@@ -7296,6 +7644,13 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_sto_table_name; Type: INDEX; Schema: dam_sto; Owner: -
+--
+
+CREATE INDEX idx_sto_table_name ON dam_sto.sto_lakehouse_table USING btree (table_name);
 
 
 --

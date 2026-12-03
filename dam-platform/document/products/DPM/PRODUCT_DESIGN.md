@@ -24,7 +24,7 @@
 - 任务中心
 - 调度 DAG
 - 运维工单、SLA、资产价值
-- 可观测与告警（骨架）
+- 可观测与告警（基础 CRUD/查询）
 
 ## 4. 前端页面
 
@@ -82,7 +82,7 @@
 ## 9. 已知限制
 
 - 依赖 DAM 资产统计 API
-- platform-observability 目前为状态服务，OBS 业务待实现
+- platform-observability 已有服务/任务/日志/链路/指标/告警基础接口，采集与告警执行待补
 - 系统配置管理角色收敛为 super_admin/admin
 
 ## 10. 关联文档

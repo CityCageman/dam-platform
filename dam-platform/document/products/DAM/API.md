@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（118 个）
+## 端点清单（141 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -143,7 +143,30 @@ token: <JWT>
 | asset-catalog | POST | `/api/catalog/tags` |
 | asset-catalog | DELETE | `/api/catalog/tags/{id}` |
 | asset-mdm | GET | `/api/mdm/status` |
+| asset-storage | GET | `/api/storage/compute` |
+| asset-storage | POST | `/api/storage/compute` |
+| asset-storage | DELETE | `/api/storage/compute/{id}` |
+| asset-storage | PUT | `/api/storage/compute/{id}` |
+| asset-storage | GET | `/api/storage/file-scans` |
+| asset-storage | POST | `/api/storage/file-scans` |
+| asset-storage | GET | `/api/storage/overview` |
+| asset-storage | GET | `/api/storage/quotas` |
+| asset-storage | POST | `/api/storage/quotas` |
+| asset-storage | PUT | `/api/storage/quotas/{id}` |
+| asset-storage | GET | `/api/storage/resources` |
+| asset-storage | POST | `/api/storage/resources` |
+| asset-storage | DELETE | `/api/storage/resources/{id}` |
+| asset-storage | PUT | `/api/storage/resources/{id}` |
 | asset-storage | GET | `/api/storage/status` |
+| asset-storage | GET | `/api/storage/tables` |
+| asset-storage | POST | `/api/storage/tables` |
+| asset-storage | DELETE | `/api/storage/tables/{id}` |
+| asset-storage | PUT | `/api/storage/tables/{id}` |
+| asset-storage | GET | `/api/storage/tables/{id}/partitions` |
+| asset-storage | POST | `/api/storage/tables/{id}/partitions` |
+| asset-storage | POST | `/api/storage/tiering/execute` |
+| asset-storage | GET | `/api/storage/tiering/policies` |
+| asset-storage | POST | `/api/storage/tiering/policies` |
 
 ## 跨产品调用
 

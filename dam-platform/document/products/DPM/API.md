@@ -25,12 +25,27 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（59 个）
+## 端点清单（74 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | platform-system | GET | `/api/catalog/menus` |
+| platform-observability | GET | `/api/observability/alerts` |
+| platform-observability | POST | `/api/observability/alerts` |
+| platform-observability | PUT | `/api/observability/alerts/{id}/resolve` |
+| platform-observability | GET | `/api/observability/logs` |
+| platform-observability | POST | `/api/observability/logs` |
+| platform-observability | GET | `/api/observability/metrics` |
+| platform-observability | POST | `/api/observability/metrics` |
+| platform-observability | GET | `/api/observability/overview` |
+| platform-observability | GET | `/api/observability/services` |
+| platform-observability | POST | `/api/observability/services` |
+| platform-observability | PUT | `/api/observability/services/{id}` |
 | platform-observability | GET | `/api/observability/status` |
+| platform-observability | GET | `/api/observability/tasks` |
+| platform-observability | POST | `/api/observability/tasks` |
+| platform-observability | GET | `/api/observability/traces` |
+| platform-observability | POST | `/api/observability/traces` |
 | platform-operations | GET | `/api/operations/dashboard` |
 | platform-operations | GET | `/api/operations/dashboard/overview` |
 | platform-operations | GET | `/api/operations/tickets` |

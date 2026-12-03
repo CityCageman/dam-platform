@@ -7,17 +7,84 @@
       </div>
       <el-tag type="success" effect="plain">DPM / OBS</el-tag>
     </div>
-    <el-row :gutter="16">
-      <el-col :xs="24" :md="8"><el-card shadow="never"><template #header>服务监控</template><p>服务健康与调用指标。</p><el-button disabled>建设中</el-button></el-card></el-col>
-      <el-col :xs="24" :md="8"><el-card shadow="never"><template #header>任务监控</template><p>调度/任务运行状态。</p><el-button disabled>建设中</el-button></el-card></el-col>
-      <el-col :xs="24" :md="8"><el-card shadow="never"><template #header>告警</template><p>告警事件与通知。</p><el-button disabled>建设中</el-button></el-card></el-col>
+    <el-row :gutter="16" class="stats">
+      <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ overview.services || 0 }}</b><span>服务</span></div></el-card></el-col>
+      <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ overview.taskRuns || 0 }}</b><span>任务运行</span></div></el-card></el-col>
+      <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ overview.logs || 0 }}</b><span>日志</span></div></el-card></el-col>
+      <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat alert"><b>{{ overview.openAlerts || 0 }}</b><span>未恢复告警</span></div></el-card></el-col>
     </el-row>
+    <el-tabs v-model="tab">
+      <el-tab-pane label="服务" name="services">
+        <el-table :data="services" size="small" border>
+          <el-table-column prop="service_name" label="服务" />
+          <el-table-column prop="status" label="状态" />
+          <el-table-column prop="latency_ms" label="延迟 ms" />
+          <el-table-column prop="error_rate" label="错误率" />
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="任务" name="tasks">
+        <el-table :data="tasks" size="small" border>
+          <el-table-column prop="task_name" label="任务" />
+          <el-table-column prop="status" label="状态" />
+          <el-table-column prop="duration_ms" label="耗时 ms" />
+          <el-table-column prop="started_at" label="开始时间" />
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="告警" name="alerts">
+        <el-table :data="alerts" size="small" border>
+          <el-table-column prop="title" label="标题" />
+          <el-table-column prop="severity" label="级别" />
+          <el-table-column prop="status" label="状态" />
+          <el-table-column prop="source" label="来源" />
+          <el-table-column label="操作">
+            <template #default="{ row }">
+              <el-button v-if="row.status === 'OPEN'" size="small" @click="resolve(row.id)">恢复</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="日志" name="logs">
+        <el-table :data="logs" size="small" border>
+          <el-table-column prop="service_name" label="服务" />
+          <el-table-column prop="log_level" label="级别" />
+          <el-table-column prop="message" label="消息" />
+          <el-table-column prop="occurred_at" label="时间" />
+        </el-table>
+      </el-tab-pane>
+    </el-tabs>
   </div>
 </template>
 <script setup lang="ts">
-import { productTitle } from '@/config/product'
-const title = productTitle()
+import { onMounted, ref } from 'vue'
+import { observabilityApi } from '@/api'
+import { ElMessage } from 'element-plus'
+const tab = ref('services')
+const overview = ref<any>({})
+const services = ref<any[]>([])
+const tasks = ref<any[]>([])
+const logs = ref<any[]>([])
+const alerts = ref<any[]>([])
+async function load() {
+  const [o, s, t, l, a] = await Promise.all([
+    observabilityApi.overview(), observabilityApi.services(), observabilityApi.tasks(), observabilityApi.logs(), observabilityApi.alerts()
+  ])
+  overview.value = o.data || {}
+  services.value = s.data || []
+  tasks.value = t.data || []
+  logs.value = l.data || []
+  alerts.value = a.data || []
+}
+async function resolve(id: number) {
+  await observabilityApi.resolveAlert(id)
+  ElMessage.success('已恢复')
+  await load()
+}
+onMounted(load)
 </script>
 <style scoped>
 .obs-page { padding: 4px 0; }
+.stats { margin-bottom: 16px; }
+.stat b { display: block; font-size: 26px; }
+.stat span { color: #6b7280; font-size: 12px; }
+.alert b { color: #d14343; }
 </style>

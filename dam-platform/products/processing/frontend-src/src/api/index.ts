@@ -949,3 +949,26 @@ export const metadataApi = {
     return request.post(`/catalog/metadata/tables/${tableId}/ai-annotate`, { taskId }, { timeout: 180000 })
   }
 }
+
+export const storageApi = {
+  overview() { return request.get('/storage/overview') },
+  resources() { return request.get('/storage/resources') },
+  createResource(data: any) { return request.post('/storage/resources', data) },
+  compute() { return request.get('/storage/compute') },
+  tables() { return request.get('/storage/tables') },
+  createTable(data: any) { return request.post('/storage/tables', data) },
+  quotas() { return request.get('/storage/quotas') },
+  tierPolicies() { return request.get('/storage/tiering/policies') },
+  fileScans() { return request.get('/storage/file-scans') }
+}
+
+export const observabilityApi = {
+  overview() { return request.get('/observability/overview') },
+  services() { return request.get('/observability/services') },
+  tasks() { return request.get('/observability/tasks') },
+  logs(limit = 100) { return request.get('/observability/logs', { params: { limit } }) },
+  traces(limit = 100) { return request.get('/observability/traces', { params: { limit } }) },
+  metrics(limit = 200) { return request.get('/observability/metrics', { params: { limit } }) },
+  alerts() { return request.get('/observability/alerts') },
+  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) }
+}

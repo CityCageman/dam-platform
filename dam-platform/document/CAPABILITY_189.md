@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 72 |
+| 部分实现 | 85 |
 | 骨架 | 16 |
-| 缺失 | 56 |
+| 缺失 | 43 |
 
 ## 明细
 
@@ -90,13 +90,13 @@
 | 60 | 数据工程 | SCH-调度中心 | 重跑 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 61 | 数据工程 | SCH-调度中心 | 资源组 | 缺失 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 62 | 数据工程 | SCH-调度中心 | SLA配置 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
-| 63 | 数据工程 | STO-数据存储与计算 | 存储资源 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 63 | 数据工程 | STO-数据存储与计算 | 存储资源 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 70 | 数据治理 | DQ-数据质量 | 规则模版 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 71 | 数据治理 | DQ-数据质量 | 规则配置 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 72 | 数据治理 | DQ-数据质量 | 质量任务 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
@@ -211,12 +211,12 @@
 | 181 | 平台与运维 | SYS-系统管理 | 参数 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 182 | 平台与运维 | SYS-系统管理 | 通知 | 缺失 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 183 | 平台与运维 | SYS-系统管理 | 审计 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
-| 184 | 平台与运维 | OBS-可观测与告警 | 服务监控 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 185 | 平台与运维 | OBS-可观测与告警 | 任务监控 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 186 | 平台与运维 | OBS-可观测与告警 | 日志 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 187 | 平台与运维 | OBS-可观测与告警 | 链路 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 188 | 平台与运维 | OBS-可观测与告警 | 指标 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 189 | 平台与运维 | OBS-可观测与告警 | 告警 | 缺失 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 184 | 平台与运维 | OBS-可观测与告警 | 服务监控 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 185 | 平台与运维 | OBS-可观测与告警 | 任务监控 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 186 | 平台与运维 | OBS-可观测与告警 | 日志 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 187 | 平台与运维 | OBS-可观测与告警 | 链路 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 188 | 平台与运维 | OBS-可观测与告警 | 指标 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 189 | 平台与运维 | OBS-可观测与告警 | 告警 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
 
 ## 字段说明
 
