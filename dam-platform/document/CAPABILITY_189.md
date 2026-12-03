@@ -90,13 +90,13 @@
 | 60 | 数据工程 | SCH-调度中心 | 重跑 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 61 | 数据工程 | SCH-调度中心 | 资源组 | 缺失 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 62 | 数据工程 | SCH-调度中心 | SLA配置 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
-| 63 | 数据工程 | STO-数据存储与计算 | 存储资源 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
-| 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 缺失 | DPP（建议） | `processing-storage（新增）` | `无` | P1 |
+| 63 | 数据工程 | STO-数据存储与计算 | 存储资源 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 缺失 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 70 | 数据治理 | DQ-数据质量 | 规则模版 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 71 | 数据治理 | DQ-数据质量 | 规则配置 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 72 | 数据治理 | DQ-数据质量 | 质量任务 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
@@ -162,30 +162,30 @@
 | 132 | 数据服务与市场 | MKT-数据市场 | 计量 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 133 | 数据服务与市场 | MKT-数据市场 | 计费 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 134 | 数据服务与市场 | MKT-数据市场 | 评价 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 135 | AI与知识 | KNO-知识中心 | 知识分类 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 136 | AI与知识 | KNO-知识中心 | 业务术语 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 137 | AI与知识 | KNO-知识中心 | 指标解释 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 138 | AI与知识 | KNO-知识中心 | 标准说明 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 139 | AI与知识 | KNO-知识中心 | 案例 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 140 | AI与知识 | KNO-知识中心 | 变更记录 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 141 | AI与知识 | KNO-知识中心 | 同义词 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 142 | AI与知识 | KNO-知识中心 | WeKnora 同步 | 部分实现 | AI | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 143 | AI与知识 | AI-AI工作台 | 对话 | 已实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 144 | AI与知识 | AI-AI工作台 | AI任务 | 已实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 部分实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 146 | AI与知识 | AI-AI工作台 | RAG | 部分实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 147 | AI与知识 | AI-AI工作台 | 报表生成 | 部分实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 148 | AI与知识 | AI-AI工作台 | 报表下钻 | 部分实现 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 149 | AI与知识 | AI-AI工作台 | 审核 | 缺失 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 150 | AI与知识 | AI-AI工作台 | 反馈 | 缺失 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 151 | AI与知识 | AI-AI工作台 | AI评测 | 缺失 | AI | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 152 | AI与知识 | MGW-模型网关 | 模型供应商 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 153 | AI与知识 | MGW-模型网关 | 模型路由 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 154 | AI与知识 | MGW-模型网关 | API Key | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 155 | AI与知识 | MGW-模型网关 | 流式输出 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 156 | AI与知识 | MGW-模型网关 | 限流 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 157 | AI与知识 | MGW-模型网关 | 重试 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 158 | AI与知识 | MGW-模型网关 | Token 用量 | 部分实现 | AI | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 135 | AI与知识 | KNO-知识中心 | 知识分类 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 136 | AI与知识 | KNO-知识中心 | 业务术语 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 137 | AI与知识 | KNO-知识中心 | 指标解释 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 138 | AI与知识 | KNO-知识中心 | 标准说明 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 139 | AI与知识 | KNO-知识中心 | 案例 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 140 | AI与知识 | KNO-知识中心 | 变更记录 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 141 | AI与知识 | KNO-知识中心 | 同义词 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 142 | AI与知识 | KNO-知识中心 | WeKnora 同步 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 143 | AI与知识 | AI-AI工作台 | 对话 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 144 | AI与知识 | AI-AI工作台 | AI任务 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 146 | AI与知识 | AI-AI工作台 | RAG | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 147 | AI与知识 | AI-AI工作台 | 报表生成 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 148 | AI与知识 | AI-AI工作台 | 报表下钻 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 149 | AI与知识 | AI-AI工作台 | 审核 | 缺失 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 150 | AI与知识 | AI-AI工作台 | 反馈 | 缺失 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 151 | AI与知识 | AI-AI工作台 | AI评测 | 缺失 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 152 | AI与知识 | MGW-模型网关 | 模型供应商 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 153 | AI与知识 | MGW-模型网关 | 模型路由 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 154 | AI与知识 | MGW-模型网关 | API Key | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 155 | AI与知识 | MGW-模型网关 | 流式输出 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 156 | AI与知识 | MGW-模型网关 | 限流 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 157 | AI与知识 | MGW-模型网关 | 重试 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 158 | AI与知识 | MGW-模型网关 | Token 用量 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 159 | 平台与运维 | TC-任务中心 | 任务实例 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 160 | 平台与运维 | TC-任务中心 | 任务状态 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 161 | 平台与运维 | TC-任务中心 | 任务日志 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |

@@ -35,7 +35,7 @@
 |---|---|---|
 | 数据资产与主数据 | DAM | asset-catalog、asset-mdm 扩展 |
 | 标准与模型 | DGP（STD）+ DPP（MDL） | governance-standard、processing-model 扩展 |
-| 数据工程 | DAP（INT）+ DPP（DEV/STO）+ DPM（SCH） | access-integration、processing-develop、新增 processing-storage、platform-scheduler |
+| 数据工程 | DAP（INT）+ DPP（DEV）+ DAM（STO）+ DPM（SCH） | access-integration、processing-develop、新增 asset-storage（DAM）、platform-scheduler |
 | 数据治理 | DGP | governance-quality/security/lifecycle/lineage 扩展 |
 | 指标与分析 | DAN | analytics-metric、analytics-report 扩展 |
 | 数据服务与市场 | DSP（DS）+ DAPP（MKT） | service-api、app-market 扩展 |
@@ -72,8 +72,8 @@ STO 和 OBS 更适合作为 DPP/DPM 的内部能力服务；
    服务/数据库边界
 
 3. 明确 STO、OBS 归属
-   STO -> DPP（建议）
-   OBS -> DPM（建议）
+   STO -> DAM（确认）
+   OBS -> DPM（建议，待确认）
 
 4. 明确跨产品契约
    DAM 资产/元数据 API
