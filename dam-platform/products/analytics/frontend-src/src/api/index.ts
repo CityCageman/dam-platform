@@ -1233,3 +1233,8 @@ export const dataApiKeyApi = {
   create(name: string) { return request.post('/data-service/api-keys', { name }) },
   revoke(id: number) { return request.post(`/data-service/api-keys/${id}/revoke`) }
 }
+
+export const reportLayoutApi = {
+  get(reportId: number) { return request.get(`/catalog/reports/${reportId}/layout`) },
+  save(reportId: number, layoutJson: string) { return request.put(`/catalog/reports/${reportId}/layout`, { layoutJson }) }
+}

@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 48 |
-| 部分实现 | 141 |
+| 已实现 | 49 |
+| 部分实现 | 140 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -138,7 +138,7 @@
 | 108 | 指标与分析 | MET-指标中心 | 语义模型 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 110 | 指标与分析 | RPT-报表分析 | 报表目录 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 113 | 指标与分析 | RPT-报表分析 | 看板 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 114 | 指标与分析 | RPT-报表分析 | 下钻 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |

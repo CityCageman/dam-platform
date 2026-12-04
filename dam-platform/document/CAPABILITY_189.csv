@@ -109,7 +109,7 @@
 108,指标与分析,MET,指标中心,语义模型,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有语义模型记录接口，查询改写/语义层执行待补,MET-108
 109,指标与分析,MET,指标中心,指标血缘,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有版本/审批/血缘基础接口，审批流与通知待补,MET-109
 110,指标与分析,RPT,报表分析,报表目录,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,reports,RPT-110
-111,指标与分析,RPT,报表分析,报表设计,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有报表布局 JSON 保存/读取，设计器 UI 待补,RPT-111
+111,指标与分析,RPT,报表分析,报表设计,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有布局 JSON 保存/读取和前端报表设计页面（JSON编辑/预览）,RPT-111
 112,指标与分析,RPT,报表分析,自助分析,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 SQL 自助查询接口和页面，可视化建模待补,RPT-112
 113,指标与分析,RPT,报表分析,看板,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,cards,RPT-113
 114,指标与分析,RPT,报表分析,下钻,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,drill,RPT-114
@@ -182,9 +182,9 @@
 181,平台与运维,SYS,系统管理,参数,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,配置,SYS-181
 182,平台与运维,SYS,系统管理,通知,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有通知记录/已读接口，推送渠道待补,SYS-182
 183,平台与运维,SYS,系统管理,审计,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,安全审计，非系统审计,SYS-183
-184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-184
-185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-185
-186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-186
-187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-187
-188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-188
+184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有服务记录、HTTP 健康采集和告警规则,OBS-184
+185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有任务运行记录和查询接口，自动采集待补,OBS-185
+186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有日志查询/本地文件增量采集/偏移持久化,OBS-186
+187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有链路记录/查询接口，自动埋点采集待补,OBS-187
+188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有指标记录/查询和 HTTP 健康指标写入,OBS-188
 189,平台与运维,OBS,可观测与告警,告警,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有告警规则/阈值评估/告警记录/系统通知，邮件短信渠道待补,OBS-189
