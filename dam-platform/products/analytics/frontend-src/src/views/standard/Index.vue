@@ -6,6 +6,7 @@
         <p class="page-desc">维护码表、标准值域与字段映射，发布后可执行自动校验并生成偏差报告。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/standard/versions')">标准版本</el-button><el-button @click="router.push('/standard/categories')">标准分类</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button :loading="validating" @click="autoValidate"><el-icon><Connection /></el-icon>自动校验</el-button>
         <el-button type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建标准</el-button>
@@ -229,7 +230,9 @@
 </template>
 
 <script setup lang="ts">
+const router = useRouter()
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { standardApi, catalogApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh, Connection } from '@element-plus/icons-vue'

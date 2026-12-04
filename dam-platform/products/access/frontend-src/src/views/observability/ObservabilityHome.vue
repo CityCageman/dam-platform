@@ -5,7 +5,7 @@
         <h2 class="page-title">可观测与告警</h2>
         <p class="page-desc">DPM 服务监控、任务监控、日志、链路、指标与告警。</p>
       </div>
-      <el-tag type="success" effect="plain">DPM / OBS</el-tag>
+      <div><el-button size="small" @click="collect">立即采集</el-button><el-button size="small" @click="evaluateAlerts">评估告警</el-button><el-button size="small" @click="collectLogs">采集日志</el-button><el-tag type="success" effect="plain">DPM / OBS</el-tag></div>
     </div>
     <el-row :gutter="16" class="stats">
       <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ overview.services || 0 }}</b><span>服务</span></div></el-card></el-col>
@@ -20,6 +20,16 @@
           <el-table-column prop="status" label="状态" />
           <el-table-column prop="latency_ms" label="延迟 ms" />
           <el-table-column prop="error_rate" label="错误率" />
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="告警规则" name="rules">
+        <el-table :data="rules" size="small" border>
+          <el-table-column prop="name" label="名称" />
+          <el-table-column prop="metric_name" label="指标" />
+          <el-table-column prop="operator" label="操作符" />
+          <el-table-column prop="threshold" label="阈值" />
+          <el-table-column prop="severity" label="级别" />
+          <el-table-column prop="enabled" label="启用" />
         </el-table>
       </el-tab-pane>
       <el-tab-pane label="任务" name="tasks">
@@ -64,6 +74,7 @@ const services = ref<any[]>([])
 const tasks = ref<any[]>([])
 const logs = ref<any[]>([])
 const alerts = ref<any[]>([])
+const rules = ref<any[]>([])
 async function load() {
   const [o, s, t, l, a] = await Promise.all([
     observabilityApi.overview(), observabilityApi.services(), observabilityApi.tasks(), observabilityApi.logs(), observabilityApi.alerts()
@@ -73,7 +84,11 @@ async function load() {
   tasks.value = t.data || []
   logs.value = l.data || []
   alerts.value = a.data || []
+  const ar = await observabilityApi.alertRules(); rules.value = ar.data || []
 }
+async function evaluateAlerts() { const r: any = await observabilityApi.evaluateAlerts(); ElMessage.success(`触发 ${r.data?.created || 0} 条告警`); await load() }
+async function collectLogs() { const r: any = await observabilityApi.collectLogs(); ElMessage.success(`采集 ${r.data?.collected || 0} 行日志`); await load() }
+async function collect() { const r: any = await observabilityApi.collect(); ElMessage.success(`采集 ${r.data?.collected || 0} 个目标`); await load() }
 async function resolve(id: number) {
   await observabilityApi.resolveAlert(id)
   ElMessage.success('已恢复')

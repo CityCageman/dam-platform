@@ -1204,3 +1204,23 @@ export const standardVersionApi = {
 }
 
 export const assetOverviewApi = { overview() { return request.get('/catalog/overview') } }
+
+export const qualityTemplateApi = {
+  list() { return request.get('/quality/rule-templates') },
+  create(data: any) { return request.post('/quality/rule-templates', data) },
+  apply(id: number) { return request.get(`/quality/rule-templates/${id}/apply`) }
+}
+
+export const standardCategoryApi = {
+  list() { return request.get('/standard/categories') },
+  create(data: any) { return request.post('/standard/categories', data) },
+  update(id: number, data: any) { return request.put(`/standard/categories/${id}`, data) },
+  remove(id: number) { return request.delete(`/standard/categories/${id}`) }
+}
+
+export const promptTemplateApi = {
+  list() { return request.get('/ai-workbench/prompts') },
+  create(data: any) { return request.post('/ai-workbench/prompts', data) },
+  update(id: number, data: any) { return request.put(`/ai-workbench/prompts/${id}`, data) },
+  remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) }
+}

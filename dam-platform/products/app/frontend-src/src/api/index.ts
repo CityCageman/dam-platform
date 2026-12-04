@@ -1047,6 +1047,9 @@ export const schedulerOpsApi = {
 }
 
 export const dataServiceGovernanceApi = {
+  sdkJavascript() { return request.get('/data-service/sdk/javascript', { responseType: 'blob' }) },
+  sdkJava() { return request.get('/data-service/sdk/java', { responseType: 'blob' }) },
+
   versions(apiId: number) { return request.get(`/data-service/apis/${apiId}/versions`) },
   createVersion(apiId: number, data: any) { return request.post(`/data-service/apis/${apiId}/versions`, data) },
   quota(apiId: number) { return request.get(`/data-service/apis/${apiId}/quota`) },
@@ -1109,7 +1112,11 @@ export const modelGovernanceApi = {
   layers() { return request.get('/catalog/models/layers') },
   createLayer(data: any) { return request.post('/catalog/models/layers', data) },
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
-  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) },
+  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) },
+  approval(modelId: number) { return request.get(`/catalog/models/${modelId}/approval`) },
+  approveModel(modelId: number) { return request.post(`/catalog/models/${modelId}/approve`, {}) },
+  rejectModel(modelId: number) { return request.post(`/catalog/models/${modelId}/reject`, {}) }
 }
 
 export const namingRuleApi = {
@@ -1190,5 +1197,30 @@ export const dataPolicyApi = {
 export const standardVersionApi = {
   versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
   snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
-  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) }
+  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) },
+  rollback(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/rollback`) },
+  approve(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/approve`, {}) },
+  reject(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/reject`, {}) }
+}
+
+export const assetOverviewApi = { overview() { return request.get('/catalog/overview') } }
+
+export const qualityTemplateApi = {
+  list() { return request.get('/quality/rule-templates') },
+  create(data: any) { return request.post('/quality/rule-templates', data) },
+  apply(id: number) { return request.get(`/quality/rule-templates/${id}/apply`) }
+}
+
+export const standardCategoryApi = {
+  list() { return request.get('/standard/categories') },
+  create(data: any) { return request.post('/standard/categories', data) },
+  update(id: number, data: any) { return request.put(`/standard/categories/${id}`, data) },
+  remove(id: number) { return request.delete(`/standard/categories/${id}`) }
+}
+
+export const promptTemplateApi = {
+  list() { return request.get('/ai-workbench/prompts') },
+  create(data: any) { return request.post('/ai-workbench/prompts', data) },
+  update(id: number, data: any) { return request.put(`/ai-workbench/prompts/${id}`, data) },
+  remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) }
 }

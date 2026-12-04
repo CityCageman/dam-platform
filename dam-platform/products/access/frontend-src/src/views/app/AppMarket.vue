@@ -58,7 +58,16 @@
           <el-table-column prop="usage_count" label="用量" />
           <el-table-column prop="amount" label="金额" />
           <el-table-column prop="status" label="状态" />
-          <el-table-column label="操作"><template #default="{ row }"><el-button v-if="row.status === 'PENDING'" size="small" @click="pay(row.id)">支付</el-button></template></el-table-column>
+          <el-table-column label="操作"><template #default="{ row }"><el-button v-if="row.status === 'PENDING'" size="small" @click="pay(row.id)">支付</el-button><el-button size="small" @click="invoice(row.id)">开票</el-button></template></el-table-column>
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="发票" name="invoices">
+        <el-table :data="invoices" size="small" border>
+          <el-table-column prop="bill_id" label="账单" />
+          <el-table-column prop="invoice_no" label="发票号" />
+          <el-table-column prop="amount" label="金额" />
+          <el-table-column prop="status" label="状态" />
+          <el-table-column prop="created_at" label="时间" />
         </el-table>
       </el-tab-pane>
       <el-tab-pane label="评价" name="ratings">
@@ -83,9 +92,10 @@ const subscriptions = ref<any[]>([])
 const metering = ref<any[]>([])
 const ratings = ref<any[]>([])
 const bills = ref<any[]>([])
+const invoices = ref<any[]>([])
 async function load() {
-  const [o, p, s, m, r, b] = await Promise.all([
-    marketApi.overview(), marketApi.products(), marketApi.subscriptions(), marketApi.metering(), marketApi.ratings(), marketBillingApi.bills()
+  const [o, p, s, m, r, b, inv] = await Promise.all([
+    marketApi.overview(), marketApi.products(), marketApi.subscriptions(), marketApi.metering(), marketApi.ratings(), marketBillingApi.bills(), marketBillingApi.invoices()
   ])
   overview.value = o.data || {}
   products.value = p.data || []
@@ -93,9 +103,11 @@ async function load() {
   metering.value = m.data || []
   ratings.value = r.data || []
   bills.value = b.data || []
+  invoices.value = inv.data || []
 }
 async function publish(id: number) { await marketApi.publish(id); ElMessage.success('已上架'); await load() }
 async function approve(id: number) { await marketApi.approve(id); ElMessage.success('已通过'); await load() }
+async function invoice(id: number) { await marketBillingApi.invoice(id); ElMessage.success('已开票'); await load() }
 async function pay(id: number) { await marketBillingApi.pay(id); ElMessage.success('已支付'); await load() }
 async function reject(id: number) { await marketApi.reject(id); ElMessage.success('已拒绝'); await load() }
 onMounted(load)

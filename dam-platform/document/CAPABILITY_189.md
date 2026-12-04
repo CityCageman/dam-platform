@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 46 |
-| 部分实现 | 143 |
+| 已实现 | 47 |
+| 部分实现 | 142 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -172,7 +172,7 @@
 | 142 | AI与知识 | KNO-知识中心 | WeKnora 同步 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 143 | AI与知识 | AI-AI工作台 | 对话 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 144 | AI与知识 | AI-AI工作台 | AI任务 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 146 | AI与知识 | AI-AI工作台 | RAG | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 147 | AI与知识 | AI-AI工作台 | 报表生成 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 148 | AI与知识 | AI-AI工作台 | 报表下钻 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |

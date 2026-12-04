@@ -1217,3 +1217,10 @@ export const standardCategoryApi = {
   update(id: number, data: any) { return request.put(`/standard/categories/${id}`, data) },
   remove(id: number) { return request.delete(`/standard/categories/${id}`) }
 }
+
+export const promptTemplateApi = {
+  list() { return request.get('/ai-workbench/prompts') },
+  create(data: any) { return request.post('/ai-workbench/prompts', data) },
+  update(id: number, data: any) { return request.put(`/ai-workbench/prompts/${id}`, data) },
+  remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) }
+}

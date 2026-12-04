@@ -92,6 +92,17 @@
           </div>
         </el-tab-pane>
 
+        <el-tab-pane label="规则模板" name="templates">
+          <el-table :data="templates" stripe>
+            <el-table-column prop="name" label="模板名称" min-width="160" />
+            <el-table-column prop="rule_type" label="类型" width="120" />
+            <el-table-column prop="description" label="说明" min-width="220" />
+            <el-table-column prop="config_json" label="配置" min-width="260" show-overflow-tooltip />
+            <el-table-column label="操作" width="120"><template #default="{ row }"><el-button text size="small" @click="applyQualityTemplate(row)">套用</el-button></template></el-table-column>
+          </el-table>
+          <el-empty v-if="!templates.length" description="暂无模板" :image-size="60" />
+        </el-tab-pane>
+
         <el-tab-pane label="检测记录" name="checks">
           <div class="tab-toolbar">
             <span class="muted">{{ checkRule ? `规则：${checkRule.ruleCode}` : '从规则列表点击「历史」查看' }}</span>
@@ -221,7 +232,7 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { qualityApi, catalogApi } from '@/api'
+import { qualityApi, catalogApi, qualityTemplateApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
@@ -247,6 +258,7 @@ const RULE_TEMPLATES = [
   { name: '正则格式校验', type: 'validity', condition: "{column} !~ '^[A-Z0-9_-]+$'", expect: '符合格式' }
 ]
 
+const templates = ref<any[]>([])
 const activeTab = ref('rules')
 const keyword = ref('')
 const ruleType = ref('')
@@ -393,6 +405,10 @@ async function loadRuleColumns(assetId: number) {
   } catch (_e) { ruleColumns.value = [] }
 }
 
+async function applyQualityTemplate(row: any) {
+  const r: any = await qualityTemplateApi.apply(row.id)
+  ElMessage.success(`模板 ${row.name} 已套用：${r.data?.ruleType || ''}`)
+}
 function applyTemplate(index: number) {
   if (index == null) return
   const t = RULE_TEMPLATES[index]

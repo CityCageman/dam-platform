@@ -9,7 +9,7 @@
     </div>
     <el-form inline>
       <el-form-item label="API ID"><el-input-number v-model="apiId" :min="1" /></el-form-item>
-      <el-form-item><el-button type="primary" @click="load">查询</el-button></el-form-item>
+      <el-form-item><el-button type="primary" @click="load">查询</el-button><el-button @click="downloadSdk('javascript')">下载 JS SDK</el-button><el-button @click="downloadSdk('java')">下载 Java SDK</el-button></el-form-item>
     </el-form>
     <el-row :gutter="16">
       <el-col :md="12">
@@ -37,6 +37,7 @@ import { ElMessage } from 'element-plus'
 const apiId = ref(1)
 const versions = ref<any[]>([])
 const quota = ref<any>({})
+async function downloadSdk(type: string) { const r: any = type === 'javascript' ? await dataServiceGovernanceApi.sdkJavascript() : await dataServiceGovernanceApi.sdkJava(); const url = URL.createObjectURL(new Blob([r.data])); const a = document.createElement('a'); a.href = url; a.download = type === 'javascript' ? 'dam-data-service-sdk.js' : 'DamDataService.java'; a.click(); URL.revokeObjectURL(url) }
 async function load() {
   const [v, q] = await Promise.all([dataServiceGovernanceApi.versions(apiId.value), dataServiceGovernanceApi.quota(apiId.value)])
   versions.value = v.data || []

@@ -13,7 +13,7 @@
       <el-table-column prop="status" label="状态" />
       <el-table-column prop="created_at" label="创建时间" />
       <el-table-column prop="published_at" label="发布时间" />
-      <el-table-column label="操作"><template #default="{ row }"><el-button v-if="row.status === 'DRAFT'" size="small" @click="publish(row.id)">发布</el-button></template></el-table-column>
+      <el-table-column label="操作"><template #default="{ row }"><el-button v-if="row.status === 'DRAFT'" size="small" @click="approve(row.id)">审批通过</el-button><el-button v-if="row.status === 'DRAFT'" size="small" @click="reject(row.id)">驳回</el-button><el-button v-if="row.status === 'DRAFT'" size="small" @click="publish(row.id)">发布</el-button><el-button size="small" @click="rollback(row.id)">回滚</el-button></template></el-table-column>
     </el-table>
   </div>
 </template>
@@ -25,6 +25,9 @@ const standardId = ref(1)
 const versions = ref<any[]>([])
 async function load() { const r = await standardVersionApi.versions(standardId.value); versions.value = r.data || [] }
 async function snapshot() { await standardVersionApi.snapshot(standardId.value); ElMessage.success('快照已生成'); await load() }
+async function approve(id: number) { await standardVersionApi.approve(standardId.value, id); ElMessage.success('已审批'); await load() }
+async function reject(id: number) { await standardVersionApi.reject(standardId.value, id); ElMessage.success('已驳回'); await load() }
+async function rollback(id: number) { await standardVersionApi.rollback(standardId.value, id); ElMessage.success('已回滚'); await load() }
 async function publish(id: number) { await standardVersionApi.publish(standardId.value, id); ElMessage.success('已发布'); await load() }
 onMounted(load)
 </script>
