@@ -226,13 +226,40 @@ public class MdmController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_mdm.mdm_review_queue WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
+    @Transactional
     @PostMapping("/review-queue/{id}/decide")
     public Result<Void> decideReview(@PathVariable long id, @RequestBody Map<String, Object> b) {
         String status = textOr(b, "status", "APPROVED");
         if (!"APPROVED".equals(status) && !"REJECTED".equals(status)) throw new com.dam.platform.common.exception.BusinessException(400, "status 仅支持 APPROVED/REJECTED");
+        if ("APPROVED".equals(status)) {
+            List<Map<String, Object>> reviews = jdbc.queryForList("SELECT * FROM dam_mdm.mdm_review_queue WHERE id=?", id);
+            if (reviews.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "复核记录不存在");
+            Long candidateId = reviews.get(0).get("candidate_id") instanceof Number n ? n.longValue() : null;
+            String input = reviews.get(0).get("input_json") == null ? null : String.valueOf(reviews.get(0).get("input_json"));
+            if (candidateId != null && input != null) mergeIntoGolden(candidateId, input);
+        }
         jdbc.update("UPDATE dam_mdm.mdm_review_queue SET status=?,reviewer=?,comment=?,decided_at=CURRENT_TIMESTAMP WHERE id=?",
                 status, text(b, "reviewer"), text(b, "comment"), id);
         return Result.success();
+    }
+
+    @SuppressWarnings("unchecked")
+    private void mergeIntoGolden(long candidateId, String inputJson) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Map<String, Object> input = mapper.readValue(inputJson, Map.class);
+            List<Map<String, Object>> records = jdbc.queryForList("SELECT * FROM dam_mdm.mdm_golden_record WHERE id=?", candidateId);
+            if (records.isEmpty()) return;
+            Object parsed = mapper.readValue(String.valueOf(records.get(0).get("data_json")), Object.class);
+            Map<String, Object> current;
+            if (parsed instanceof Map<?, ?> map) current = new LinkedHashMap<>((Map<String, Object>) map);
+            else current = new LinkedHashMap<>();
+            current.putAll(input);
+            jdbc.update("UPDATE dam_mdm.mdm_golden_record SET data_json=?,version=COALESCE(version,1)+1,updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                    mapper.writeValueAsString(current), candidateId);
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "复核输入不是合法 JSON 对象");
+        }
     }
 
     @GetMapping("/golden-records")

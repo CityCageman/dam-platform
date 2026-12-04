@@ -11,14 +11,14 @@
 10,数据资产与主数据,DAM,数据资产管理,资产版本,已实现,DAM,asset-catalog,/api/catalog/**,P1,versions/compare,DAM-010
 11,数据资产与主数据,DAM,数据资产管理,收藏与评价,已实现,DAM,asset-catalog,/api/catalog/**,P1,favorites/ratings,DAM-011
 12,数据资产与主数据,DAM,数据资产管理,数据契约,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有契约定义/版本/发布/归档基础接口，字段级校验和下游约束待补,DAM-012
-13,数据资产与主数据,MDM,主数据管理,主数据域,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-013
-14,数据资产与主数据,MDM,主数据管理,实体模型,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-014
-15,数据资产与主数据,MDM,主数据管理,主数据接入,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-015
-16,数据资产与主数据,MDM,主数据管理,匹配与合并,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-016
-17,数据资产与主数据,MDM,主数据管理,黄金记录,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-017
-18,数据资产与主数据,MDM,主数据管理,主数据分发,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-018
-19,数据资产与主数据,MDM,主数据管理,主数据质量,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-019
-20,数据资产与主数据,MDM,主数据管理,主数据版本,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-020
+13,数据资产与主数据,MDM,主数据管理,主数据域,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-013
+14,数据资产与主数据,MDM,主数据管理,实体模型,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-014
+15,数据资产与主数据,MDM,主数据管理,主数据接入,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-015
+16,数据资产与主数据,MDM,主数据管理,匹配与合并,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-016
+17,数据资产与主数据,MDM,主数据管理,黄金记录,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-017
+18,数据资产与主数据,MDM,主数据管理,主数据分发,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-018
+19,数据资产与主数据,MDM,主数据管理,主数据质量,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-019
+20,数据资产与主数据,MDM,主数据管理,主数据版本,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-020
 21,标准与模型,STD,数据标准,标准分类,部分实现,DGP,governance-standard,/api/standard/**,P2,已有独立标准分类树 CRUD、前端新增/编辑/删除，标准搜索/详情已具备,STD-021
 22,标准与模型,STD,数据标准,数据元,部分实现,DGP,governance-standard,/api/standard/**,P2,由标准值承载,STD-022
 23,标准与模型,STD,数据标准,码表,部分实现,DGP,governance-standard,/api/standard/**,P2,无独立码表域,STD-023
