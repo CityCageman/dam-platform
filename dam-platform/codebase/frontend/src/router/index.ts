@@ -132,6 +132,7 @@ const routes = [
       { path: 'agent', component: () => import('@/views/agent/AgentWorkbench.vue'), meta: moduleMeta('AI', 'AI 工作台', 'MagicStick') },
       // 兼容旧入口：AI 任务中心页面继续保留（不在初始菜单展示）
       { path: 'agent/tasks', component: () => import('@/views/agent/AiTaskCenter.vue'), meta: { ...moduleMeta('AI', 'AI 任务中心', 'Tickets'), hidden: true } },
+      { path: 'agent/governance', component: () => import('@/views/agent/AiGovernance.vue'), meta: { title: 'AI 治理', icon: 'CircleCheck' } },
       // 平台与运维
       { path: 'task-center', component: () => import('@/views/taskCenter/TaskCenter.vue'), meta: moduleMeta('TC', '任务中心', 'Tickets') },
       { path: 'operations', component: () => import('@/views/operations/Index.vue'), meta: moduleMeta('OPS', '工单中心', 'Tickets') },

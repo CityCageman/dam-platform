@@ -1064,3 +1064,13 @@ export const reportDeliveryApi = {
   updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
   exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
 }
+
+export const aiGovernanceApi = {
+  feedback() { return request.get('/ai-workbench/feedback') },
+  addFeedback(data: any) { return request.post('/ai-workbench/feedback', data) },
+  reviews() { return request.get('/ai-workbench/reviews') },
+  addReview(data: any) { return request.post('/ai-workbench/reviews', data) },
+  decide(id: number, data: any) { return request.post(`/ai-workbench/reviews/${id}/decide`, data) },
+  evaluations() { return request.get('/ai-workbench/evaluations') },
+  addEvaluation(data: any) { return request.post('/ai-workbench/evaluations', data) }
+}

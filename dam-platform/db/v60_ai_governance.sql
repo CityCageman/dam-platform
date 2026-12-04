@@ -1,0 +1,17 @@
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS dam_ai;
+CREATE TABLE IF NOT EXISTS dam_ai.ai_feedback (
+ id BIGSERIAL PRIMARY KEY, task_id BIGINT, rating INT DEFAULT 0, category VARCHAR(64),
+ comment VARCHAR(1024), created_by VARCHAR(128), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS dam_ai.ai_review (
+ id BIGSERIAL PRIMARY KEY, target_type VARCHAR(64) NOT NULL, target_id BIGINT,
+ reviewer VARCHAR(128), decision VARCHAR(16) DEFAULT 'PENDING', comment VARCHAR(1024),
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, decided_at TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS dam_ai.ai_evaluation (
+ id BIGSERIAL PRIMARY KEY, model_name VARCHAR(128), scenario VARCHAR(128), score NUMERIC(8,2) DEFAULT 0,
+ metrics_json TEXT, comment VARCHAR(1024), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_ai_review_decision ON dam_ai.ai_review(decision);
+COMMIT;
