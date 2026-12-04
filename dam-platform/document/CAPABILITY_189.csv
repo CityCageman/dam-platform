@@ -36,7 +36,7 @@
 35,标准与模型,MDL,数据建模,DDL管理,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL基础接口，模型审批和DDL执行待补,MDL-035
 36,数据工程,INT,数据集成,数据源与连接器,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-036
 37,数据工程,INT,数据集成,批量同步,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-037
-38,数据工程,INT,数据集成,CDC实时同步,部分实现,DAP,access-integration,/api/integration/**,P1,已有 CDC 订阅配置接口，真实 CDC 消费执行待补,INT-038
+38,数据工程,INT,数据集成,CDC实时同步,部分实现,DAP,access-integration,/api/integration/**,P1,已有基于主键水位线的 CDC 轮询执行器，WAL/逻辑复制待补,INT-038
 39,数据工程,INT,数据集成,文件接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 FILE CSV/JSON/Excel→JDBC 最小执行器和 file-root 限制，字段映射待补,INT-039
 40,数据工程,INT,数据集成,API接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 JSON API→JDBC 最小执行器和回环地址保护，鉴权/分页/复杂映射待补,INT-040
 41,数据工程,INT,数据集成,消息接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有消息接入/消费到 JDBC 的最小执行器，消息队列消费待补,INT-041

@@ -218,9 +218,9 @@ public class IntegrationExecutionService {
             throw new BusinessException(400, "源端类型不能为空");
         }
         if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType) && !"API".equals(sourceType)
-                && !"MESSAGE".equals(sourceType)) {
+                && !"MESSAGE".equals(sourceType) && !"CDC".equals(sourceType)) {
             throw new BusinessException(400,
-                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE/API/MESSAGE");
+                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE/API/MESSAGE/CDC");
         }
         String targetType = normalizeType(job.getTargetType());
         if (targetType == null) {
@@ -231,12 +231,13 @@ public class IntegrationExecutionService {
                     "不支持的目标端类型: " + job.getTargetType() + "，当前仅支持 JDBC");
         }
         String syncMode = normalizeMode(job.getSyncMode());
-        if (!MODE_FULL.equals(syncMode)) {
+        boolean cdcIncremental = "CDC".equals(sourceType) && "INCREMENTAL".equals(syncMode);
+        if (!MODE_FULL.equals(syncMode) && !cdcIncremental) {
             if ("INCREMENTAL".equals(syncMode)) {
-                throw new BusinessException(400, "INCREMENTAL 同步模式暂不支持，当前仅支持 FULL");
+                throw new BusinessException(400, "INCREMENTAL 同步模式仅支持 CDC 源端");
             }
             throw new BusinessException(400,
-                    "不支持的同步模式: " + job.getSyncMode() + "，当前仅支持 FULL");
+                    "不支持的同步模式: " + job.getSyncMode() + "，当前仅支持 FULL/CDC INCREMENTAL");
         }
     }
 
@@ -282,6 +283,9 @@ public class IntegrationExecutionService {
             } else if ("MESSAGE".equals(normalizeType(job.getSourceType()))) {
                 log.info("集成 MESSAGE 同步开始: jobId={}, runId={}", jobId, runId);
                 executeMessageSync(job, stats);
+            } else if ("CDC".equals(normalizeType(job.getSourceType()))) {
+                log.info("集成 CDC 轮询同步开始: jobId={}, runId={}", jobId, runId);
+                executeCdcSync(job, runId, stats);
             } else {
                 SyncConfig config = parseSyncConfig(job);
                 log.info("集成 JDBC 全量同步开始: jobId={}, runId={}, batchSize={}",
@@ -505,6 +509,71 @@ public class IntegrationExecutionService {
             } catch (Exception e) {
                 connection.rollback();
                 throw e;
+            }
+        }
+    }
+
+    /**
+     * CDC 最小轮询执行器：按 idColumn 增量读取 PostgreSQL 表，写入 JDBC 目标表并推进位点。
+     * 注意：这是基于主键水位线的增量轮询，不是 WAL 逻辑复制。
+     */
+    private void executeCdcSync(IntegrationJob job, Long runId, SyncStats stats) throws Exception {
+        JSONObject sourceJson = JSONUtil.parseObj(job.getSourceConfig());
+        String idColumn = sourceJson.getStr("idColumn", "id");
+        idColumn = validateIdentifier(idColumn, "sourceConfig.idColumn");
+        Endpoint source = parseEndpoint(job.getSourceConfig(), "sourceConfig", true);
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        String checkpoint = "0";
+        List<Map<String, Object>> cp = jdbcTemplate.queryForList("SELECT cursor_value FROM dam_dap.integration_checkpoint WHERE job_id=?", job.getId());
+        if (!cp.isEmpty() && cp.get(0).get("cursor_value") != null) checkpoint = String.valueOf(cp.get(0).get("cursor_value"));
+        long cursor;
+        try { cursor = Long.parseLong(checkpoint); } catch (Exception e) { cursor = 0L; }
+        try (Connection sourceConn = openConnection(source, true);
+             Connection targetConn = openConnection(target, false)) {
+            sourceConn.setReadOnly(true);
+            targetConn.setAutoCommit(false);
+            DatabaseMetaData sourceMeta = sourceConn.getMetaData();
+            DatabaseMetaData targetMeta = targetConn.getMetaData();
+            requirePostgres(sourceMeta, "源端");
+            requirePostgres(targetMeta, "目标端");
+            TargetTable targetTable = loadTargetTable(targetConn, target);
+            int total = 0;
+            while (total < MAX_FILE_ROWS) {
+                String sql = "SELECT * FROM " + quoteIdentifier(source.schema(), sourceMeta) + "."
+                        + quoteIdentifier(source.table(), sourceMeta) + " WHERE " + quoteIdentifier(idColumn, sourceMeta)
+                        + " > " + cursor + " ORDER BY " + quoteIdentifier(idColumn, sourceMeta) + " LIMIT 500";
+                boolean any = false;
+                long maxId = cursor;
+                try (Statement st = sourceConn.createStatement(ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY)) {
+                    st.setFetchSize(500);
+                    st.setQueryTimeout(QUERY_TIMEOUT_SECONDS);
+                    try (ResultSet rs = st.executeQuery(sql)) {
+                        List<ColumnMapping> mappings = resolveColumns(rs.getMetaData(), targetTable);
+                        if (mappings.isEmpty()) throw new SyncConfigException("CDC 查询没有可写列");
+                        String insertSql = buildInsertSql(targetTable, mappings, targetMeta);
+                        try (PreparedStatement ps = targetConn.prepareStatement(insertSql)) {
+                            ps.setQueryTimeout(QUERY_TIMEOUT_SECONDS);
+                            writeBatches(rs, ps, targetConn, mappings, 500, stats);
+                        }
+                        any = stats.rowsRead > total;
+                    }
+                }
+                try (Statement st = sourceConn.createStatement(); ResultSet rs = st.executeQuery(
+                        "SELECT COALESCE(MAX(" + quoteIdentifier(idColumn, sourceMeta) + "),0) FROM "
+                                + quoteIdentifier(source.schema(), sourceMeta) + "." + quoteIdentifier(source.table(), sourceMeta))) {
+                    if (rs.next()) maxId = rs.getLong(1);
+                }
+                if (maxId > cursor) {
+                    cursor = maxId;
+                    jdbcTemplate.update("""
+                            INSERT INTO dam_dap.integration_checkpoint(job_id,source_type,cursor_value,updated_at)
+                            VALUES(?,?,?,CURRENT_TIMESTAMP)
+                            ON CONFLICT (job_id) DO UPDATE SET source_type=EXCLUDED.source_type,
+                              cursor_value=EXCLUDED.cursor_value,updated_at=CURRENT_TIMESTAMP
+                            """, job.getId(), "CDC", String.valueOf(cursor));
+                }
+                total = (int) stats.rowsRead;
+                if (!any) break;
             }
         }
     }
