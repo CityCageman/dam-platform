@@ -37,6 +37,25 @@ public class LakehouseController {
         return Result.success();
     }
 
+    @PostMapping("/tables/{id}/scan")
+    public Result<Map<String, Object>> scan(@PathVariable long id) throws Exception {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "湖仓表不存在");
+        String location = rows.get(0).get("location") == null ? null : String.valueOf(rows.get(0).get("location"));
+        if (location == null || location.isBlank()) throw new com.dam.platform.common.exception.BusinessException(400, "未配置 location");
+        java.nio.file.Path path = java.nio.file.Path.of(location);
+        if (!java.nio.file.Files.isDirectory(path)) throw new com.dam.platform.common.exception.BusinessException(400, "location 不是本地目录");
+        int[] counts = new int[2];
+        try (java.util.stream.Stream<java.nio.file.Path> stream = java.nio.file.Files.walk(path)) {
+            stream.filter(java.nio.file.Files::isRegularFile).forEach(f -> {
+                counts[0]++;
+                try { if (java.nio.file.Files.size(f) < 16 * 1024 * 1024L) counts[1]++; } catch (Exception ignored) { }
+            });
+        }
+        jdbc.update("UPDATE dam_sto.sto_lakehouse_table SET file_count=?,small_file_count=? WHERE id=?", counts[0], counts[1], id);
+        return Result.success(Map.of("tableId", id, "fileCount", counts[0], "smallFileCount", counts[1]));
+    }
+
     @DeleteMapping("/tables/{id}")
     public Result<Void> delete(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_sto.sto_lakehouse_table WHERE id=?", id);

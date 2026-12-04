@@ -6828,7 +6828,9 @@ CREATE TABLE dam_sto.sto_lakehouse_table (
     row_count bigint DEFAULT 0,
     size_gb numeric(18,2) DEFAULT 0,
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    file_count integer DEFAULT 0,
+    small_file_count integer DEFAULT 0
 );
 
 
