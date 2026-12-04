@@ -30,7 +30,7 @@
     </el-row>
     <el-card shadow="never" style="margin-top:16px"><template #header>API Key</template>
       <el-table :data="keys" size="small" border>
-        <el-table-column prop="name" label="名称" /><el-table-column prop="key_prefix" label="前缀" /><el-table-column prop="status" label="状态" /><el-table-column prop="last_used_at" label="最近使用" />
+        <el-table-column prop="name" label="名称" /><el-table-column prop="prefix" label="前缀" /><el-table-column prop="status" label="状态" /><el-table-column prop="lastUsedAt" label="最近使用" />
         <el-table-column label="操作" width="100"><template #default="{ row }"><el-button v-if="row.status==='ACTIVE'" text size="small" @click="revokeKey(row.id)">吊销</el-button></template></el-table-column>
       </el-table>
     </el-card>

@@ -18,6 +18,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class DataApiKeyView {
 
+    /** 主键，用于撤销 */
+    private Long id;
+
     /** Key 展示前缀 */
     private String prefix;
 

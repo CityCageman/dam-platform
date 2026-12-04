@@ -2411,7 +2411,10 @@ CREATE TABLE dam_dsp.data_api_key (
     key_hash character varying(128) NOT NULL,
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
-    last_used_at timestamp without time zone
+    last_used_at timestamp without time zone,
+    subscriber character varying(128),
+    expires_at timestamp without time zone,
+    created_by character varying(128)
 );
 
 

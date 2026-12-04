@@ -245,7 +245,7 @@ public class DataApiKeyService {
      * @return 视图
      */
     private DataApiKeyView toView(DataApiKey entity) {
-        return new DataApiKeyView(entity.getKeyPrefix(), entity.getName(),
+        return new DataApiKeyView(entity.getId(), entity.getKeyPrefix(), entity.getName(),
                 entity.getSubscriber(), entity.getStatus(), entity.getExpiresAt(),
                 entity.getLastUsedAt());
     }

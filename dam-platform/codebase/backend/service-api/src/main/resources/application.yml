@@ -39,3 +39,11 @@ mybatis-plus:
 dam:
   data-service:
     api-publish-enabled: false
+
+sa-token:
+  token-name: token
+  timeout: 900
+  is-concurrent: true
+  is-share: false
+  token-style: jwt
+  jwt-secret-key: ${SA_TOKEN_JWT_SECRET_KEY}
