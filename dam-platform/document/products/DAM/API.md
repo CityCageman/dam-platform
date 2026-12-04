@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（176 个）
+## 端点清单（177 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -168,6 +168,7 @@ token: <JWT>
 | asset-mdm | POST | `/api/mdm/golden-records/merge` |
 | asset-mdm | PUT | `/api/mdm/golden-records/{id}` |
 | asset-mdm | GET | `/api/mdm/golden-records/{id}/versions` |
+| asset-mdm | POST | `/api/mdm/match` |
 | asset-mdm | GET | `/api/mdm/match-rules` |
 | asset-mdm | POST | `/api/mdm/match-rules` |
 | asset-mdm | DELETE | `/api/mdm/match-rules/{id}` |

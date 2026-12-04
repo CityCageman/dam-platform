@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.*;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @RestController
 @RequestMapping("/api/mdm")
@@ -131,6 +132,76 @@ public class MdmController {
     public Result<Void> deleteMatchRule(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_mdm.mdm_match_rule WHERE id=?", id);
         return Result.success();
+    }
+
+    @PostMapping("/match")
+    public Result<List<Map<String, Object>>> match(@RequestBody Map<String, Object> b) {
+        Long entityId = lng(b, "entityId");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> input = b.get("fields") instanceof Map ? (Map<String, Object>) b.get("fields") : Map.of();
+        Map<String, Double> weights = new LinkedHashMap<>();
+        weights.put("name", 0.6); weights.put("phone", 0.3); weights.put("idCard", 0.1);
+        List<Map<String, Object>> rules = jdbc.queryForList("SELECT * FROM dam_mdm.mdm_match_rule WHERE entity_id=? AND status='ACTIVE' ORDER BY id DESC LIMIT 1", entityId);
+        if (!rules.isEmpty() && rules.get(0).get("rule_json") != null) {
+            try {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> w = new ObjectMapper().readValue(String.valueOf(rules.get(0).get("rule_json")), Map.class);
+                weights.clear();
+                for (Map.Entry<String, Object> e : w.entrySet()) if (e.getValue() instanceof Number n) weights.put(e.getKey(), n.doubleValue());
+            } catch (Exception ignored) { }
+        }
+        String businessKey = text(b, "businessKey");
+        List<Map<String, Object>> records = jdbc.queryForList("SELECT * FROM dam_mdm.mdm_golden_record WHERE entity_id=? AND status='ACTIVE' ORDER BY id DESC LIMIT 500", entityId);
+        List<Map<String, Object>> result = new ArrayList<>();
+        ObjectMapper mapper = new ObjectMapper();
+        for (Map<String, Object> record : records) {
+            String candidateKey = text(record, "business_key");
+            Map<String, Object> data;
+            try {
+                Object parsed = mapper.readValue(String.valueOf(record.get("data_json")), Object.class);
+                if (parsed instanceof Map<?, ?> map) data = new LinkedHashMap<>((Map<String, Object>) map);
+                else if (parsed instanceof List<?> list && !list.isEmpty() && list.get(0) instanceof Map<?, ?> map)
+                    data = new LinkedHashMap<>((Map<String, Object>) map);
+                else data = Map.of();
+            } catch (Exception e) { data = Map.of(); }
+            double score;
+            if (businessKey != null && !businessKey.isBlank() && businessKey.equals(candidateKey)) score = 1.0;
+            else {
+                double sum = 0; double weightSum = 0;
+                for (Map.Entry<String, Double> e : weights.entrySet()) {
+                    weightSum += e.getValue();
+                    Object v = input.get(e.getKey());
+                    Object c = data.get(e.getKey());
+                    sum += e.getValue() * similarity(v == null ? null : String.valueOf(v), c == null ? null : String.valueOf(c));
+                }
+                score = weightSum == 0 ? 0 : sum / weightSum;
+            }
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("recordId", record.get("id"));
+            item.put("businessKey", candidateKey);
+            item.put("score", Math.round(score * 10000d) / 10000d);
+            item.put("data", data);
+            result.add(item);
+        }
+        result.sort((a, b2) -> Double.compare((Double) b2.get("score"), (Double) a.get("score")));
+        return Result.success(result.stream().limit(10).toList());
+    }
+
+    private static double similarity(String a, String b) {
+        if (a == null || b == null || a.isBlank() || b.isBlank()) return 0;
+        String x = a.trim().toLowerCase(Locale.ROOT), y = b.trim().toLowerCase(Locale.ROOT);
+        if (x.equals(y)) return 1;
+        int[] prev = new int[y.length() + 1], cur = new int[y.length() + 1];
+        for (int j = 0; j <= y.length(); j++) prev[j] = j;
+        for (int i = 1; i <= x.length(); i++) {
+            cur[0] = i;
+            for (int j = 1; j <= y.length(); j++) {
+                int cost = x.charAt(i - 1) == y.charAt(j - 1) ? 0 : 1;
+                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + cost);
+            }
+            int[] tmp = prev; prev = cur; cur = tmp;
+        }
+        return 1d - (double) prev[y.length()] / Math.max(x.length(), y.length());
     }
 
     @GetMapping("/golden-records")
