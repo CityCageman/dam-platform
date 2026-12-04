@@ -310,6 +310,11 @@ public class IntegrationExecutionService {
         if (!file.startsWith(root)) throw new SyncConfigException("文件不在允许的 file-root 目录内");
         if (!Files.isRegularFile(file)) throw new SyncConfigException("文件不存在: " + pathText);
         if (Files.size(file) > MAX_FILE_BYTES) throw new SyncConfigException("文件超过 20MB 限制");
+        String format = source.getStr("format", "CSV");
+        if ("JSON".equalsIgnoreCase(format)) {
+            executeJsonFileSync(file, source, job, stats);
+            return;
+        }
         String charsetName = source.getStr("encoding", "UTF-8");
         Charset charset;
         try { charset = Charset.forName(charsetName); } catch (Exception e) { throw new SyncConfigException("不支持的编码: " + charsetName); }
@@ -342,6 +347,70 @@ public class IntegrationExecutionService {
                     for (int i = 0; i < columns.size(); i++) {
                         String value = values[i];
                         statement.setObject(i + 1, value == null || value.isEmpty() ? null : value);
+                    }
+                    statement.addBatch();
+                    stats.rowsRead++;
+                    pending++;
+                    if (pending >= 500) {
+                        statement.executeBatch();
+                        connection.commit();
+                        stats.rowsWritten += pending;
+                        pending = 0;
+                    }
+                }
+                if (pending > 0) {
+                    statement.executeBatch();
+                    connection.commit();
+                    stats.rowsWritten += pending;
+                }
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
+    /**
+     * JSON 文件 → JDBC 目标端：支持根数组，或 dataPath 指向对象数组。
+     */
+    private void executeJsonFileSync(Path file, JSONObject source, IntegrationJob job, SyncStats stats) throws Exception {
+        String text = Files.readString(file, Charset.forName(source.getStr("encoding", "UTF-8")));
+        Object parsed = JSONUtil.parse(text);
+        List<JSONObject> rows = new ArrayList<>();
+        if (parsed instanceof cn.hutool.json.JSONArray array) {
+            for (Object item : array) if (item instanceof JSONObject obj) rows.add(obj);
+        } else if (parsed instanceof JSONObject obj) {
+            String dataPath = source.getStr("dataPath");
+            Object data = dataPath == null ? obj : obj.getByPath(dataPath);
+            if (data instanceof cn.hutool.json.JSONArray array) {
+                for (Object item : array) if (item instanceof JSONObject row) rows.add(row);
+            } else {
+                rows.add(obj);
+            }
+        } else {
+            throw new SyncConfigException("JSON 文件根节点必须是对象/数组");
+        }
+        if (rows.isEmpty()) throw new SyncConfigException("JSON 文件没有数据行");
+        if (rows.size() > MAX_FILE_ROWS) throw new SyncConfigException("JSON 文件行数超过 100000 限制");
+        List<String> columns = new ArrayList<>();
+        for (String key : rows.get(0).keySet()) columns.add(validateIdentifier(key, "JSON 字段名"));
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        try (Connection connection = openConnection(target, false)) {
+            connection.setAutoCommit(false);
+            DatabaseMetaData meta = connection.getMetaData();
+            requirePostgres(meta, "目标端");
+            String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
+                    + quoteIdentifier(target.table(), meta) + " ("
+                    + columns.stream().map(c -> {
+                        try { return quoteIdentifier(c, meta); } catch (Exception e) { throw new RuntimeException(e); }
+                    }).collect(java.util.stream.Collectors.joining(", "))
+                    + ") VALUES (" + String.join(", ", java.util.Collections.nCopies(columns.size(), "?")) + ")";
+            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                int pending = 0;
+                for (JSONObject row : rows) {
+                    for (int i = 0; i < columns.size(); i++) {
+                        Object value = row.get(columns.get(i));
+                        statement.setObject(i + 1, value == null || JSONNull.NULL.equals(value) ? null : value);
                     }
                     statement.addBatch();
                     stats.rowsRead++;
