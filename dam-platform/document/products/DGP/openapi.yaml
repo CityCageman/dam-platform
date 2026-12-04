@@ -630,6 +630,65 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/quality/alerts:
+    get:
+      tags:
+      - governance-quality
+      summary: GET /api/quality/alerts
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - governance-quality
+      summary: POST /api/quality/alerts
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/quality/alerts/{id}/resolve:
+    post:
+      tags:
+      - governance-quality
+      summary: POST /api/quality/alerts/{id}/resolve
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/quality/assets/{tableId}/summary:
     get:
       tags:
@@ -662,6 +721,103 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/quality/closure-report:
+    get:
+      tags:
+      - governance-quality
+      summary: GET /api/quality/closure-report
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/quality/issues:
+    get:
+      tags:
+      - governance-quality
+      summary: GET /api/quality/issues
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - governance-quality
+      summary: POST /api/quality/issues
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/quality/issues/{id}/assign:
+    post:
+      tags:
+      - governance-quality
+      summary: POST /api/quality/issues/{id}/assign
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/quality/issues/{id}/close:
+    post:
+      tags:
+      - governance-quality
+      summary: POST /api/quality/issues/{id}/close
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/quality/overview:
     get:
       tags:

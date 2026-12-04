@@ -292,6 +292,77 @@ ALTER SEQUENCE dam_dgp.data_standard_id_seq OWNED BY dam_dgp.data_standard.id;
 
 
 --
+-- Name: quality_alert; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.quality_alert (
+    id bigint NOT NULL,
+    rule_id bigint,
+    rule_name character varying(128),
+    score numeric(8,2),
+    severity character varying(16) DEFAULT 'WARNING'::character varying,
+    status character varying(16) DEFAULT 'OPEN'::character varying,
+    message text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    resolved_at timestamp without time zone
+);
+
+
+--
+-- Name: quality_alert_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.quality_alert_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: quality_alert_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.quality_alert_id_seq OWNED BY dam_dgp.quality_alert.id;
+
+
+--
+-- Name: quality_issue; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.quality_issue (
+    id bigint NOT NULL,
+    alert_id bigint,
+    title character varying(255) NOT NULL,
+    assignee character varying(128),
+    status character varying(16) DEFAULT 'OPEN'::character varying,
+    ticket_id character varying(128),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    closed_at timestamp without time zone
+);
+
+
+--
+-- Name: quality_issue_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.quality_issue_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: quality_issue_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.quality_issue_id_seq OWNED BY dam_dgp.quality_issue.id;
+
+
+--
 -- Name: security_access_application; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -3322,10 +3393,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -3397,20 +3465,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -3670,17 +3724,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -4425,6 +4468,20 @@ ALTER TABLE ONLY dam_dgp.data_standard ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: quality_alert id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_alert ALTER COLUMN id SET DEFAULT nextval('dam_dgp.quality_alert_id_seq'::regclass);
+
+
+--
+-- Name: quality_issue id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_issue ALTER COLUMN id SET DEFAULT nextval('dam_dgp.quality_issue_id_seq'::regclass);
+
+
+--
 -- Name: security_access_application id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -4637,6 +4694,22 @@ ALTER TABLE ONLY dam_dgp.data_standard
 
 
 --
+-- Name: quality_alert quality_alert_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_alert
+    ADD CONSTRAINT quality_alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: quality_issue quality_issue_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_issue
+    ADD CONSTRAINT quality_issue_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: security_access_application security_access_application_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
 --
 
@@ -4829,14 +4902,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -4896,6 +4961,20 @@ CREATE INDEX idx_code_crosswalk_table ON dam_dgp.code_crosswalk USING btree (cod
 --
 
 CREATE INDEX idx_data_standard_category_id ON dam_dgp.data_standard USING btree (category_id);
+
+
+--
+-- Name: idx_quality_alert_status; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE INDEX idx_quality_alert_status ON dam_dgp.quality_alert USING btree (status);
+
+
+--
+-- Name: idx_quality_issue_status; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE INDEX idx_quality_issue_status ON dam_dgp.quality_issue USING btree (status);
 
 
 --
@@ -5029,13 +5108,6 @@ CREATE INDEX idx_ticket_order_related_application_id ON dam_dpm.ticket_order USI
 --
 
 CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btree (related_asset_id);
-
-
---
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
 
 
 --

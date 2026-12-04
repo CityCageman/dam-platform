@@ -6,6 +6,7 @@
         <p class="page-desc">维护字段级质量规则，执行检测并查看通过率、异常样例与趋势。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/quality/closure')">质量闭环</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button :loading="executingAll" @click="executeAll">执行全部</el-button>
         <el-button type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建规则</el-button>
@@ -219,11 +220,14 @@
 
 <script setup lang="ts">
 import { ref, onMounted, nextTick, shallowRef, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { qualityApi, catalogApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh } from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import { getChartTheme } from '@/utils/chartTheme'
+
+const router = useRouter()
 
 const TYPE_OPTIONS = [
   { value: 'completeness', label: '完整性' },

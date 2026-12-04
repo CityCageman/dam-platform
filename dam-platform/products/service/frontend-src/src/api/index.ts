@@ -1002,3 +1002,13 @@ export const studioApi = {
   offline(id: number) { return request.post(`/app-studio/apps/${id}/offline`) },
   versions(id: number) { return request.get(`/app-studio/apps/${id}/versions`) }
 }
+
+export const qualityClosureApi = {
+  report() { return request.get('/quality/closure-report') },
+  alerts(status?: string) { return request.get('/quality/alerts', { params: { status } }) },
+  issues(status?: string) { return request.get('/quality/issues', { params: { status } }) },
+  createAlert(data: any) { return request.post('/quality/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/quality/alerts/${id}/resolve`) },
+  createIssue(data: any) { return request.post('/quality/issues', data) },
+  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
+}
