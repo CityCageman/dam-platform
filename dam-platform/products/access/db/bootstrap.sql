@@ -35,6 +35,16 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: file_target; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.file_target (
+    name text,
+    age text
+);
+
+
+--
 -- Name: integration_checkpoint; Type: TABLE; Schema: dam_dap; Owner: -
 --
 
@@ -64,6 +74,86 @@ CREATE SEQUENCE dam_dap.integration_checkpoint_id_seq
 --
 
 ALTER SEQUENCE dam_dap.integration_checkpoint_id_seq OWNED BY dam_dap.integration_checkpoint.id;
+
+
+--
+-- Name: integration_job; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_job (
+    id bigint NOT NULL,
+    job_code character varying(64) NOT NULL,
+    job_name character varying(128) NOT NULL,
+    source_type character varying(32) NOT NULL,
+    source_config jsonb,
+    target_type character varying(32) NOT NULL,
+    target_config jsonb,
+    sync_mode character varying(32),
+    status character varying(16) DEFAULT 'DRAFT'::character varying NOT NULL,
+    last_run_at timestamp without time zone,
+    last_error text,
+    created_at timestamp without time zone DEFAULT now() NOT NULL,
+    created_by character varying(64),
+    updated_at timestamp without time zone DEFAULT now() NOT NULL,
+    updated_by character varying(64),
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: integration_job_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_job_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_job_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_job_id_seq OWNED BY dam_dap.integration_job.id;
+
+
+--
+-- Name: integration_run; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_run (
+    id bigint NOT NULL,
+    job_id bigint NOT NULL,
+    run_no integer NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying NOT NULL,
+    rows_read bigint DEFAULT 0,
+    rows_written bigint DEFAULT 0,
+    started_at timestamp without time zone,
+    finished_at timestamp without time zone,
+    error_message text,
+    created_at timestamp without time zone DEFAULT now()
+);
+
+
+--
+-- Name: integration_run_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_run_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_run_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_run_id_seq OWNED BY dam_dap.integration_run.id;
 
 
 --
@@ -2440,6 +2530,20 @@ ALTER TABLE ONLY dam_dap.integration_checkpoint ALTER COLUMN id SET DEFAULT next
 
 
 --
+-- Name: integration_job id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_job ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_job_id_seq'::regclass);
+
+
+--
+-- Name: integration_run id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_run ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_run_id_seq'::regclass);
+
+
+--
 -- Name: integration_validation id; Type: DEFAULT; Schema: dam_dap; Owner: -
 --
 
@@ -2579,6 +2683,30 @@ ALTER TABLE ONLY dam_dap.integration_checkpoint
 
 ALTER TABLE ONLY dam_dap.integration_checkpoint
     ADD CONSTRAINT integration_checkpoint_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: integration_job integration_job_job_code_key; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_job
+    ADD CONSTRAINT integration_job_job_code_key UNIQUE (job_code);
+
+
+--
+-- Name: integration_job integration_job_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_job
+    ADD CONSTRAINT integration_job_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: integration_run integration_run_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_run
+    ADD CONSTRAINT integration_run_pkey PRIMARY KEY (id);
 
 
 --
@@ -2731,6 +2859,20 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: idx_integration_job_status; Type: INDEX; Schema: dam_dap; Owner: -
+--
+
+CREATE INDEX idx_integration_job_status ON dam_dap.integration_job USING btree (status);
+
+
+--
+-- Name: idx_integration_run_job; Type: INDEX; Schema: dam_dap; Owner: -
+--
+
+CREATE INDEX idx_integration_run_job ON dam_dap.integration_run USING btree (job_id);
 
 
 --

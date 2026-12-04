@@ -27,6 +27,10 @@ import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.io.BufferedReader;
+import java.nio.charset.Charset;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -147,6 +151,15 @@ public class IntegrationExecutionService {
     @Value("${dam.integration.stale-run-minutes:30}")
     private long staleRunMinutes;
 
+    /** 允许读取的文件根目录；FILE 源端只能读取该目录下的文件 */
+    @Value("${dam.integration.file-root:}")
+    private String fileRoot;
+
+    /** 文件接入最大字节数 */
+    private static final long MAX_FILE_BYTES = 20L * 1024 * 1024;
+    /** 文件接入最大行数 */
+    private static final int MAX_FILE_ROWS = 100_000;
+
     /**
      * 构造执行服务
      *
@@ -184,9 +197,9 @@ public class IntegrationExecutionService {
         if (sourceType == null) {
             throw new BusinessException(400, "源端类型不能为空");
         }
-        if (!TYPE_JDBC.equals(sourceType)) {
+        if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType)) {
             throw new BusinessException(400,
-                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC");
+                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE");
         }
         String targetType = normalizeType(job.getTargetType());
         if (targetType == null) {
@@ -239,10 +252,15 @@ public class IntegrationExecutionService {
 
         SyncStats stats = new SyncStats();
         try {
-            SyncConfig config = parseSyncConfig(job);
-            log.info("集成 JDBC 全量同步开始: jobId={}, runId={}, batchSize={}",
-                    jobId, runId, config.batchSize());
-            executeSync(config, stats);
+            if ("FILE".equals(normalizeType(job.getSourceType()))) {
+                log.info("集成 FILE 同步开始: jobId={}, runId={}", jobId, runId);
+                executeFileSync(job, stats);
+            } else {
+                SyncConfig config = parseSyncConfig(job);
+                log.info("集成 JDBC 全量同步开始: jobId={}, runId={}, batchSize={}",
+                        jobId, runId, config.batchSize());
+                executeSync(config, stats);
+            }
             finishRun(runId, jobId, IntegrationRun.STATUS_SUCCESS,
                     stats.rowsRead, stats.rowsWritten, null);
             taskCenterClient.finish(taskCenterInstanceId, IntegrationRun.STATUS_SUCCESS,
@@ -257,6 +275,77 @@ public class IntegrationExecutionService {
                     stats.rowsRead, stats.rowsWritten, message);
             log.warn("集成 JDBC 全量同步失败: jobId={}, runId={}, rowsRead={}, rowsWritten={}, error={}",
                     jobId, runId, stats.rowsRead, stats.rowsWritten, message);
+        }
+    }
+
+    /**
+     * FILE 源端 → JDBC 目标端的最小 CSV 同步。
+     * 只允许读取 dam.integration.file-root 下的文件，按首行列名写入目标表。
+     */
+    private void executeFileSync(IntegrationJob job, SyncStats stats) throws Exception {
+        if (fileRoot == null || fileRoot.isBlank()) {
+            throw new SyncConfigException("未配置 dam.integration.file-root，FILE 接入不可用");
+        }
+        JSONObject source = JSONUtil.parseObj(job.getSourceConfig());
+        String pathText = source.getStr("path");
+        if (pathText == null || pathText.isBlank()) throw new SyncConfigException("sourceConfig.path 不能为空");
+        Path root = Path.of(fileRoot).toAbsolutePath().normalize();
+        Path file = Path.of(pathText).toAbsolutePath().normalize();
+        if (!file.startsWith(root)) throw new SyncConfigException("文件不在允许的 file-root 目录内");
+        if (!Files.isRegularFile(file)) throw new SyncConfigException("文件不存在: " + pathText);
+        if (Files.size(file) > MAX_FILE_BYTES) throw new SyncConfigException("文件超过 20MB 限制");
+        String charsetName = source.getStr("encoding", "UTF-8");
+        Charset charset;
+        try { charset = Charset.forName(charsetName); } catch (Exception e) { throw new SyncConfigException("不支持的编码: " + charsetName); }
+        String delimiter = source.getStr("delimiter", ",");
+        if (delimiter == null || delimiter.isEmpty()) delimiter = ",";
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        try (Connection connection = openConnection(target, false);
+             BufferedReader reader = Files.newBufferedReader(file, charset)) {
+            connection.setAutoCommit(false);
+            DatabaseMetaData meta = connection.getMetaData();
+            requirePostgres(meta, "目标端");
+            String header = reader.readLine();
+            if (header == null) throw new SyncConfigException("文件为空");
+            String[] rawColumns = header.split(java.util.regex.Pattern.quote(delimiter), -1);
+            List<String> columns = new ArrayList<>();
+            for (String raw : rawColumns) columns.add(validateIdentifier(raw.trim(), "CSV 列名"));
+            String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
+                    + quoteIdentifier(target.table(), meta) + " ("
+                    + columns.stream().map(c -> {
+                        try { return quoteIdentifier(c, meta); } catch (Exception e) { throw new RuntimeException(e); }
+                    }).collect(java.util.stream.Collectors.joining(", "))
+                    + ") VALUES (" + String.join(", ", java.util.Collections.nCopies(columns.size(), "?")) + ")";
+            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                String line;
+                int pending = 0;
+                while ((line = reader.readLine()) != null) {
+                    if (stats.rowsRead >= MAX_FILE_ROWS) throw new SyncConfigException("文件行数超过 100000 限制");
+                    String[] values = line.split(java.util.regex.Pattern.quote(delimiter), -1);
+                    if (values.length < columns.size()) throw new SyncConfigException("CSV 行列数少于表头");
+                    for (int i = 0; i < columns.size(); i++) {
+                        String value = values[i];
+                        statement.setObject(i + 1, value == null || value.isEmpty() ? null : value);
+                    }
+                    statement.addBatch();
+                    stats.rowsRead++;
+                    pending++;
+                    if (pending >= 500) {
+                        statement.executeBatch();
+                        connection.commit();
+                        stats.rowsWritten += pending;
+                        pending = 0;
+                    }
+                }
+                if (pending > 0) {
+                    statement.executeBatch();
+                    connection.commit();
+                    stats.rowsWritten += pending;
+                }
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
         }
     }
 
