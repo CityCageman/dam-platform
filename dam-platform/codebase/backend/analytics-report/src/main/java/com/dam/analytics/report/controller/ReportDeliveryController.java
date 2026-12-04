@@ -56,6 +56,40 @@ public class ReportDeliveryController {
                 .body(bytes);
     }
 
+    @PostMapping("/{id}/export/excel")
+    public ResponseEntity<byte[]> exportExcel(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> params = b != null && b.get("params") instanceof Map ? (Map<String, Object>) b.get("params") : Map.of();
+        Long dataSourceId = b != null && b.get("dataSourceId") instanceof Number n ? n.longValue() : null;
+        Map<String, Object> result = reportService.run(id, params, dataSourceId);
+        List<String> columns = new ArrayList<>();
+        if (result.get("columns") instanceof List<?> list) for (Object c : list) columns.add(String.valueOf(c));
+        try (org.apache.poi.xssf.usermodel.XSSFWorkbook workbook = new org.apache.poi.xssf.usermodel.XSSFWorkbook()) {
+            org.apache.poi.ss.usermodel.Sheet sheet = workbook.createSheet("report");
+            org.apache.poi.ss.usermodel.Row header = sheet.createRow(0);
+            for (int i = 0; i < columns.size(); i++) header.createCell(i).setCellValue(columns.get(i));
+            if (result.get("rows") instanceof List<?> rows) {
+                int r = 1;
+                for (Object rowObj : rows) {
+                    if (!(rowObj instanceof Map<?, ?> row)) continue;
+                    org.apache.poi.ss.usermodel.Row excelRow = sheet.createRow(r++);
+                    for (int i = 0; i < columns.size(); i++) {
+                        Object v = row.get(columns.get(i));
+                        excelRow.createCell(i).setCellValue(v == null ? "" : String.valueOf(v));
+                    }
+                }
+            }
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            workbook.write(out);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report-" + id + ".xlsx")
+                    .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+                    .body(out.toByteArray());
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(500, "Excel 导出失败");
+        }
+    }
+
     @GetMapping("/{id}/subscriptions")
     public Result<List<Map<String, Object>>> subscriptions(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_subscription WHERE report_id=? ORDER BY id DESC", id));

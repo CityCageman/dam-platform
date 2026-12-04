@@ -113,7 +113,7 @@
 112,指标与分析,RPT,报表分析,自助分析,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 SQL 自助查询接口和页面，可视化建模待补,RPT-112
 113,指标与分析,RPT,报表分析,看板,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,cards,RPT-113
 114,指标与分析,RPT,报表分析,下钻,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,drill,RPT-114
-115,指标与分析,RPT,报表分析,导出,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 CSV 导出接口，Excel/PDF 和异步导出待补,RPT-115
+115,指标与分析,RPT,报表分析,导出,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 CSV/Excel 导出接口，PDF/异步导出待补,RPT-115
 116,指标与分析,RPT,报表分析,订阅,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有订阅配置/启停/定时扫描/邮件发送器（未配置SMTP则SKIPPED）/投递日志,RPT-116
 117,指标与分析,RPT,报表分析,报表血缘,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有血缘登记/查询接口，SQL 自动解析待补,RPT-117
 118,数据服务与市场,DS,数据服务,数据API定义,已实现,DSP,service-api,/api/data-service/**,P2,apis,DS-118
