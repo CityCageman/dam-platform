@@ -1074,3 +1074,11 @@ export const aiGovernanceApi = {
   evaluations() { return request.get('/ai-workbench/evaluations') },
   addEvaluation(data: any) { return request.post('/ai-workbench/evaluations', data) }
 }
+
+export const taskOpsApi = {
+  calendars() { return request.get('/task-center/calendars') },
+  createCalendar(data: any) { return request.post('/task-center/calendars', data) },
+  alerts(status?: string) { return request.get('/task-center/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/task-center/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/task-center/alerts/${id}/resolve`) }
+}

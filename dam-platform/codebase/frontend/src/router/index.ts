@@ -135,6 +135,7 @@ const routes = [
       { path: 'agent/governance', component: () => import('@/views/agent/AiGovernance.vue'), meta: { title: 'AI 治理', icon: 'CircleCheck' } },
       // 平台与运维
       { path: 'task-center', component: () => import('@/views/taskCenter/TaskCenter.vue'), meta: moduleMeta('TC', '任务中心', 'Tickets') },
+      { path: 'task-center/operations', component: () => import('@/views/taskCenter/TaskOperations.vue'), meta: { title: '任务运维', icon: 'Operation' } },
       { path: 'operations', component: () => import('@/views/operations/Index.vue'), meta: moduleMeta('OPS', '工单中心', 'Tickets') },
       { path: 'observability', component: () => import('@/views/observability/ObservabilityHome.vue'), meta: { title: '可观测', icon: 'DataLine' } },
       // 固定入口：个人中心 / 系统配置始终使用门户模式

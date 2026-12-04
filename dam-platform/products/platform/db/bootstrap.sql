@@ -2018,6 +2018,75 @@ ALTER SEQUENCE dam_dpm.sys_user_role_id_seq OWNED BY dam_dpm.sys_user_role.id;
 
 
 --
+-- Name: task_alert; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.task_alert (
+    id bigint NOT NULL,
+    task_instance_id bigint,
+    task_name character varying(128),
+    severity character varying(16) DEFAULT 'WARNING'::character varying,
+    status character varying(16) DEFAULT 'OPEN'::character varying,
+    message character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    resolved_at timestamp without time zone
+);
+
+
+--
+-- Name: task_alert_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.task_alert_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: task_alert_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.task_alert_id_seq OWNED BY dam_dpm.task_alert.id;
+
+
+--
+-- Name: task_calendar; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.task_calendar (
+    id bigint NOT NULL,
+    calendar_code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    timezone character varying(64) DEFAULT 'Asia/Shanghai'::character varying,
+    workdays text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: task_calendar_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.task_calendar_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: task_calendar_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.task_calendar_id_seq OWNED BY dam_dpm.task_calendar.id;
+
+
+--
 -- Name: ticket_comment; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -2786,6 +2855,20 @@ ALTER TABLE ONLY dam_dpm.sys_user_role ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: task_alert id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_alert ALTER COLUMN id SET DEFAULT nextval('dam_dpm.task_alert_id_seq'::regclass);
+
+
+--
+-- Name: task_calendar id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_calendar ALTER COLUMN id SET DEFAULT nextval('dam_dpm.task_calendar_id_seq'::regclass);
+
+
+--
 -- Name: ticket_comment id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -3001,6 +3084,30 @@ ALTER TABLE ONLY dam_dpm.sys_user_role
 
 
 --
+-- Name: task_alert task_alert_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_alert
+    ADD CONSTRAINT task_alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: task_calendar task_calendar_calendar_code_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_calendar
+    ADD CONSTRAINT task_calendar_calendar_code_key UNIQUE (calendar_code);
+
+
+--
+-- Name: task_calendar task_calendar_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_calendar
+    ADD CONSTRAINT task_calendar_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: ticket_comment ticket_comment_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -3127,6 +3234,13 @@ CREATE INDEX idx_sys_menu_parent ON dam_dpm.sys_menu USING btree (parent_id);
 --
 
 CREATE INDEX idx_sys_menu_path ON dam_dpm.sys_menu USING btree (path);
+
+
+--
+-- Name: idx_task_alert_status; Type: INDEX; Schema: dam_dpm; Owner: -
+--
+
+CREATE INDEX idx_task_alert_status ON dam_dpm.task_alert USING btree (status);
 
 
 --
