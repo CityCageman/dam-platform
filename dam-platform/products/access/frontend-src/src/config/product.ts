@@ -31,7 +31,7 @@ export function productAllowsPath(path: string): boolean {
   if (path === '/login' || path === '/profile') return true
   if (path === '/portal' || path === '/') return true
   const allowed: Record<string, string[]> = {
-    DAM: ['/catalog', '/catalog-detail', '/metadata', '/storage'],
+    DAM: ['/catalog', '/catalog-detail', '/metadata', '/storage', '/mdm'],
     DPM: ['/portal', '/task-center', '/operations', '/system-config', '/cockpit', '/observability'],
     DAP: ['/integration', '/data-sources'],
     DGP: ['/standard', '/quality', '/security', '/lifecycle', '/lineage'],

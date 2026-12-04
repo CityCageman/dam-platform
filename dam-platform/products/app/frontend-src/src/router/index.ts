@@ -99,6 +99,7 @@ const routes = [
       { path: 'catalog-detail/:id', component: () => import('@/views/catalog/AssetDetail.vue'), meta: moduleMeta('DAM', '资产详情', 'Document') },
       { path: 'metadata', component: () => import('@/views/catalog/MetadataCollection.vue'), meta: moduleMeta('DAM', '元数据管理', 'DataBoard') },
       { path: 'storage', component: () => import('@/views/storage/StorageHome.vue'), meta: { title: '存储与计算', icon: 'Coin' } },
+      { path: 'mdm', component: () => import('@/views/mdm/MdmHome.vue'), meta: { title: '主数据管理', icon: 'Connection' } },
       { path: 'data-sources', component: () => import('@/views/catalog/DataSourceList.vue'), meta: moduleMeta('INT', '数据源管理', 'Connection') },
       // 标准与模型
       { path: 'models', component: () => import('@/views/catalog/ModelManagement.vue'), meta: moduleMeta('MDL', '模型管理', 'Collection') },

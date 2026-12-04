@@ -2148,6 +2148,431 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/mdm/distributions:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/distributions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/distributions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/domains:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/domains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/domains/{id}:
+    delete:
+      tags:
+      - asset-mdm
+      summary: DELETE /api/mdm/domains/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-mdm
+      summary: PUT /api/mdm/domains/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/entities:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/entities
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/entities
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/entities/{id}:
+    delete:
+      tags:
+      - asset-mdm
+      summary: DELETE /api/mdm/entities/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-mdm
+      summary: PUT /api/mdm/entities/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/golden-records:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/golden-records
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/golden-records
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/golden-records/merge:
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/golden-records/merge
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/golden-records/{id}:
+    put:
+      tags:
+      - asset-mdm
+      summary: PUT /api/mdm/golden-records/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/golden-records/{id}/versions:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/golden-records/{id}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/mdm/match-rules:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/match-rules
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/match-rules
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/match-rules/{id}:
+    delete:
+      tags:
+      - asset-mdm
+      summary: DELETE /api/mdm/match-rules/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/mdm/overview:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/overview
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/mdm/sources:
+    get:
+      tags:
+      - asset-mdm
+      summary: GET /api/mdm/sources
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-mdm
+      summary: POST /api/mdm/sources
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/mdm/sources/{id}:
+    delete:
+      tags:
+      - asset-mdm
+      summary: DELETE /api/mdm/sources/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-mdm
+      summary: PUT /api/mdm/sources/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/mdm/status:
     get:
       tags:

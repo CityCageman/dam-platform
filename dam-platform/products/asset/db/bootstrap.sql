@@ -6336,6 +6336,241 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: mdm_distribution; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_distribution (
+    id bigint NOT NULL,
+    golden_record_id bigint NOT NULL,
+    target_system character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_distribution_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_distribution_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_distribution_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_distribution_id_seq OWNED BY dam_mdm.mdm_distribution.id;
+
+
+--
+-- Name: mdm_domain; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_domain (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(512),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_domain_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_domain_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_domain_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_domain_id_seq OWNED BY dam_mdm.mdm_domain.id;
+
+
+--
+-- Name: mdm_entity; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_entity (
+    id bigint NOT NULL,
+    domain_id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    table_name character varying(128),
+    description character varying(512),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_entity_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_entity_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_entity_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_entity_id_seq OWNED BY dam_mdm.mdm_entity.id;
+
+
+--
+-- Name: mdm_golden_record; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_golden_record (
+    id bigint NOT NULL,
+    entity_id bigint NOT NULL,
+    business_key character varying(255) NOT NULL,
+    data_json text,
+    version integer DEFAULT 1,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_golden_record_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_golden_record_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_golden_record_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_golden_record_id_seq OWNED BY dam_mdm.mdm_golden_record.id;
+
+
+--
+-- Name: mdm_match_rule; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_match_rule (
+    id bigint NOT NULL,
+    entity_id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    rule_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_match_rule_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_match_rule_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_match_rule_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_match_rule_id_seq OWNED BY dam_mdm.mdm_match_rule.id;
+
+
+--
+-- Name: mdm_source; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_source (
+    id bigint NOT NULL,
+    entity_id bigint NOT NULL,
+    source_system character varying(128) NOT NULL,
+    source_table character varying(128),
+    match_keys character varying(512),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_source_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_source_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_source_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_source_id_seq OWNED BY dam_mdm.mdm_source.id;
+
+
+--
+-- Name: mdm_version; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_version (
+    id bigint NOT NULL,
+    entity_id bigint,
+    golden_record_id bigint,
+    version integer,
+    snapshot_json text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mdm_version_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_version_id_seq OWNED BY dam_mdm.mdm_version.id;
+
+
+--
 -- Name: sto_compute_resource; Type: TABLE; Schema: dam_sto; Owner: -
 --
 
@@ -6887,6 +7122,55 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: mdm_distribution id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_distribution ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_distribution_id_seq'::regclass);
+
+
+--
+-- Name: mdm_domain id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_domain ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_domain_id_seq'::regclass);
+
+
+--
+-- Name: mdm_entity id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_entity ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_entity_id_seq'::regclass);
+
+
+--
+-- Name: mdm_golden_record id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_golden_record ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_golden_record_id_seq'::regclass);
+
+
+--
+-- Name: mdm_match_rule id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_match_rule ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_match_rule_id_seq'::regclass);
+
+
+--
+-- Name: mdm_source id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_source ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_source_id_seq'::regclass);
+
+
+--
+-- Name: mdm_version id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_version ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_version_id_seq'::regclass);
+
+
+--
 -- Name: sto_compute_resource id; Type: DEFAULT; Schema: dam_sto; Owner: -
 --
 
@@ -7304,6 +7588,70 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: mdm_distribution mdm_distribution_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_distribution
+    ADD CONSTRAINT mdm_distribution_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_domain mdm_domain_code_key; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_domain
+    ADD CONSTRAINT mdm_domain_code_key UNIQUE (code);
+
+
+--
+-- Name: mdm_domain mdm_domain_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_domain
+    ADD CONSTRAINT mdm_domain_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_entity mdm_entity_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_entity
+    ADD CONSTRAINT mdm_entity_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_golden_record mdm_golden_record_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_golden_record
+    ADD CONSTRAINT mdm_golden_record_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_match_rule mdm_match_rule_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_match_rule
+    ADD CONSTRAINT mdm_match_rule_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_source mdm_source_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_source
+    ADD CONSTRAINT mdm_source_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mdm_version mdm_version_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_version
+    ADD CONSTRAINT mdm_version_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: sto_compute_resource sto_compute_resource_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
 --
 
@@ -7644,6 +7992,34 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_mdm_entity_domain; Type: INDEX; Schema: dam_mdm; Owner: -
+--
+
+CREATE INDEX idx_mdm_entity_domain ON dam_mdm.mdm_entity USING btree (domain_id);
+
+
+--
+-- Name: idx_mdm_gr_entity; Type: INDEX; Schema: dam_mdm; Owner: -
+--
+
+CREATE INDEX idx_mdm_gr_entity ON dam_mdm.mdm_golden_record USING btree (entity_id);
+
+
+--
+-- Name: uk_mdm_entity_domain_code; Type: INDEX; Schema: dam_mdm; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_mdm_entity_domain_code ON dam_mdm.mdm_entity USING btree (domain_id, code);
+
+
+--
+-- Name: uk_mdm_gr_entity_key; Type: INDEX; Schema: dam_mdm; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_mdm_gr_entity_key ON dam_mdm.mdm_golden_record USING btree (entity_id, business_key);
 
 
 --

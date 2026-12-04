@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（141 个）
+## 端点清单（164 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -142,6 +142,29 @@ token: <JWT>
 | asset-catalog | GET | `/api/catalog/tags` |
 | asset-catalog | POST | `/api/catalog/tags` |
 | asset-catalog | DELETE | `/api/catalog/tags/{id}` |
+| asset-mdm | GET | `/api/mdm/distributions` |
+| asset-mdm | POST | `/api/mdm/distributions` |
+| asset-mdm | GET | `/api/mdm/domains` |
+| asset-mdm | POST | `/api/mdm/domains` |
+| asset-mdm | DELETE | `/api/mdm/domains/{id}` |
+| asset-mdm | PUT | `/api/mdm/domains/{id}` |
+| asset-mdm | GET | `/api/mdm/entities` |
+| asset-mdm | POST | `/api/mdm/entities` |
+| asset-mdm | DELETE | `/api/mdm/entities/{id}` |
+| asset-mdm | PUT | `/api/mdm/entities/{id}` |
+| asset-mdm | GET | `/api/mdm/golden-records` |
+| asset-mdm | POST | `/api/mdm/golden-records` |
+| asset-mdm | POST | `/api/mdm/golden-records/merge` |
+| asset-mdm | PUT | `/api/mdm/golden-records/{id}` |
+| asset-mdm | GET | `/api/mdm/golden-records/{id}/versions` |
+| asset-mdm | GET | `/api/mdm/match-rules` |
+| asset-mdm | POST | `/api/mdm/match-rules` |
+| asset-mdm | DELETE | `/api/mdm/match-rules/{id}` |
+| asset-mdm | GET | `/api/mdm/overview` |
+| asset-mdm | GET | `/api/mdm/sources` |
+| asset-mdm | POST | `/api/mdm/sources` |
+| asset-mdm | DELETE | `/api/mdm/sources/{id}` |
+| asset-mdm | PUT | `/api/mdm/sources/{id}` |
 | asset-mdm | GET | `/api/mdm/status` |
 | asset-storage | GET | `/api/storage/compute` |
 | asset-storage | POST | `/api/storage/compute` |

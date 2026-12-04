@@ -20,8 +20,8 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 85 |
-| 骨架 | 16 |
+| 部分实现 | 93 |
+| 骨架 | 8 |
 | 缺失 | 43 |
 
 ## 明细
@@ -40,14 +40,14 @@
 | 10 | 数据资产与主数据 | DAM-数据资产管理 | 资产版本 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 11 | 数据资产与主数据 | DAM-数据资产管理 | 收藏与评价 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 12 | 数据资产与主数据 | DAM-数据资产管理 | 数据契约 | 缺失 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 13 | 数据资产与主数据 | MDM-主数据管理 | 主数据域 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 14 | 数据资产与主数据 | MDM-主数据管理 | 实体模型 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 15 | 数据资产与主数据 | MDM-主数据管理 | 主数据接入 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 16 | 数据资产与主数据 | MDM-主数据管理 | 匹配与合并 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 17 | 数据资产与主数据 | MDM-主数据管理 | 黄金记录 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 18 | 数据资产与主数据 | MDM-主数据管理 | 主数据分发 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 19 | 数据资产与主数据 | MDM-主数据管理 | 主数据质量 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 20 | 数据资产与主数据 | MDM-主数据管理 | 主数据版本 | 骨架 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 13 | 数据资产与主数据 | MDM-主数据管理 | 主数据域 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 14 | 数据资产与主数据 | MDM-主数据管理 | 实体模型 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 15 | 数据资产与主数据 | MDM-主数据管理 | 主数据接入 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 16 | 数据资产与主数据 | MDM-主数据管理 | 匹配与合并 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 17 | 数据资产与主数据 | MDM-主数据管理 | 黄金记录 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 18 | 数据资产与主数据 | MDM-主数据管理 | 主数据分发 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 19 | 数据资产与主数据 | MDM-主数据管理 | 主数据质量 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
+| 20 | 数据资产与主数据 | MDM-主数据管理 | 主数据版本 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 21 | 标准与模型 | STD-数据标准 | 标准分类 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 22 | 标准与模型 | STD-数据标准 | 数据元 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 23 | 标准与模型 | STD-数据标准 | 码表 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |

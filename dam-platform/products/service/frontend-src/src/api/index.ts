@@ -972,3 +972,14 @@ export const observabilityApi = {
   alerts() { return request.get('/observability/alerts') },
   resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) }
 }
+
+export const mdmApi = {
+  overview() { return request.get('/mdm/overview') },
+  domains() { return request.get('/mdm/domains') },
+  entities(domainId?: number) { return request.get('/mdm/entities', { params: { domainId } }) },
+  sources(entityId?: number) { return request.get('/mdm/sources', { params: { entityId } }) },
+  matchRules(entityId?: number) { return request.get('/mdm/match-rules', { params: { entityId } }) },
+  goldenRecords(entityId?: number) { return request.get('/mdm/golden-records', { params: { entityId } }) },
+  distributions() { return request.get('/mdm/distributions') },
+  merge(data: any) { return request.post('/mdm/golden-records/merge', data) }
+}

@@ -2,6 +2,12 @@ server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: 8106
 spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5432/dam_asset}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 8
   application:
     name: asset-mdm
   profiles:
@@ -9,6 +15,8 @@ spring:
   cloud:
     nacos:
       config:
+        import-check:
+          enabled: false
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
