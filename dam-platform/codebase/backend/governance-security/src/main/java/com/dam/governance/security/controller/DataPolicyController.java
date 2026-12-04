@@ -18,24 +18,30 @@ public class DataPolicyController {
 
     @GetMapping("/data-policies")
     public Result<List<Map<String, Object>>> list() {
-        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.security_data_policy ORDER BY id DESC"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.security_data_policy ORDER BY priority, id DESC"));
     }
 
     @PostMapping("/data-policies")
     public Result<Void> create(@RequestBody Map<String, Object> b) {
         String type = String.valueOf(b.getOrDefault("policyType", "COLUMN"));
         if (!"ROW".equals(type) && !"COLUMN".equals(type)) throw new com.dam.platform.common.exception.BusinessException(400, "policyType 仅支持 ROW/COLUMN");
-        jdbc.update("INSERT INTO dam_dgp.security_data_policy(policy_name,table_id,table_name,column_name,role_code,policy_type,expression,mask_rule,status) VALUES(?,?,?,?,?,?,?,?,?)",
+        Long duplicate = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM dam_dgp.security_data_policy
+                WHERE status='ACTIVE' AND table_name=? AND policy_type=?
+                  AND COALESCE(column_name,'')=COALESCE(?,'') AND COALESCE(role_code,'')=COALESCE(?,'')
+                """, Long.class, b.get("tableName"), type, b.get("columnName"), b.get("roleCode"));
+        if (duplicate != null && duplicate > 0) throw new com.dam.platform.common.exception.BusinessException(409, "存在相同表/列/角色的启用策略");
+        jdbc.update("INSERT INTO dam_dgp.security_data_policy(policy_name,table_id,table_name,column_name,role_code,policy_type,expression,mask_rule,status,priority) VALUES(?,?,?,?,?,?,?,?,?,?)",
                 b.get("policyName"), b.get("tableId"), b.get("tableName"), b.get("columnName"), b.get("roleCode"),
-                type, b.get("expression"), b.get("maskRule"), b.getOrDefault("status", "ACTIVE"));
+                type, b.get("expression"), b.get("maskRule"), b.getOrDefault("status", "ACTIVE"), b.getOrDefault("priority", 100));
         return Result.success();
     }
 
     @PutMapping("/data-policies/{id}")
     public Result<Void> update(@PathVariable long id, @RequestBody Map<String, Object> b) {
-        jdbc.update("UPDATE dam_dgp.security_data_policy SET policy_name=?,table_id=?,table_name=?,column_name=?,role_code=?,policy_type=?,expression=?,mask_rule=?,status=? WHERE id=?",
+        jdbc.update("UPDATE dam_dgp.security_data_policy SET policy_name=?,table_id=?,table_name=?,column_name=?,role_code=?,policy_type=?,expression=?,mask_rule=?,status=?,priority=? WHERE id=?",
                 b.get("policyName"), b.get("tableId"), b.get("tableName"), b.get("columnName"), b.get("roleCode"),
-                b.getOrDefault("policyType", "COLUMN"), b.get("expression"), b.get("maskRule"), b.getOrDefault("status", "ACTIVE"), id);
+                b.getOrDefault("policyType", "COLUMN"), b.get("expression"), b.get("maskRule"), b.getOrDefault("status", "ACTIVE"), b.getOrDefault("priority", 100), id);
         return Result.success();
     }
 
@@ -48,7 +54,7 @@ public class DataPolicyController {
             throw new com.dam.platform.common.exception.BusinessException(400, "仅支持单条 SELECT");
         }
         List<Map<String, Object>> policies = jdbc.queryForList(
-                "SELECT * FROM dam_dgp.security_data_policy WHERE status='ACTIVE' AND table_name=? AND (role_code IS NULL OR role_code=?)",
+                "SELECT * FROM dam_dgp.security_data_policy WHERE status='ACTIVE' AND table_name=? AND (role_code IS NULL OR role_code=?) ORDER BY priority",
                 tableName, roleCode);
         List<String> rows = new ArrayList<>();
         List<Map<String, Object>> columns = new ArrayList<>();

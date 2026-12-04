@@ -1079,7 +1079,8 @@ CREATE TABLE dam_dgp.security_data_policy (
     expression character varying(1024),
     mask_rule character varying(128),
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    priority integer DEFAULT 100
 );
 
 
@@ -5381,6 +5382,13 @@ CREATE INDEX idx_security_masking_policy_target_id ON dam_dgp.security_masking_p
 --
 
 CREATE INDEX idx_security_masking_policy_target_type ON dam_dgp.security_masking_policy USING btree (target_type);
+
+
+--
+-- Name: idx_security_policy_priority; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE INDEX idx_security_policy_priority ON dam_dgp.security_data_policy USING btree (priority);
 
 
 --
