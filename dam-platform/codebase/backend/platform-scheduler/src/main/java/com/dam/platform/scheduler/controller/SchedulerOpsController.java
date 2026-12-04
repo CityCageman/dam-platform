@@ -11,9 +11,12 @@ import java.util.*;
 public class SchedulerOpsController {
 
     private final JdbcTemplate jdbc;
+    private final com.dam.platform.scheduler.service.SchedulerService schedulerService;
 
-    public SchedulerOpsController(JdbcTemplate jdbc) {
+    public SchedulerOpsController(JdbcTemplate jdbc,
+                                  com.dam.platform.scheduler.service.SchedulerService schedulerService) {
         this.jdbc = jdbc;
+        this.schedulerService = schedulerService;
     }
 
     @GetMapping("/backfills")
@@ -26,6 +29,16 @@ public class SchedulerOpsController {
         jdbc.update("INSERT INTO dam_dpm.schedule_backfill(job_id,start_date,end_date,status,created_by) VALUES(?,?::date,?::date,?,?)",
                 jobId, text(b, "startDate"), text(b, "endDate"), textOr(b, "status", "PENDING"), text(b, "createdBy"));
         return Result.success();
+    }
+
+    @PostMapping("/backfills/{id}/execute")
+    public Result<Map<String, Object>> executeBackfill(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpm.schedule_backfill WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "补数据记录不存在");
+        Long jobId = ((Number) rows.get(0).get("job_id")).longValue();
+        jdbc.update("UPDATE dam_dpm.schedule_backfill SET status='RUNNING' WHERE id=?", id);
+        Map<String, Object> run = schedulerService.triggerJob(jobId);
+        return Result.success(Map.of("backfillId", id, "jobId", jobId, "run", run));
     }
 
     @PostMapping("/backfills/{id}/status")

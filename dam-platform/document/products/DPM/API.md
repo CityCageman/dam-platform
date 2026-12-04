@@ -25,7 +25,7 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（108 个）
+## 端点清单（109 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -79,6 +79,7 @@ token: <JWT>
 | platform-portal | GET | `/api/portal/home/summary` |
 | platform-portal | GET | `/api/portal/status` |
 | platform-scheduler | GET | `/api/scheduler/backfills` |
+| platform-scheduler | POST | `/api/scheduler/backfills/{id}/execute` |
 | platform-scheduler | POST | `/api/scheduler/backfills/{id}/status` |
 | platform-scheduler | GET | `/api/scheduler/calendars` |
 | platform-scheduler | POST | `/api/scheduler/calendars` |

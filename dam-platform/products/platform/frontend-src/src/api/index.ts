@@ -1016,7 +1016,8 @@ export const qualityClosureApi = {
   createAlert(data: any) { return request.post('/quality/alerts', data) },
   resolveAlert(id: number) { return request.post(`/quality/alerts/${id}/resolve`) },
   createIssue(data: any) { return request.post('/quality/issues', data) },
-  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
+  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) },
+  exportReport() { return request.get('/quality/closure-report/export', { responseType: 'blob' }) }
 }
 
 export const metricGovernanceApi = {
@@ -1108,7 +1109,11 @@ export const modelGovernanceApi = {
   layers() { return request.get('/catalog/models/layers') },
   createLayer(data: any) { return request.post('/catalog/models/layers', data) },
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
-  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) },
+  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) },
+  approval(modelId: number) { return request.get(`/catalog/models/${modelId}/approval`) },
+  approveModel(modelId: number) { return request.post(`/catalog/models/${modelId}/approve`, {}) },
+  rejectModel(modelId: number) { return request.post(`/catalog/models/${modelId}/reject`, {}) }
 }
 
 export const namingRuleApi = {
@@ -1174,7 +1179,9 @@ export const dataMapApi = {
 export const marketBillingApi = {
   bills(period?: string) { return request.get('/app-market/bills', { params: { period } }) },
   generate(period: string) { return request.post('/app-market/bills/generate', { period }) },
-  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) }
+  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) },
+  invoice(id: number) { return request.post(`/app-market/bills/${id}/invoice`) },
+  invoices() { return request.get('/app-market/invoices') }
 }
 
 export const dataPolicyApi = {
@@ -1182,4 +1189,13 @@ export const dataPolicyApi = {
   create(data: any) { return request.post('/security/data-policies', data) },
   update(id: number, data: any) { return request.put(`/security/data-policies/${id}`, data) },
   remove(id: number) { return request.delete(`/security/data-policies/${id}`) }
+}
+
+export const standardVersionApi = {
+  versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
+  snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
+  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) },
+  rollback(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/rollback`) },
+  approve(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/approve`, {}) },
+  reject(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/reject`, {}) }
 }
