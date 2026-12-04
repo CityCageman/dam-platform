@@ -102,6 +102,10 @@ public class StandardVersionController {
                   comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
                 """, versionId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
         jdbc.update("UPDATE dam_dgp.standard_version SET status='APPROVED' WHERE id=? AND standard_id=?", versionId, standardId);
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'INFO', 'UNREAD')",
+                    "标准版本审批通过", "标准 " + standardId + " 版本 " + versionId + " 已通过审批");
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
@@ -114,6 +118,10 @@ public class StandardVersionController {
                   comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
                 """, versionId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
         jdbc.update("UPDATE dam_dgp.standard_version SET status='REJECTED' WHERE id=? AND standard_id=?", versionId, standardId);
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",
+                    "标准版本被驳回", "标准 " + standardId + " 版本 " + versionId + " 被驳回");
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
