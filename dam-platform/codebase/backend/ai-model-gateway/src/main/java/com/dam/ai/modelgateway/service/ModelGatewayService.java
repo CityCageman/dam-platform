@@ -9,6 +9,8 @@ import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.Map;
@@ -27,6 +29,7 @@ public class ModelGatewayService {
 
     private final ModelGatewayClient agentClient;
     private final ModelGatewayProperties properties;
+    private final ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /** 流式转发线程池（阻塞式 HTTP 调用在独立线程执行，避免占用 Servlet 线程） */
     private final ExecutorService streamExecutor = Executors.newCachedThreadPool();
@@ -73,7 +76,13 @@ public class ModelGatewayService {
     public ChatCompletionResponse complete(ChatRequest request) {
         ModelConfigProperties config = properties.of(request.getAgentType());
         try {
-            return agentClient.complete(config, request.getMessages(), request.getModel(), request.getTemperature(), request.getMaxTokens());
+            ChatCompletionResponse response = agentClient.complete(config, request.getMessages(), request.getModel(), request.getTemperature(), request.getMaxTokens());
+            try {
+                JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
+                if (jdbc != null) jdbc.update("INSERT INTO dam_ai.model_usage(agent_type,model,prompt_tokens,completion_tokens,total_tokens) VALUES(?,?,?,?,?)",
+                        request.getAgentType(), response.getModel(), response.getPromptTokens(), response.getCompletionTokens(), response.getTotalTokens());
+            } catch (Exception ignored) { }
+            return response;
         } catch (Exception e) {
             log.error("智能体一次性调用失败", e);
             throw new BusinessException("智能体调用失败: " + e.getMessage());

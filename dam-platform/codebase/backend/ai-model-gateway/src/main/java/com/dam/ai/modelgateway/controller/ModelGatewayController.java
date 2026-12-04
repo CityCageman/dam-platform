@@ -5,6 +5,9 @@ import com.dam.ai.modelgateway.dto.ChatCompletionResponse;
 import com.dam.ai.modelgateway.dto.ChatRequest;
 import com.dam.ai.modelgateway.service.ModelGatewayService;
 import com.dam.platform.common.vo.Result;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.GetMapping;
+import java.util.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -31,6 +34,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 public class ModelGatewayController {
 
     private final ModelGatewayService gatewayService;
+    private final org.springframework.beans.factory.ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /**
      * 流式对话（独立聊天窗口）
@@ -44,6 +48,20 @@ public class ModelGatewayController {
     /**
      * 一次性完成（业务嵌入）
      */
+    @GetMapping("/usage/summary")
+    public Result<Map<String, Object>> usageSummary() {
+        JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
+        Map<String, Object> data = new LinkedHashMap<>();
+        if (jdbc == null) {
+            data.put("total", Map.of("tokens", 0, "calls", 0));
+            data.put("byModel", List.of());
+            return Result.success(data);
+        }
+        data.put("total", jdbc.queryForMap("SELECT COALESCE(SUM(total_tokens),0) AS tokens, COUNT(*) AS calls FROM dam_ai.model_usage"));
+        data.put("byModel", jdbc.queryForList("SELECT model, SUM(total_tokens) AS tokens, COUNT(*) AS calls FROM dam_ai.model_usage GROUP BY model ORDER BY tokens DESC"));
+        return Result.success(data);
+    }
+
     @PostMapping("/complete")
     public Result<ChatCompletionResponse> complete(@Valid @RequestBody ChatRequest request) {
         StpUtil.checkLogin();
