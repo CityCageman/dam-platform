@@ -12,7 +12,7 @@
         <el-table :data="layers" size="small" border><el-table-column prop="code" label="编码" /><el-table-column prop="name" label="名称" /><el-table-column prop="layer_level" label="层级" /></el-table>
       </el-tab-pane>
       <el-tab-pane label="DDL" name="ddl">
-        <el-form inline><el-form-item label="模型 ID"><el-input-number v-model="modelId" :min="1" /></el-form-item><el-form-item><el-button @click="loadDdl">查询</el-button></el-form-item></el-form>
+        <el-form inline><el-form-item label="模型 ID"><el-input-number v-model="modelId" :min="1" /></el-form-item><el-form-item><el-button @click="loadDdl">查询</el-button><el-button type="primary" @click="generateDdl">生成 DDL</el-button></el-form-item></el-form>
         <pre>{{ ddl }}</pre>
       </el-tab-pane>
     </el-tabs>
@@ -21,11 +21,13 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { modelGovernanceApi } from '@/api'
+import { ElMessage } from 'element-plus'
 const tab = ref('domains')
 const domains = ref<any[]>([])
 const layers = ref<any[]>([])
 const modelId = ref(1)
 const ddl = ref<any>({})
+async function generateDdl() { const r = await modelGovernanceApi.generateDdl(modelId.value); ddl.value = r.data || {}; ElMessage.success('DDL 已生成') }
 async function loadDdl() { const r = await modelGovernanceApi.ddl(modelId.value); ddl.value = r.data || {} }
 onMounted(async () => {
   const [d, l] = await Promise.all([modelGovernanceApi.domains(), modelGovernanceApi.layers()])

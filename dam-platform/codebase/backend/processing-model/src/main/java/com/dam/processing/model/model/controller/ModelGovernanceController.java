@@ -46,6 +46,34 @@ public class ModelGovernanceController {
         return Result.success(rows.isEmpty() ? Map.of("modelId", modelId, "ddlSql", null) : rows.get(0));
     }
 
+    @PostMapping("/{modelId}/ddl/generate")
+    public Result<Map<String, Object>> generateDdl(@PathVariable long modelId) {
+        List<Map<String, Object>> models = jdbc.queryForList("SELECT * FROM dam_dpp.model_domain WHERE id=?", modelId);
+        if (models.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "模型不存在");
+        String table = String.valueOf(models.get(0).get("domain_code"));
+        if (!table.matches("[a-zA-Z_][a-zA-Z0-9_]*")) throw new com.dam.platform.common.exception.BusinessException(400, "模型编码不能作为表名");
+        List<Map<String, Object>> fields = jdbc.queryForList("SELECT * FROM dam_dpp.model_column_mapping WHERE model_id=? AND status=1 ORDER BY sort_order,id", modelId);
+        if (fields.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(400, "模型没有字段");
+        StringBuilder sql = new StringBuilder("CREATE TABLE ").append(table).append(" (\n");
+        List<String> keys = new ArrayList<>();
+        for (int i = 0; i < fields.size(); i++) {
+            Map<String, Object> f = fields.get(i);
+            String col = String.valueOf(f.get("target_column_name"));
+            if (!col.matches("[a-zA-Z_][a-zA-Z0-9_]*")) throw new com.dam.platform.common.exception.BusinessException(400, "字段名不合法: " + col);
+            sql.append("  ").append(col).append(' ').append(f.get("target_column_type") == null ? "text" : f.get("target_column_type"));
+            if (f.get("is_primary_key") != null && ((Number) f.get("is_primary_key")).intValue() == 1) keys.add(col);
+            if (i < fields.size() - 1) sql.append(',');
+            sql.append('\n');
+        }
+        if (!keys.isEmpty()) sql.append(",\n  PRIMARY KEY (").append(String.join(", ", keys)).append(")\n");
+        sql.append(");");
+        jdbc.update("""
+                INSERT INTO dam_dpp.model_ddl(model_id,ddl_sql,status) VALUES(?,?, 'GENERATED')
+                ON CONFLICT (model_id) DO UPDATE SET ddl_sql=EXCLUDED.ddl_sql,status='GENERATED',generated_at=CURRENT_TIMESTAMP
+                """, modelId, sql.toString());
+        return Result.success(Map.of("modelId", modelId, "ddlSql", sql.toString()));
+    }
+
     @PostMapping("/{modelId}/ddl")
     public Result<Void> saveDdl(@PathVariable long modelId, @RequestBody Map<String, Object> b) {
         jdbc.update("""

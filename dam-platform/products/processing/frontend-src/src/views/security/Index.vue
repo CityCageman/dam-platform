@@ -6,6 +6,7 @@
         <p class="page-desc">敏感数据识别、脱敏策略、审计日志与脱敏效果预览。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/security/policies')">行列权限</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
       </div>
     </div>
@@ -293,6 +294,8 @@
 </template>
 
 <script setup lang="ts">
+const router = useRouter()
+import { useRouter } from 'vue-router'
 import { ref, onMounted } from 'vue'
 import { securityApi, catalogApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'

@@ -1109,7 +1109,8 @@ export const modelGovernanceApi = {
   layers() { return request.get('/catalog/models/layers') },
   createLayer(data: any) { return request.post('/catalog/models/layers', data) },
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
-  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) },
+  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) }
 }
 
 export const namingRuleApi = {

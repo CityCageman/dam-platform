@@ -110,6 +110,7 @@ const routes = [
       { path: 'models/governance', component: () => import('@/views/model/ModelGovernance.vue'), meta: { title: '模型治理', icon: 'SetUp' } },
       { path: 'standard', component: () => import('@/views/standard/Index.vue'), meta: moduleMeta('STD', '数据标准', 'Document') },
       { path: 'standard/naming', component: () => import('@/views/standard/NamingRules.vue'), meta: { title: '命名规范', icon: 'EditPen' } },
+      { path: 'standard/versions', component: () => import('@/views/standard/StandardVersions.vue'), meta: { title: '标准版本', icon: 'Files' } },
       // 数据工程
       { path: 'integration', component: () => import('@/views/integration/IntegrationManagement.vue'), meta: moduleMeta('INT', '数据集成', 'Connection') },
       { path: 'integration/checkpoints', component: () => import('@/views/integration/IntegrationCheckpoints.vue'), meta: { title: '位点与校验', icon: 'Checked' } },
@@ -124,6 +125,7 @@ const routes = [
       { path: 'quality', component: () => import('@/views/quality/Index.vue'), meta: moduleMeta('DQ', '数据质量', 'Histogram') },
       { path: 'quality/closure', component: () => import('@/views/quality/Closure.vue'), meta: { title: '质量闭环', icon: 'CircleCheck' } },
       { path: 'security', component: () => import('@/views/security/Index.vue'), meta: moduleMeta('SEC', '安全管控', 'Lock') },
+      { path: 'security/policies', component: () => import('@/views/security/DataPolicies.vue'), meta: { title: '行列权限', icon: 'Lock' } },
       { path: 'lifecycle', component: () => import('@/views/lifecycle/Index.vue'), meta: moduleMeta('LIF', '生命周期管理', 'Odometer') },
       // 指标与分析
       { path: 'metrics', component: () => import('@/views/metric/MetricManagement.vue'), meta: moduleMeta('MET', '指标管理', 'TrendCharts') },

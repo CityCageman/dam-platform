@@ -15,7 +15,7 @@
     </el-row>
     <el-tabs v-model="tab">
       <el-tab-pane label="存储资源" name="resources">
-        <el-table :data="resources" size="small" border><el-table-column prop="name" label="名称" /><el-table-column prop="resource_type" label="类型" /><el-table-column prop="endpoint" label="端点" /><el-table-column prop="capacity_gb" label="容量 GB" /><el-table-column prop="used_gb" label="已用 GB" /><el-table-column prop="status" label="状态" /></el-table>
+        <el-table :data="resources" size="small" border><el-table-column prop="name" label="名称" /><el-table-column prop="resource_type" label="类型" /><el-table-column prop="endpoint" label="端点" /><el-table-column prop="capacity_gb" label="容量 GB" /><el-table-column prop="used_gb" label="已用 GB" /><el-table-column prop="status" label="状态" /><el-table-column label="操作"><template #default="{ row }"><el-button v-if="String(row.endpoint || '').startsWith('file:')" size="small" @click="scan(row.id)">扫描容量</el-button></template></el-table-column></el-table>
       </el-tab-pane>
       <el-tab-pane label="计算资源" name="compute">
         <el-table :data="compute" size="small" border><el-table-column prop="name" label="名称" /><el-table-column prop="engine" label="引擎" /><el-table-column prop="queue_name" label="队列" /><el-table-column prop="max_slots" label="最大槽位" /><el-table-column prop="used_slots" label="已用槽位" /><el-table-column prop="status" label="状态" /></el-table>
@@ -32,12 +32,14 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { storageApi } from '@/api'
+import { ElMessage } from 'element-plus'
 const tab = ref('resources')
 const overview = ref<any>({})
 const resources = ref<any[]>([])
 const compute = ref<any[]>([])
 const tables = ref<any[]>([])
 const quotas = ref<any[]>([])
+async function scan(id: number) { const r = await storageApi.scanResource(id); ElMessage.success(`容量 ${r.data.capacityGb}GB / 已用 ${r.data.usedGb}GB`); const res = await storageApi.resources(); resources.value = res.data || [] }
 onMounted(async () => {
   const [o, r, c, t, q] = await Promise.all([
     storageApi.overview(), storageApi.resources(), storageApi.compute(), storageApi.tables(), storageApi.quotas()
