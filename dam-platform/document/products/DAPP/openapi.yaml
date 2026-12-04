@@ -24,6 +24,66 @@ components:
 security:
 - token: []
 paths:
+  /api/app-market/bills:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/bills
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/app-market/bills/generate:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/bills/generate
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/bills/{id}/pay:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/bills/{id}/pay
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/app-market/metering:
     get:
       tags:

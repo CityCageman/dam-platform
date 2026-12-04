@@ -2442,6 +2442,41 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: mkt_bill; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_bill (
+    id bigint NOT NULL,
+    product_id bigint NOT NULL,
+    subscription_id bigint,
+    period character varying(32) NOT NULL,
+    usage_count bigint DEFAULT 0,
+    amount numeric(18,2) DEFAULT 0,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_bill_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_bill_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_bill_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_bill_id_seq OWNED BY dam_mkt.mkt_bill.id;
+
+
+--
 -- Name: mkt_metering; Type: TABLE; Schema: dam_mkt; Owner: -
 --
 
@@ -2714,6 +2749,13 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: mkt_bill id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_bill ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_bill_id_seq'::regclass);
+
+
+--
 -- Name: mkt_metering id; Type: DEFAULT; Schema: dam_mkt; Owner: -
 --
 
@@ -2910,6 +2952,14 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: mkt_bill mkt_bill_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_bill
+    ADD CONSTRAINT mkt_bill_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: mkt_metering mkt_metering_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
 --
 
@@ -3017,6 +3067,13 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_mkt_bill_period; Type: INDEX; Schema: dam_mkt; Owner: -
+--
+
+CREATE INDEX idx_mkt_bill_period ON dam_mkt.mkt_bill USING btree (period);
 
 
 --
