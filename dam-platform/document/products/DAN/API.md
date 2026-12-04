@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（47 个）
+## 端点清单（48 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -38,6 +38,7 @@ token: <JWT>
 | analytics-report | GET | `/api/catalog/reports/lineage/all` |
 | analytics-report | POST | `/api/catalog/reports/self-service/query` |
 | analytics-report | GET | `/api/catalog/reports/subscriptions` |
+| analytics-report | POST | `/api/catalog/reports/subscriptions/run` |
 | analytics-report | POST | `/api/catalog/reports/subscriptions/{id}/status` |
 | analytics-report | DELETE | `/api/catalog/reports/{id}` |
 | analytics-report | GET | `/api/catalog/reports/{id}` |

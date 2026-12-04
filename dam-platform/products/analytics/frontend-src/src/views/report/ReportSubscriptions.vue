@@ -5,7 +5,10 @@
         <h2 class="page-title">报表订阅</h2>
         <p class="page-desc">报表订阅、频率、渠道和启停状态。</p>
       </div>
-      <el-tag type="success" effect="plain">DAN / RPT</el-tag>
+      <div>
+        <el-button size="small" @click="run">立即投递</el-button>
+        <el-tag type="success" effect="plain">DAN / RPT</el-tag>
+      </div>
     </div>
     <el-table :data="subs" size="small" border>
       <el-table-column prop="report_id" label="报表" />
@@ -27,6 +30,7 @@ import { reportDeliveryApi } from '@/api'
 import { ElMessage } from 'element-plus'
 const subs = ref<any[]>([])
 async function load() { const r = await reportDeliveryApi.allSubscriptions(); subs.value = r.data || [] }
+async function run() { const r: any = await reportDeliveryApi.runSubscriptions(); ElMessage.success(`已处理 ${r.data?.sent || 0} 条`); await load() }
 async function toggle(row: any) {
   await reportDeliveryApi.updateStatus(row.id, row.status === 'ACTIVE' ? 'DISABLED' : 'ACTIVE')
   ElMessage.success('已更新')

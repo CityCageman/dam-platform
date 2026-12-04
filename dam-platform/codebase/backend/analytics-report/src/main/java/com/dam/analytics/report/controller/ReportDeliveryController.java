@@ -17,10 +17,13 @@ public class ReportDeliveryController {
 
     private final ReportCatalogService reportService;
     private final JdbcTemplate jdbc;
+    private final com.dam.analytics.report.service.ReportSubscriptionScheduler subscriptionScheduler;
 
-    public ReportDeliveryController(ReportCatalogService reportService, JdbcTemplate jdbc) {
+    public ReportDeliveryController(ReportCatalogService reportService, JdbcTemplate jdbc,
+                                    com.dam.analytics.report.service.ReportSubscriptionScheduler subscriptionScheduler) {
         this.reportService = reportService;
         this.jdbc = jdbc;
+        this.subscriptionScheduler = subscriptionScheduler;
     }
 
     @PostMapping("/{id}/export")
@@ -69,6 +72,11 @@ public class ReportDeliveryController {
     public Result<Void> updateStatus(@PathVariable long id, @RequestBody Map<String, Object> b) {
         jdbc.update("UPDATE dam_dan.report_subscription SET status=? WHERE id=?", textOr(b, "status", "ACTIVE"), id);
         return Result.success();
+    }
+
+    @PostMapping("/subscriptions/run")
+    public Result<Map<String, Object>> runSubscriptions() {
+        return Result.success(Map.of("sent", subscriptionScheduler.runDue()));
     }
 
     @GetMapping("/subscriptions")

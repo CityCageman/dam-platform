@@ -1,0 +1,50 @@
+package com.dam.analytics.report.service;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Component
+public class ReportSubscriptionScheduler {
+
+    private final JdbcTemplate jdbc;
+
+    public ReportSubscriptionScheduler(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Scheduled(initialDelayString = "${dam.report.subscription-initial-delay-ms:60000}",
+            fixedDelayString = "${dam.report.subscription-interval-ms:60000}")
+    public void scan() {
+        try {
+            int sent = runDue();
+            if (sent > 0) log.info("报表订阅扫描完成: sent={}", sent);
+        } catch (Exception e) {
+            log.warn("报表订阅扫描失败: {}", e.getMessage());
+        }
+    }
+
+    /** 标记到期的订阅为已发送；真正的邮件/消息通道可在此扩展。 */
+    public int runDue() {
+        List<Map<String, Object>> due = jdbc.queryForList("""
+                SELECT id FROM dam_dan.report_subscription
+                WHERE status='ACTIVE' AND (
+                  last_sent_at IS NULL OR
+                  (frequency='DAILY' AND last_sent_at < CURRENT_TIMESTAMP - INTERVAL '1 day') OR
+                  (frequency='WEEKLY' AND last_sent_at < CURRENT_TIMESTAMP - INTERVAL '7 days') OR
+                  (frequency='MONTHLY' AND last_sent_at < CURRENT_TIMESTAMP - INTERVAL '30 days')
+                ) ORDER BY id LIMIT 100
+                """);
+        int count = 0;
+        for (Map<String, Object> row : due) {
+            jdbc.update("UPDATE dam_dan.report_subscription SET last_sent_at=CURRENT_TIMESTAMP WHERE id=?", row.get("id"));
+            count++;
+        }
+        return count;
+    }
+}

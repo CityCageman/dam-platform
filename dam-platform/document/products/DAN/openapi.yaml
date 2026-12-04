@@ -258,6 +258,28 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/catalog/reports/subscriptions/run:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/subscriptions/run
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/reports/subscriptions/{id}/status:
     post:
       tags:
