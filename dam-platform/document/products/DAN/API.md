@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（25 个）
+## 端点清单（32 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -41,9 +41,12 @@ token: <JWT>
 | analytics-report | POST | `/api/catalog/reports/{id}/drill` |
 | analytics-metric | GET | `/api/metrics` |
 | analytics-metric | POST | `/api/metrics` |
+| analytics-metric | GET | `/api/metrics/approvals/pending` |
 | analytics-metric | GET | `/api/metrics/internal/active` |
 | analytics-metric | GET | `/api/metrics/internal/by-data-source/{dataSourceId:\}` |
 | analytics-metric | GET | `/api/metrics/status` |
+| analytics-metric | POST | `/api/metrics/versions/{versionId}/approve` |
+| analytics-metric | POST | `/api/metrics/versions/{versionId}/reject` |
 | analytics-metric | DELETE | `/api/metrics/{id:\}` |
 | analytics-metric | GET | `/api/metrics/{id:\}` |
 | analytics-metric | PUT | `/api/metrics/{id:\}` |
@@ -51,6 +54,10 @@ token: <JWT>
 | analytics-metric | GET | `/api/metrics/{id:\}/values` |
 | analytics-metric | POST | `/api/metrics/{id:\}/values` |
 | analytics-metric | DELETE | `/api/metrics/{id:\}/values/{valueId:\}` |
+| analytics-metric | GET | `/api/metrics/{id}/lineage` |
+| analytics-metric | POST | `/api/metrics/{id}/lineage` |
+| analytics-metric | GET | `/api/metrics/{id}/versions` |
+| analytics-metric | POST | `/api/metrics/{id}/versions` |
 
 ## 跨产品调用
 

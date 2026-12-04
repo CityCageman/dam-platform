@@ -1012,3 +1012,12 @@ export const qualityClosureApi = {
   createIssue(data: any) { return request.post('/quality/issues', data) },
   closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
 }
+
+export const metricGovernanceApi = {
+  versions(metricId: number) { return request.get(`/metrics/${metricId}/versions`) },
+  createVersion(metricId: number, data: any) { return request.post(`/metrics/${metricId}/versions`, data) },
+  pending() { return request.get('/metrics/approvals/pending') },
+  approve(versionId: number) { return request.post(`/metrics/versions/${versionId}/approve`, {}) },
+  reject(versionId: number) { return request.post(`/metrics/versions/${versionId}/reject`, {}) },
+  lineage(metricId: number) { return request.get(`/metrics/${metricId}/lineage`) }
+}

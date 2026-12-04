@@ -118,6 +118,7 @@ const routes = [
       { path: 'lifecycle', component: () => import('@/views/lifecycle/Index.vue'), meta: moduleMeta('LIF', '生命周期管理', 'Odometer') },
       // 指标与分析
       { path: 'metrics', component: () => import('@/views/metric/MetricManagement.vue'), meta: moduleMeta('MET', '指标管理', 'TrendCharts') },
+      { path: 'metrics/governance', component: () => import('@/views/metric/MetricGovernance.vue'), meta: { title: '指标治理', icon: 'CircleCheck' } },
       { path: 'reports', component: () => import('@/views/report/ReportCenter.vue'), meta: moduleMeta('RPT', '报表体系', 'DataAnalysis') },
       // 数据服务
       { path: 'data-service', component: () => import('@/views/dataService/DataServiceManagement.vue'), meta: moduleMeta('DS', '数据服务', 'Link') },

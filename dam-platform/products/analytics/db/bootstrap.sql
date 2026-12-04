@@ -42,6 +42,107 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: metric_approval; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_approval (
+    id bigint NOT NULL,
+    metric_id bigint NOT NULL,
+    version_id bigint,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    comment character varying(512),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    decided_at timestamp without time zone
+);
+
+
+--
+-- Name: metric_approval_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_approval_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_approval_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_approval_id_seq OWNED BY dam_dan.metric_approval.id;
+
+
+--
+-- Name: metric_lineage; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_lineage (
+    id bigint NOT NULL,
+    metric_id bigint NOT NULL,
+    source_type character varying(32) NOT NULL,
+    source_id bigint,
+    source_name character varying(255),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: metric_lineage_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_lineage_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_lineage_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_lineage_id_seq OWNED BY dam_dan.metric_lineage.id;
+
+
+--
+-- Name: metric_version; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_version (
+    id bigint NOT NULL,
+    metric_id bigint NOT NULL,
+    version integer NOT NULL,
+    definition_json text,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    approved_at timestamp without time zone
+);
+
+
+--
+-- Name: metric_version_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_version_id_seq OWNED BY dam_dan.metric_version.id;
+
+
+--
 -- Name: report_catalog; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -1487,10 +1588,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -1562,20 +1660,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -1835,17 +1919,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -2576,6 +2649,27 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: metric_approval id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_approval ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_approval_id_seq'::regclass);
+
+
+--
+-- Name: metric_lineage id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_lineage ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_lineage_id_seq'::regclass);
+
+
+--
+-- Name: metric_version id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_version ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_version_id_seq'::regclass);
+
+
+--
 -- Name: report_catalog id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -2716,6 +2810,30 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: metric_approval metric_approval_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_approval
+    ADD CONSTRAINT metric_approval_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_lineage metric_lineage_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_lineage
+    ADD CONSTRAINT metric_lineage_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_version metric_version_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_version
+    ADD CONSTRAINT metric_version_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: report_catalog report_catalog_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
 --
 
@@ -2836,14 +2954,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2892,10 +3002,24 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: idx_metric_approval_status; Type: INDEX; Schema: dam_dan; Owner: -
+--
+
+CREATE INDEX idx_metric_approval_status ON dam_dan.metric_approval USING btree (status);
+
+
+--
 -- Name: idx_report_catalog_status; Type: INDEX; Schema: dam_dan; Owner: -
 --
 
 CREATE INDEX idx_report_catalog_status ON dam_dan.report_catalog USING btree (status);
+
+
+--
+-- Name: uk_metric_version; Type: INDEX; Schema: dam_dan; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_metric_version ON dam_dan.metric_version USING btree (metric_id, version);
 
 
 --
@@ -2973,13 +3097,6 @@ CREATE INDEX idx_ticket_order_related_application_id ON dam_dpm.ticket_order USI
 --
 
 CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btree (related_asset_id);
-
-
---
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
 
 
 --

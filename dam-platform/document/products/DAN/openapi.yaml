@@ -315,6 +315,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/metrics/approvals/pending:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/approvals/pending
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/metrics/internal/active:
     get:
       tags:
@@ -363,6 +379,50 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/metrics/versions/{versionId}/approve:
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/versions/{versionId}/approve
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/versions/{versionId}/reject:
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/versions/{versionId}/reject
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/metrics/{id}:
     delete:
       tags:
@@ -490,3 +550,77 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/metrics/{id}/lineage:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/{id}/lineage
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/{id}/lineage
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/{id}/versions:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/{id}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/{id}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object

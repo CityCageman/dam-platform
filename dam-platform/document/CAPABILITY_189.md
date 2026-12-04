@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 103 |
+| 部分实现 | 106 |
 | 骨架 | 0 |
-| 缺失 | 41 |
+| 缺失 | 38 |
 
 ## 明细
 
@@ -132,11 +132,11 @@
 | 102 | 指标与分析 | MET-指标中心 | 取数规则 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 103 | 指标与分析 | MET-指标中心 | 统计维度 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 104 | 指标与分析 | MET-指标中心 | 时间粒度 | 缺失 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 105 | 指标与分析 | MET-指标中心 | 指标版本 | 缺失 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 106 | 指标与分析 | MET-指标中心 | 指标审批 | 缺失 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 105 | 指标与分析 | MET-指标中心 | 指标版本 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 106 | 指标与分析 | MET-指标中心 | 指标审批 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 107 | 指标与分析 | MET-指标中心 | 指标值 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 108 | 指标与分析 | MET-指标中心 | 语义模型 | 缺失 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 缺失 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 110 | 指标与分析 | RPT-报表分析 | 报表目录 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |

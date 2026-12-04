@@ -174,9 +174,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { metricApi, catalogApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh, MagicStick } from '@element-plus/icons-vue'
+
+const router = useRouter()
 
 const metrics = ref<any[]>([])
 const total = ref(0)

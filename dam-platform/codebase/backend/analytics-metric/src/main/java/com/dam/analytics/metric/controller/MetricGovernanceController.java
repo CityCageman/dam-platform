@@ -1,0 +1,67 @@
+package com.dam.analytics.metric.controller;
+
+import com.dam.platform.common.vo.Result;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/metrics")
+public class MetricGovernanceController {
+
+    private final JdbcTemplate jdbc;
+
+    public MetricGovernanceController(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/{id}/versions")
+    public Result<List<Map<String, Object>>> versions(@PathVariable long id) {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.metric_version WHERE metric_id=? ORDER BY version DESC", id));
+    }
+
+    @PostMapping("/{id}/versions")
+    public Result<Map<String, Object>> createVersion(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        Integer max = jdbc.queryForObject("SELECT COALESCE(MAX(version),0) FROM dam_dan.metric_version WHERE metric_id=?", Integer.class, id);
+        int next = (max == null ? 1 : max + 1);
+        Long vid = jdbc.queryForObject("INSERT INTO dam_dan.metric_version(metric_id,version,definition_json,status) VALUES(?,?,?,'DRAFT') RETURNING id",
+                Long.class, id, next, text(b, "definitionJson"));
+        jdbc.update("INSERT INTO dam_dan.metric_approval(metric_id,version_id,status,comment) VALUES(?,?,'PENDING',?)", id, vid, text(b, "comment"));
+        return Result.success(Map.of("versionId", vid, "version", next, "status", "DRAFT"));
+    }
+
+    @GetMapping("/approvals/pending")
+    public Result<List<Map<String, Object>>> pending() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.metric_approval WHERE status='PENDING' ORDER BY id DESC"));
+    }
+
+    @PostMapping("/versions/{versionId}/approve")
+    public Result<Void> approve(@PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("UPDATE dam_dan.metric_version SET status='APPROVED',approved_at=CURRENT_TIMESTAMP WHERE id=?", versionId);
+        jdbc.update("UPDATE dam_dan.metric_approval SET status='APPROVED',comment=?,decided_at=CURRENT_TIMESTAMP WHERE version_id=?", b == null ? null : text(b, "comment"), versionId);
+        return Result.success();
+    }
+
+    @PostMapping("/versions/{versionId}/reject")
+    public Result<Void> reject(@PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("UPDATE dam_dan.metric_version SET status='REJECTED' WHERE id=?", versionId);
+        jdbc.update("UPDATE dam_dan.metric_approval SET status='REJECTED',comment=?,decided_at=CURRENT_TIMESTAMP WHERE version_id=?", b == null ? null : text(b, "comment"), versionId);
+        return Result.success();
+    }
+
+    @GetMapping("/{id}/lineage")
+    public Result<List<Map<String, Object>>> lineage(@PathVariable long id) {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.metric_lineage WHERE metric_id=? ORDER BY id DESC", id));
+    }
+
+    @PostMapping("/{id}/lineage")
+    public Result<Void> addLineage(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dan.metric_lineage(metric_id,source_type,source_id,source_name) VALUES(?,?,?,?)",
+                id, text(b, "sourceType"), lng(b, "sourceId"), text(b, "sourceName"));
+        return Result.success();
+    }
+
+    private static String text(Map<String,Object> b, String k) { return b.get(k) == null ? null : String.valueOf(b.get(k)); }
+    private static Long lng(Map<String,Object> b, String k) { Object v=b.get(k); return v==null?null:((Number)v).longValue(); }
+}
