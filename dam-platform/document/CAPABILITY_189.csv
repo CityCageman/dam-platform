@@ -19,7 +19,7 @@
 18,数据资产与主数据,MDM,主数据管理,主数据分发,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-018
 19,数据资产与主数据,MDM,主数据管理,主数据质量,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-019
 20,数据资产与主数据,MDM,主数据管理,主数据版本,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、字段相似度匹配和人工复核队列，质量闭环待补,MDM-020
-21,标准与模型,STD,数据标准,标准分类,部分实现,DGP,governance-standard,/api/standard/**,P2,已有独立标准分类树 CRUD 和前端分类树页面，标准搜索/详情已具备,STD-021
+21,标准与模型,STD,数据标准,标准分类,部分实现,DGP,governance-standard,/api/standard/**,P2,已有独立标准分类树 CRUD、前端新增/编辑/删除，标准搜索/详情已具备,STD-021
 22,标准与模型,STD,数据标准,数据元,部分实现,DGP,governance-standard,/api/standard/**,P2,由标准值承载,STD-022
 23,标准与模型,STD,数据标准,码表,部分实现,DGP,governance-standard,/api/standard/**,P2,无独立码表域,STD-023
 24,标准与模型,STD,数据标准,命名规范,部分实现,DGP,governance-standard,/api/standard/**,P2,已有命名规则维护/校验接口，自动落标和稽核待补,STD-024
