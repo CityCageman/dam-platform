@@ -151,6 +151,11 @@ public class DevTaskController {
         return Result.success(dependencies.query(id));
     }
 
+    @GetMapping("/tasks/{id}/dependency-order")
+    public Result<List<Long>> dependencyOrder(@PathVariable Long id) {
+        return Result.success(dependencies.order(id));
+    }
+
     @PostMapping("/tasks/{id}/dependencies")
     public Result<Void> addDependency(@PathVariable Long id, @RequestBody Map<String, Object> b) {
         if (b.get("dependsOnTaskId") == null) throw new com.dam.platform.common.exception.BusinessException(400, "dependsOnTaskId 必填");

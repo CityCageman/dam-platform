@@ -25,6 +25,26 @@ public class DevTaskDependencyService {
                 taskId, dependsOnTaskId);
     }
 
+    /** 返回从根依赖到任务自身的拓扑顺序。 */
+    public List<Long> order(long taskId) {
+        java.util.LinkedHashSet<Long> visited = new java.util.LinkedHashSet<>();
+        java.util.List<Long> result = new java.util.ArrayList<>();
+        visit(taskId, visited, result, new java.util.HashSet<>());
+        return result;
+    }
+
+    private void visit(long taskId, java.util.Set<Long> visited, java.util.List<Long> result, java.util.Set<Long> stack) {
+        if (visited.contains(taskId)) return;
+        if (!stack.add(taskId)) throw new com.dam.platform.common.exception.BusinessException(400, "任务依赖存在环");
+        for (Map<String, Object> row : jdbc.queryForList("SELECT depends_on_task_id FROM dam_dpp.dev_task_dependency WHERE task_id=?", taskId)) {
+            Object v = row.get("depends_on_task_id");
+            if (v instanceof Number n) visit(n.longValue(), visited, result, stack);
+        }
+        stack.remove(taskId);
+        visited.add(taskId);
+        result.add(taskId);
+    }
+
     /** 从 dependsOnTaskId 出发沿依赖向上查找，若回到 taskId 则成环。 */
     private boolean wouldCreateCycle(long taskId, long dependsOnTaskId) {
         java.util.Set<Long> visited = new java.util.HashSet<>();
