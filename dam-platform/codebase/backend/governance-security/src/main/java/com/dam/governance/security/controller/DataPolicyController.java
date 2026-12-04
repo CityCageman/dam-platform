@@ -75,7 +75,24 @@ public class DataPolicyController {
         data.put("sql", rewritten);
         data.put("rowPredicates", rows);
         data.put("columnPolicies", columns);
+        Map<String, String> maskExpressions = new LinkedHashMap<>();
+        for (Map<String, Object> column : columns) {
+            String name = String.valueOf(column.get("column"));
+            String rule = String.valueOf(column.get("maskRule"));
+            maskExpressions.put(name, maskExpression(name, rule));
+        }
+        data.put("maskExpressions", maskExpressions);
         return Result.success(data);
+    }
+
+    private static String maskExpression(String column, String rule) {
+        String col = column.matches("[a-zA-Z_][a-zA-Z0-9_]*") ? column : "column";
+        String r = rule == null ? "" : rule.toUpperCase();
+        if (r.contains("PHONE")) return "regexp_replace(" + col + ", '(\\d{3})\\d{4}(\\d{4})', '\\1****\\2')";
+        if (r.contains("ID_CARD") || r.contains("IDCARD")) return "left(" + col + ", 6) || '********' || right(" + col + ", 4)";
+        if (r.contains("EMAIL")) return "regexp_replace(" + col + ", '(.{2}).*(@.*)', '\\1***\\2')";
+        if (r.contains("NAME")) return "left(" + col + ", 1) || '**'";
+        return "CASE WHEN " + col + " IS NULL THEN NULL ELSE '***' END";
     }
 
     @DeleteMapping("/data-policies/{id}")
