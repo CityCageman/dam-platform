@@ -63,6 +63,17 @@ public class StudioController {
         return Result.success();
     }
 
+    @Transactional
+    @PostMapping("/apps/{id}/versions/{versionId}/rollback")
+    public Result<Void> rollback(@PathVariable long id, @PathVariable long versionId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dapp.app_version WHERE id=? AND app_id=?", versionId, id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "应用版本不存在");
+        Integer version = ((Number) rows.get(0).get("version")).intValue();
+        jdbc.update("UPDATE dam_dapp.app_application SET config_json=?,version=?,status='PUBLISHED',updated_at=CURRENT_TIMESTAMP WHERE id=?",
+                rows.get(0).get("config_json"), version, id);
+        return Result.success();
+    }
+
     @PostMapping("/apps/{id}/offline")
     public Result<Void> offline(@PathVariable long id) {
         jdbc.update("UPDATE dam_dapp.app_application SET status='OFFLINE',updated_at=CURRENT_TIMESTAMP WHERE id=?", id);

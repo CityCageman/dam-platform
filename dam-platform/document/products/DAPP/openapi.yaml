@@ -561,6 +561,28 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/app-studio/apps/{id}/versions/{versionId}/rollback:
+    post:
+      tags:
+      - app-studio
+      summary: POST /api/app-studio/apps/{id}/versions/{versionId}/rollback
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/app-studio/overview:
     get:
       tags:

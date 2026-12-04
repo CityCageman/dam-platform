@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/app-studio/**`
 - `/api/app-market/**`
 
-## 端点清单（30 个）
+## 端点清单（31 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -53,6 +53,7 @@ token: <JWT>
 | app-studio | POST | `/api/app-studio/apps/{id}/offline` |
 | app-studio | POST | `/api/app-studio/apps/{id}/publish` |
 | app-studio | GET | `/api/app-studio/apps/{id}/versions` |
+| app-studio | POST | `/api/app-studio/apps/{id}/versions/{versionId}/rollback` |
 | app-studio | GET | `/api/app-studio/overview` |
 | app-studio | GET | `/api/app-studio/status` |
 
