@@ -50,7 +50,10 @@ public class SecurityPolicyClient {
                         .body(Map.of("sql", effective, "tableName", table, "roleCode", role))
                         .retrieve().body(Map.class);
                 Object data = response == null ? null : response.get("data");
-                if (data instanceof Map<?, ?> map && map.get("sql") != null) effective = String.valueOf(map.get("sql"));
+                if (data instanceof Map<?, ?> map) {
+                    Object next = map.get("maskedSql") != null ? map.get("maskedSql") : map.get("sql");
+                    if (next != null) effective = String.valueOf(next);
+                }
             }
             return effective;
         } catch (Exception e) {
