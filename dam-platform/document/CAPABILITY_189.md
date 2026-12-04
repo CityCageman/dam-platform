@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 111 |
+| 部分实现 | 115 |
 | 骨架 | 0 |
-| 缺失 | 33 |
+| 缺失 | 29 |
 
 ## 明细
 
@@ -147,13 +147,13 @@
 | 117 | 指标与分析 | RPT-报表分析 | 报表血缘 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 118 | 数据服务与市场 | DS-数据服务 | 数据API定义 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 119 | 数据服务与市场 | DS-数据服务 | API发布 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 120 | 数据服务与市场 | DS-数据服务 | API版本 | 缺失 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 120 | 数据服务与市场 | DS-数据服务 | API版本 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 121 | 数据服务与市场 | DS-数据服务 | 订阅申请 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 122 | 数据服务与市场 | DS-数据服务 | 配额 | 缺失 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 123 | 数据服务与市场 | DS-数据服务 | 限流 | 缺失 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 122 | 数据服务与市场 | DS-数据服务 | 配额 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 123 | 数据服务与市场 | DS-数据服务 | 限流 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 124 | 数据服务与市场 | DS-数据服务 | 鉴权 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 缺失 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 127 | 数据服务与市场 | MKT-数据市场 | 数据产品 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 128 | 数据服务与市场 | MKT-数据市场 | 产品上架 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 129 | 数据服务与市场 | MKT-数据市场 | 产品目录 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |

@@ -1038,3 +1038,11 @@ export const schedulerOpsApi = {
   sla() { return request.get('/scheduler/sla') },
   saveSla(data: any) { return request.post('/scheduler/sla', data) }
 }
+
+export const dataServiceGovernanceApi = {
+  versions(apiId: number) { return request.get(`/data-service/apis/${apiId}/versions`) },
+  createVersion(apiId: number, data: any) { return request.post(`/data-service/apis/${apiId}/versions`, data) },
+  quota(apiId: number) { return request.get(`/data-service/apis/${apiId}/quota`) },
+  saveQuota(apiId: number, data: any) { return request.put(`/data-service/apis/${apiId}/quota`, data) },
+  sdk() { return request.get('/data-service/sdk') }
+}

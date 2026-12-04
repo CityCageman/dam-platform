@@ -1304,10 +1304,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -1379,20 +1376,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -1652,17 +1635,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -2393,6 +2365,75 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: data_api_quota; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.data_api_quota (
+    id bigint NOT NULL,
+    api_id bigint NOT NULL,
+    daily_limit bigint DEFAULT 0,
+    monthly_limit bigint DEFAULT 0,
+    used_today bigint DEFAULT 0,
+    used_month bigint DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: data_api_quota_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.data_api_quota_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_api_quota_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.data_api_quota_id_seq OWNED BY dam_dsp.data_api_quota.id;
+
+
+--
+-- Name: data_api_version; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.data_api_version (
+    id bigint NOT NULL,
+    api_id bigint NOT NULL,
+    version integer NOT NULL,
+    spec_json text,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    published_at timestamp without time zone
+);
+
+
+--
+-- Name: data_api_version_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.data_api_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_api_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.data_api_version_id_seq OWNED BY dam_dsp.data_api_version.id;
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2512,6 +2553,20 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: data_api_quota id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_quota ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_quota_id_seq'::regclass);
+
+
+--
+-- Name: data_api_version id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_version ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_version_id_seq'::regclass);
+
+
+--
 -- Name: sched_job_log sched_job_log_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2608,14 +2663,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2661,6 +2708,30 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: data_api_quota data_api_quota_api_id_key; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_quota
+    ADD CONSTRAINT data_api_quota_api_id_key UNIQUE (api_id);
+
+
+--
+-- Name: data_api_quota data_api_quota_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_quota
+    ADD CONSTRAINT data_api_quota_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_api_version data_api_version_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_version
+    ADD CONSTRAINT data_api_version_pkey PRIMARY KEY (id);
 
 
 --
@@ -2720,17 +2791,17 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 
 
 --
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
-
-
---
 -- Name: uk_role_subject_domain; Type: INDEX; Schema: dam_dpm; Owner: -
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: uk_api_version; Type: INDEX; Schema: dam_dsp; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_api_version ON dam_dsp.data_api_version USING btree (api_id, version);
 
 
 --

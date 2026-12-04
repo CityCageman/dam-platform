@@ -6,6 +6,7 @@
         <p class="page-desc">管理对外数据 API 的编码、访问路径、请求方法与发布状态。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/data-service/governance')">API 治理</el-button>
         <el-button :loading="loading" @click="loadApis">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
@@ -65,7 +66,9 @@
 </template>
 
 <script setup lang="ts">
+const router = useRouter()
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Refresh } from '@element-plus/icons-vue'
 import { dataServiceApi } from '@/api'
 import type { DataApiDefinition, PageQuery } from '@/api'

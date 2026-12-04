@@ -124,6 +124,7 @@ const routes = [
       { path: 'reports', component: () => import('@/views/report/ReportCenter.vue'), meta: moduleMeta('RPT', '报表体系', 'DataAnalysis') },
       // 数据服务
       { path: 'data-service', component: () => import('@/views/dataService/DataServiceManagement.vue'), meta: moduleMeta('DS', '数据服务', 'Link') },
+      { path: 'data-service/governance', component: () => import('@/views/dataService/DataServiceGovernance.vue'), meta: { title: 'API 治理', icon: 'SetUp' } },
       // AI 与知识：知识中心独立路由，内部复用 AI 工作台同一套知识库组件
       { path: 'knowledge', component: () => import('@/views/knowledge/KnowledgePage.vue'), meta: moduleMeta('KNO', '知识中心', 'Reading') },
       { path: 'agent', component: () => import('@/views/agent/AgentWorkbench.vue'), meta: moduleMeta('AI', 'AI 工作台', 'MagicStick') },

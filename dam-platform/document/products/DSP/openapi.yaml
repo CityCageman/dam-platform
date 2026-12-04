@@ -120,6 +120,102 @@ paths:
           application/json:
             schema:
               type: object
+  /api/data-service/apis/{apiId}/quota:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{apiId}/quota
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - service-api
+      summary: PUT /api/data-service/apis/{apiId}/quota
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{apiId}/versions:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{apiId}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{apiId}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/data-service/apis/{apiId}/versions/{versionId}/publish:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{apiId}/versions/{versionId}/publish
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/data-service/apis/{id}:
     delete:
       tags:
@@ -291,6 +387,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/data-service/sdk:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/sdk
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/data-service/status:
     get:
       tags:
