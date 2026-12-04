@@ -1188,6 +1188,80 @@ paths:
           application/json:
             schema:
               type: object
+  /api/security/data-policies:
+    get:
+      tags:
+      - governance-security
+      summary: GET /api/security/data-policies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - governance-security
+      summary: POST /api/security/data-policies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/security/data-policies/{id}:
+    delete:
+      tags:
+      - governance-security
+      summary: DELETE /api/security/data-policies/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - governance-security
+      summary: PUT /api/security/data-policies/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/security/masking-policies:
     get:
       tags:

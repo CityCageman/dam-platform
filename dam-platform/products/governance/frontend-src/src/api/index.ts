@@ -1162,3 +1162,16 @@ export const dataMapApi = {
   createEdge(data: any) { return request.post('/catalog/data-map/edges', data) },
   saveLayout(assetId: number, data: any) { return request.put(`/catalog/data-map/layout/${assetId}`, data) }
 }
+
+export const marketBillingApi = {
+  bills(period?: string) { return request.get('/app-market/bills', { params: { period } }) },
+  generate(period: string) { return request.post('/app-market/bills/generate', { period }) },
+  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) }
+}
+
+export const dataPolicyApi = {
+  list() { return request.get('/security/data-policies') },
+  create(data: any) { return request.post('/security/data-policies', data) },
+  update(id: number, data: any) { return request.put(`/security/data-policies/${id}`, data) },
+  remove(id: number) { return request.delete(`/security/data-policies/${id}`) }
+}

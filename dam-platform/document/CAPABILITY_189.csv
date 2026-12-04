@@ -86,8 +86,8 @@
 85,数据治理,SEC,数据安全,分类分级,部分实现,DGP,governance-security,/api/security/**,P2,classify,SEC-085
 86,数据治理,SEC,数据安全,敏感识别,已实现,DGP,governance-security,/api/security/**,P2,scan-data,SEC-086
 87,数据治理,SEC,数据安全,脱敏规则,已实现,DGP,governance-security,/api/security/**,P2,masking,SEC-087
-88,数据治理,SEC,数据安全,行级权限,部分实现,DGP,governance-security,/api/security/**,P2,通用权限，非行级,SEC-088
-89,数据治理,SEC,数据安全,列级权限,部分实现,DGP,governance-security,/api/security/**,P2,通用权限，非列级,SEC-089
+88,数据治理,SEC,数据安全,行级权限,部分实现,DGP,governance-security,/api/security/**,P2,已有行级策略配置，查询引擎执行待补,SEC-088
+89,数据治理,SEC,数据安全,列级权限,部分实现,DGP,governance-security,/api/security/**,P2,已有列级脱敏策略配置，查询引擎执行待补,SEC-089
 90,数据治理,SEC,数据安全,访问申请,已实现,DGP,governance-security,/api/security/**,P2,access-requests,SEC-090
 91,数据治理,SEC,数据安全,审批,已实现,DGP,governance-security,/api/security/**,P2,approve,SEC-091
 92,数据治理,SEC,数据安全,审计,已实现,DGP,governance-security,/api/security/**,P2,audit-logs,SEC-092

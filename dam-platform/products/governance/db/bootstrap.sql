@@ -1031,6 +1031,44 @@ ALTER SEQUENCE dam_dgp.security_data_permission_id_seq OWNED BY dam_dgp.security
 
 
 --
+-- Name: security_data_policy; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.security_data_policy (
+    id bigint NOT NULL,
+    policy_name character varying(128) NOT NULL,
+    table_id bigint,
+    table_name character varying(128),
+    column_name character varying(128),
+    role_code character varying(64),
+    policy_type character varying(16) DEFAULT 'COLUMN'::character varying,
+    expression character varying(1024),
+    mask_rule character varying(128),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: security_data_policy_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.security_data_policy_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: security_data_policy_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.security_data_policy_id_seq OWNED BY dam_dgp.security_data_policy.id;
+
+
+--
 -- Name: security_masking_policy; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4620,6 +4658,13 @@ ALTER TABLE ONLY dam_dgp.security_data_permission ALTER COLUMN id SET DEFAULT ne
 
 
 --
+-- Name: security_data_policy id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.security_data_policy ALTER COLUMN id SET DEFAULT nextval('dam_dgp.security_data_policy_id_seq'::regclass);
+
+
+--
 -- Name: security_masking_policy id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -4871,6 +4916,14 @@ ALTER TABLE ONLY dam_dgp.security_data_audit_log
 
 ALTER TABLE ONLY dam_dgp.security_data_permission
     ADD CONSTRAINT security_data_permission_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: security_data_policy security_data_policy_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.security_data_policy
+    ADD CONSTRAINT security_data_policy_pkey PRIMARY KEY (id);
 
 
 --
@@ -5173,6 +5226,13 @@ CREATE INDEX idx_security_masking_policy_target_id ON dam_dgp.security_masking_p
 --
 
 CREATE INDEX idx_security_masking_policy_target_type ON dam_dgp.security_masking_policy USING btree (target_type);
+
+
+--
+-- Name: idx_security_policy_table; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE INDEX idx_security_policy_table ON dam_dgp.security_data_policy USING btree (table_id);
 
 
 --

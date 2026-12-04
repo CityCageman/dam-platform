@@ -124,6 +124,7 @@ const routes = [
       { path: 'quality', component: () => import('@/views/quality/Index.vue'), meta: moduleMeta('DQ', '数据质量', 'Histogram') },
       { path: 'quality/closure', component: () => import('@/views/quality/Closure.vue'), meta: { title: '质量闭环', icon: 'CircleCheck' } },
       { path: 'security', component: () => import('@/views/security/Index.vue'), meta: moduleMeta('SEC', '安全管控', 'Lock') },
+      { path: 'security/policies', component: () => import('@/views/security/DataPolicies.vue'), meta: { title: '行列权限', icon: 'Lock' } },
       { path: 'lifecycle', component: () => import('@/views/lifecycle/Index.vue'), meta: moduleMeta('LIF', '生命周期管理', 'Odometer') },
       // 指标与分析
       { path: 'metrics', component: () => import('@/views/metric/MetricManagement.vue'), meta: moduleMeta('MET', '指标管理', 'TrendCharts') },
