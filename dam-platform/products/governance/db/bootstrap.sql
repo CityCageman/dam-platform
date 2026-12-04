@@ -2265,6 +2265,40 @@ ALTER SEQUENCE dam_dgp.standard_naming_rule_id_seq OWNED BY dam_dgp.standard_nam
 
 
 --
+-- Name: standard_version; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.standard_version (
+    id bigint NOT NULL,
+    standard_id bigint NOT NULL,
+    version integer NOT NULL,
+    snapshot_json text,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    published_at timestamp without time zone
+);
+
+
+--
+-- Name: standard_version_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.standard_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: standard_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.standard_version_id_seq OWNED BY dam_dgp.standard_version.id;
+
+
+--
 -- Name: sched_job; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -4728,6 +4762,13 @@ ALTER TABLE ONLY dam_dgp.standard_naming_rule ALTER COLUMN id SET DEFAULT nextva
 
 
 --
+-- Name: standard_version id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_version ALTER COLUMN id SET DEFAULT nextval('dam_dgp.standard_version_id_seq'::regclass);
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -5007,6 +5048,14 @@ ALTER TABLE ONLY dam_dgp.standard_naming_rule
 
 
 --
+-- Name: standard_version standard_version_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_version
+    ADD CONSTRAINT standard_version_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: data_standard uq_data_standard_code; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
 --
 
@@ -5275,6 +5324,13 @@ CREATE INDEX idx_standard_deviation_report_table_id ON dam_dgp.standard_deviatio
 --
 
 CREATE UNIQUE INDEX uk_code_crosswalk ON dam_dgp.code_crosswalk USING btree (code_table_id, source_system, source_value) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: uk_standard_version; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_standard_version ON dam_dgp.standard_version USING btree (standard_id, version);
 
 
 --

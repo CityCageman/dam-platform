@@ -1184,3 +1184,9 @@ export const dataPolicyApi = {
   update(id: number, data: any) { return request.put(`/security/data-policies/${id}`, data) },
   remove(id: number) { return request.delete(`/security/data-policies/${id}`) }
 }
+
+export const standardVersionApi = {
+  versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
+  snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
+  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) }
+}
