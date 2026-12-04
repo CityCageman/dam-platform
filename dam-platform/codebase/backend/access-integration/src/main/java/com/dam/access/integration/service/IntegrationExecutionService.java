@@ -15,6 +15,7 @@ import com.dam.access.integration.repository.IntegrationRunMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
@@ -154,6 +155,9 @@ public class IntegrationExecutionService {
     /** 配置凭据加解密组件（执行前解密 sourceConfig/targetConfig 的 password） */
     private final CredentialCipher credentialCipher;
 
+    /** 消息表访问 */
+    private final JdbcTemplate jdbcTemplate;
+
     /** 孤儿运行判定阈值（分钟）：服务崩溃会留下 PENDING/RUNNING 记录，超时后标记 FAILED */
     @Value("${dam.integration.stale-run-minutes:30}")
     private long staleRunMinutes;
@@ -187,12 +191,14 @@ public class IntegrationExecutionService {
                                        IntegrationRunMapper runMapper,
                                        PlatformTransactionManager transactionManager,
                                        TaskCenterClient taskCenterClient,
-                                       CredentialCipher credentialCipher) {
+                                       CredentialCipher credentialCipher,
+                                       JdbcTemplate jdbcTemplate) {
         this.jobMapper = jobMapper;
         this.runMapper = runMapper;
         this.transactionManager = transactionManager;
         this.taskCenterClient = taskCenterClient;
         this.credentialCipher = credentialCipher;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     /**
@@ -211,9 +217,10 @@ public class IntegrationExecutionService {
         if (sourceType == null) {
             throw new BusinessException(400, "源端类型不能为空");
         }
-        if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType) && !"API".equals(sourceType)) {
+        if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType) && !"API".equals(sourceType)
+                && !"MESSAGE".equals(sourceType)) {
             throw new BusinessException(400,
-                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE/API");
+                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE/API/MESSAGE");
         }
         String targetType = normalizeType(job.getTargetType());
         if (targetType == null) {
@@ -272,6 +279,9 @@ public class IntegrationExecutionService {
             } else if ("API".equals(normalizeType(job.getSourceType()))) {
                 log.info("集成 API 同步开始: jobId={}, runId={}", jobId, runId);
                 executeApiSync(job, stats);
+            } else if ("MESSAGE".equals(normalizeType(job.getSourceType()))) {
+                log.info("集成 MESSAGE 同步开始: jobId={}, runId={}", jobId, runId);
+                executeMessageSync(job, stats);
             } else {
                 SyncConfig config = parseSyncConfig(job);
                 log.info("集成 JDBC 全量同步开始: jobId={}, runId={}, batchSize={}",
@@ -497,6 +507,70 @@ public class IntegrationExecutionService {
                 throw e;
             }
         }
+    }
+
+    /**
+     * MESSAGE 源端 → JDBC 目标端：读取 integration_message.payload，按 JSON 对象字段写入目标表。
+     * sourceConfig.messageId 指定消息；成功后消息状态置 PROCESSED。
+     */
+    private void executeMessageSync(IntegrationJob job, SyncStats stats) throws Exception {
+        JSONObject source = JSONUtil.parseObj(job.getSourceConfig());
+        Long messageId = source.getLong("messageId");
+        if (messageId == null) throw new SyncConfigException("sourceConfig.messageId 不能为空");
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList("SELECT * FROM dam_dap.integration_message WHERE id=?", messageId);
+        if (rows.isEmpty()) throw new SyncConfigException("消息不存在: " + messageId);
+        String payload = rows.get(0).get("payload") == null ? null : String.valueOf(rows.get(0).get("payload"));
+        if (payload == null || payload.isBlank()) throw new SyncConfigException("消息 payload 为空");
+        Object parsed = JSONUtil.parse(payload);
+        List<JSONObject> messages = new ArrayList<>();
+        if (parsed instanceof cn.hutool.json.JSONArray array) {
+            for (Object item : array) if (item instanceof JSONObject obj) messages.add(obj);
+        } else if (parsed instanceof JSONObject obj) {
+            messages.add(obj);
+        } else throw new SyncConfigException("消息 payload 必须是 JSON 对象/数组");
+        if (messages.isEmpty()) throw new SyncConfigException("消息没有数据");
+        if (messages.size() > MAX_API_ROWS) throw new SyncConfigException("消息行数超过 100000 限制");
+        List<String> columns = new ArrayList<>();
+        for (String key : messages.get(0).keySet()) columns.add(validateIdentifier(key, "消息字段名"));
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        try (Connection connection = openConnection(target, false)) {
+            connection.setAutoCommit(false);
+            DatabaseMetaData meta = connection.getMetaData();
+            requirePostgres(meta, "目标端");
+            String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
+                    + quoteIdentifier(target.table(), meta) + " ("
+                    + columns.stream().map(c -> {
+                        try { return quoteIdentifier(c, meta); } catch (Exception e) { throw new RuntimeException(e); }
+                    }).collect(java.util.stream.Collectors.joining(", "))
+                    + ") VALUES (" + String.join(", ", java.util.Collections.nCopies(columns.size(), "?")) + ")";
+            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                int pending = 0;
+                for (JSONObject msg : messages) {
+                    for (int i = 0; i < columns.size(); i++) {
+                        Object value = msg.get(columns.get(i));
+                        statement.setObject(i + 1, value == null || JSONNull.NULL.equals(value) ? null : value);
+                    }
+                    statement.addBatch();
+                    stats.rowsRead++;
+                    pending++;
+                    if (pending >= 500) {
+                        statement.executeBatch();
+                        connection.commit();
+                        stats.rowsWritten += pending;
+                        pending = 0;
+                    }
+                }
+                if (pending > 0) {
+                    statement.executeBatch();
+                    connection.commit();
+                    stats.rowsWritten += pending;
+                }
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+        jdbcTemplate.update("UPDATE dam_dap.integration_message SET status='PROCESSED',processed_at=CURRENT_TIMESTAMP WHERE id=?", messageId);
     }
 
     /**
