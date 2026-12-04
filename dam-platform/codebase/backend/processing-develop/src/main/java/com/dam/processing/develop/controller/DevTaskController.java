@@ -26,6 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -149,6 +150,31 @@ public class DevTaskController {
     @GetMapping("/tasks/{id}/dependencies")
     public Result<List<Map<String, Object>>> dependencies(@PathVariable Long id) {
         return Result.success(dependencies.query(id));
+    }
+
+    @PostMapping("/tasks/{id}/execute-graph")
+    public Result<List<Map<String, Object>>> executeGraph(@PathVariable Long id) {
+        requireLogin();
+        List<Map<String, Object>> results = new ArrayList<>();
+        for (Long taskId : dependencies.order(id)) {
+            try {
+                DevTaskExecutionResult result = devTaskExecutionService.execute(taskId, Map.of());
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("taskId", taskId);
+                row.put("status", "SUCCESS");
+                row.put("rowCount", result.rowCount());
+                row.put("elapsedMs", result.elapsedMs());
+                results.add(row);
+            } catch (Exception e) {
+                Map<String, Object> row = new LinkedHashMap<>();
+                row.put("taskId", taskId);
+                row.put("status", "FAILED");
+                row.put("error", e.getMessage());
+                results.add(row);
+                break;
+            }
+        }
+        return Result.success(results);
     }
 
     @GetMapping("/tasks/{id}/dependency-order")
