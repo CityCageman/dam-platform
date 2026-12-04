@@ -1192,5 +1192,7 @@ export const standardVersionApi = {
   versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
   snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
   publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) },
-  rollback(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/rollback`) }
+  rollback(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/rollback`) },
+  approve(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/approve`, {}) },
+  reject(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/reject`, {}) }
 }

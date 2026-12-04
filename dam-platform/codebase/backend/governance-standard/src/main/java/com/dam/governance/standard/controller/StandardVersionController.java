@@ -93,6 +93,39 @@ public class StandardVersionController {
         return Result.success(Map.of("versionId", id, "version", next, "status", "ROLLED_BACK"));
     }
 
+    @PostMapping("/{standardId}/versions/{versionId}/approve")
+    public Result<Void> approve(@PathVariable long standardId, @PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dgp.standard_approval(version_id,status,approver,comment,decided_at)
+                VALUES(?, 'APPROVED', ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT (version_id) DO UPDATE SET status='APPROVED',approver=EXCLUDED.approver,
+                  comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
+                """, versionId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
+        jdbc.update("UPDATE dam_dgp.standard_version SET status='APPROVED' WHERE id=? AND standard_id=?", versionId, standardId);
+        return Result.success();
+    }
+
+    @PostMapping("/{standardId}/versions/{versionId}/reject")
+    public Result<Void> reject(@PathVariable long standardId, @PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dgp.standard_approval(version_id,status,approver,comment,decided_at)
+                VALUES(?, 'REJECTED', ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT (version_id) DO UPDATE SET status='REJECTED',approver=EXCLUDED.approver,
+                  comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
+                """, versionId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
+        jdbc.update("UPDATE dam_dgp.standard_version SET status='REJECTED' WHERE id=? AND standard_id=?", versionId, standardId);
+        return Result.success();
+    }
+
+    @GetMapping("/{standardId}/versions/pending-approvals")
+    public Result<List<Map<String, Object>>> pending(@PathVariable long standardId) {
+        return Result.success(jdbc.queryForList("""
+                SELECT v.*, a.status AS approval_status, a.approver, a.comment
+                FROM dam_dgp.standard_version v LEFT JOIN dam_dgp.standard_approval a ON a.version_id=v.id
+                WHERE v.standard_id=? ORDER BY v.version DESC
+                """, standardId));
+    }
+
     @PostMapping("/{standardId}/versions/{versionId}/publish")
     public Result<Void> publish(@PathVariable long standardId, @PathVariable long versionId) {
         jdbc.update("UPDATE dam_dgp.standard_version SET status='PUBLISHED',published_at=CURRENT_TIMESTAMP WHERE id=? AND standard_id=?", versionId, standardId);

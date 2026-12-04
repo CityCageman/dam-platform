@@ -1502,6 +1502,40 @@ ALTER SEQUENCE dam_dgp.security_sensitive_rule_id_seq OWNED BY dam_dgp.security_
 
 
 --
+-- Name: standard_approval; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.standard_approval (
+    id bigint NOT NULL,
+    version_id bigint NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    approver character varying(128),
+    comment character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    decided_at timestamp without time zone
+);
+
+
+--
+-- Name: standard_approval_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.standard_approval_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: standard_approval_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.standard_approval_id_seq OWNED BY dam_dgp.standard_approval.id;
+
+
+--
 -- Name: standard_category; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4720,6 +4754,13 @@ ALTER TABLE ONLY dam_dgp.security_sensitive_rule ALTER COLUMN id SET DEFAULT nex
 
 
 --
+-- Name: standard_approval id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_approval ALTER COLUMN id SET DEFAULT nextval('dam_dgp.standard_approval_id_seq'::regclass);
+
+
+--
 -- Name: standard_category id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -4989,6 +5030,22 @@ ALTER TABLE ONLY dam_dgp.security_sensitive_discovery
 
 ALTER TABLE ONLY dam_dgp.security_sensitive_rule
     ADD CONSTRAINT security_sensitive_rule_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: standard_approval standard_approval_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_approval
+    ADD CONSTRAINT standard_approval_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: standard_approval standard_approval_version_id_key; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_approval
+    ADD CONSTRAINT standard_approval_version_id_key UNIQUE (version_id);
 
 
 --
