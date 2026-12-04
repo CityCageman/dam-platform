@@ -2003,6 +2003,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/standard/{standardId}/versions/{versionId}/rollback:
+    post:
+      tags:
+      - governance-standard
+      summary: POST /api/standard/{standardId}/versions/{versionId}/rollback
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/standard/{stdId}/mappings:
     get:
       tags:

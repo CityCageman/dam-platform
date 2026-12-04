@@ -3,6 +3,7 @@ package com.dam.governance.standard.controller;
 import com.dam.platform.common.vo.Result;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
@@ -74,6 +75,22 @@ public class StandardVersionController {
         } catch (Exception e) {
             throw new com.dam.platform.common.exception.BusinessException(400, "版本快照不是合法 JSON");
         }
+    }
+
+    @Transactional
+    @PostMapping("/{standardId}/versions/{versionId}/rollback")
+    public Result<Map<String, Object>> rollback(@PathVariable long standardId, @PathVariable long versionId) {
+        String snapshot = snapshot(standardId, versionId);
+        jdbc.update("DELETE FROM dam_dgp.standard_code_value WHERE code_table_id=?", standardId);
+        jdbc.update("""
+                INSERT INTO dam_dgp.standard_code_value
+                SELECT * FROM json_populate_recordset(null::dam_dgp.standard_code_value, ?::json)
+                """, snapshot);
+        Integer max = jdbc.queryForObject("SELECT COALESCE(MAX(version),0) FROM dam_dgp.standard_version WHERE standard_id=?", Integer.class, standardId);
+        int next = (max == null ? 1 : max + 1);
+        Long id = jdbc.queryForObject("INSERT INTO dam_dgp.standard_version(standard_id,version,snapshot_json,status) VALUES(?,?,?,'ROLLED_BACK') RETURNING id",
+                Long.class, standardId, next, snapshot);
+        return Result.success(Map.of("versionId", id, "version", next, "status", "ROLLED_BACK"));
     }
 
     @PostMapping("/{standardId}/versions/{versionId}/publish")
