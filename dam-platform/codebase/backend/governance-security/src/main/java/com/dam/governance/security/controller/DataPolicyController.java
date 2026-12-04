@@ -39,6 +39,39 @@ public class DataPolicyController {
         return Result.success();
     }
 
+    @PostMapping("/data-policies/apply")
+    public Result<Map<String, Object>> apply(@RequestBody Map<String, Object> b) {
+        String sql = b.get("sql") == null ? null : String.valueOf(b.get("sql")).trim();
+        String tableName = b.get("tableName") == null ? null : String.valueOf(b.get("tableName"));
+        String roleCode = b.get("roleCode") == null ? null : String.valueOf(b.get("roleCode"));
+        if (sql == null || !sql.toLowerCase().startsWith("select") || sql.contains(";")) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "仅支持单条 SELECT");
+        }
+        List<Map<String, Object>> policies = jdbc.queryForList(
+                "SELECT * FROM dam_dgp.security_data_policy WHERE status='ACTIVE' AND table_name=? AND (role_code IS NULL OR role_code=?)",
+                tableName, roleCode);
+        List<String> rows = new ArrayList<>();
+        List<Map<String, Object>> columns = new ArrayList<>();
+        for (Map<String, Object> policy : policies) {
+            if ("ROW".equals(policy.get("policy_type")) && policy.get("expression") != null) {
+                rows.add(String.valueOf(policy.get("expression")));
+            } else if ("COLUMN".equals(policy.get("policy_type"))) {
+                columns.add(Map.of("column", String.valueOf(policy.get("column_name")),
+                        "maskRule", String.valueOf(policy.get("mask_rule"))));
+            }
+        }
+        String rewritten = sql;
+        if (!rows.isEmpty()) {
+            String predicate = String.join(" AND ", rows);
+            rewritten = sql + (sql.toLowerCase().contains(" where ") ? " AND " : " WHERE ") + predicate;
+        }
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("sql", rewritten);
+        data.put("rowPredicates", rows);
+        data.put("columnPolicies", columns);
+        return Result.success(data);
+    }
+
     @DeleteMapping("/data-policies/{id}")
     public Result<Void> delete(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_dgp.security_data_policy WHERE id=?", id);

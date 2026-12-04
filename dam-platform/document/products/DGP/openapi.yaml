@@ -1225,6 +1225,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/security/data-policies/apply:
+    post:
+      tags:
+      - governance-security
+      summary: POST /api/security/data-policies/apply
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/security/data-policies/{id}:
     delete:
       tags:

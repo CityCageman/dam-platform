@@ -954,6 +954,7 @@ export const storageApi = {
   overview() { return request.get('/storage/overview') },
   resources() { return request.get('/storage/resources') },
   createResource(data: any) { return request.post('/storage/resources', data) },
+  scanResource(id: number) { return request.post(`/storage/resources/${id}/scan`) },
   compute() { return request.get('/storage/compute') },
   tables() { return request.get('/storage/tables') },
   createTable(data: any) { return request.post('/storage/tables', data) },
@@ -970,7 +971,11 @@ export const observabilityApi = {
   traces(limit = 100) { return request.get('/observability/traces', { params: { limit } }) },
   metrics(limit = 200) { return request.get('/observability/metrics', { params: { limit } }) },
   alerts() { return request.get('/observability/alerts') },
-  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) }
+  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) },
+  collect() { return request.post('/observability/collect/run') },
+  alertRules() { return request.get('/observability/alert-rules') },
+  createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
+  evaluateAlerts() { return request.post('/observability/alerts/evaluate') }
 }
 
 export const mdmApi = {
@@ -1062,7 +1067,9 @@ export const reportDeliveryApi = {
   allSubscriptions() { return request.get('/catalog/reports/subscriptions') },
   subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
   updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
-  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
+  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` },
+  runSubscriptions() { return request.post('/catalog/reports/subscriptions/run') },
+  deliveryLogs(subscriptionId?: number) { return request.get('/catalog/reports/delivery-logs', { params: { subscriptionId } }) }
 }
 
 export const aiGovernanceApi = {

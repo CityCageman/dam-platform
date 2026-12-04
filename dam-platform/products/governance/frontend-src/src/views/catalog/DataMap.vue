@@ -1,9 +1,13 @@
 <template>
   <div class="map-page">
     <div class="page-head">
-      <div><h2 class="page-title">数据地图</h2><p class="page-desc">资产节点、布局和关系。</p></div>
+      <div><h2 class="page-title">数据地图</h2><p class="page-desc">资产节点、布局和关系图。</p></div>
       <el-tag type="success" effect="plain">DAM</el-tag>
     </div>
+    <el-card shadow="never" class="chart-card">
+      <div ref="chartEl" class="chart"></div>
+      <el-empty v-if="!nodes.length" description="暂无资产节点" :image-size="60" />
+    </el-card>
     <el-row :gutter="16">
       <el-col :md="12">
         <el-card shadow="never"><template #header>资产节点（{{ nodes.length }}）</template>
@@ -28,12 +32,47 @@
   </div>
 </template>
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import * as echarts from 'echarts'
 import { dataMapApi } from '@/api'
+
+const chartEl = ref<HTMLElement>()
 const nodes = ref<any[]>([])
 const edges = ref<any[]>([])
-onMounted(async () => { const r = await dataMapApi.map(); nodes.value = r.data?.nodes || []; edges.value = r.data?.edges || [] })
+let chart: echarts.ECharts | null = null
+
+function render() {
+  if (!chartEl.value) return
+  if (!chart) chart = echarts.init(chartEl.value)
+  chart.setOption({
+    tooltip: {},
+    series: [{
+      type: 'graph',
+      layout: 'force',
+      roam: true,
+      draggable: true,
+      force: { repulsion: 220, edgeLength: 120 },
+      label: { show: true, formatter: (p: any) => p.data.name },
+      data: nodes.value.map((n: any) => ({ id: String(n.id), name: n.asset_name || n.asset_code || String(n.id), x: Number(n.x) || undefined, y: Number(n.y) || undefined })),
+      links: edges.value.map((e: any) => ({ source: String(e.source_asset_id), target: String(e.target_asset_id), label: { show: true, formatter: e.relation_type || '' } })),
+      lineStyle: { color: '#9ca3af', curveness: 0.1 },
+      itemStyle: { color: '#7c3aed' }
+    }]
+  })
+}
+async function load() {
+  const r = await dataMapApi.map()
+  nodes.value = r.data?.nodes || []
+  edges.value = r.data?.edges || []
+  await nextTick()
+  render()
+}
+function resize() { chart?.resize() }
+onMounted(() => { load(); window.addEventListener('resize', resize) })
+onBeforeUnmount(() => { window.removeEventListener('resize', resize); chart?.dispose(); chart = null })
 </script>
 <style scoped>
 .map-page { padding: 4px 0; }
+.chart-card { margin-bottom: 16px; }
+.chart { width: 100%; height: 420px; }
 </style>
