@@ -2841,6 +2841,18 @@ ALTER SEQUENCE dam_obs.obs_log_id_seq OWNED BY dam_obs.obs_log.id;
 
 
 --
+-- Name: obs_log_offset; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_log_offset (
+    service_name character varying(128) NOT NULL,
+    file_path character varying(1024) NOT NULL,
+    offset_value bigint DEFAULT 0,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
 -- Name: obs_metric; Type: TABLE; Schema: dam_obs; Owner: -
 --
 
@@ -3505,6 +3517,14 @@ ALTER TABLE ONLY dam_obs.obs_alert
 
 ALTER TABLE ONLY dam_obs.obs_alert_rule
     ADD CONSTRAINT obs_alert_rule_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_log_offset obs_log_offset_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_log_offset
+    ADD CONSTRAINT obs_log_offset_pkey PRIMARY KEY (service_name, file_path);
 
 
 --

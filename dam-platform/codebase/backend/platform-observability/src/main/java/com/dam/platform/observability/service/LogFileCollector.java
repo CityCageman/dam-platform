@@ -10,7 +10,9 @@ import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -46,7 +48,12 @@ public class LogFileCollector {
             Path file = Path.of(value.substring(split + 1).trim());
             if (!Files.isRegularFile(file)) continue;
             try (RandomAccessFile raf = new RandomAccessFile(file.toFile(), "r")) {
-                long offset = offsets.getOrDefault(service, 0L);
+                String key = service + ":" + file.toAbsolutePath();
+                List<Map<String,Object>> saved = jdbc.queryForList(
+                        "SELECT offset_value FROM dam_obs.obs_log_offset WHERE service_name=? AND file_path=?",
+                        service, file.toAbsolutePath().toString());
+                long offset = saved.isEmpty() || saved.get(0).get("offset_value") == null
+                        ? 0L : ((Number) saved.get(0).get("offset_value")).longValue();
                 if (raf.length() < offset) offset = 0;
                 raf.seek(offset);
                 String line;
@@ -59,7 +66,13 @@ public class LogFileCollector {
                     lines++;
                     count++;
                 }
-                offsets.put(service, raf.getFilePointer());
+                offsets.put(key, raf.getFilePointer());
+                jdbc.update("""
+                        INSERT INTO dam_obs.obs_log_offset(service_name,file_path,offset_value,updated_at)
+                        VALUES(?,?,?,CURRENT_TIMESTAMP)
+                        ON CONFLICT (service_name,file_path) DO UPDATE SET
+                          offset_value=EXCLUDED.offset_value,updated_at=CURRENT_TIMESTAMP
+                        """, service, file.toAbsolutePath().toString(), raf.getFilePointer());
             } catch (Exception e) {
                 log.warn("日志文件读取失败: {} - {}", file, e.getMessage());
             }
