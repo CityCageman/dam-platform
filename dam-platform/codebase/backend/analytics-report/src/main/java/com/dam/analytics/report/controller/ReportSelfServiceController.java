@@ -29,6 +29,21 @@ public class ReportSelfServiceController {
         return Result.success(reportService.executeWithParams(dataSourceId, sql, params, limit, false));
     }
 
+    @GetMapping("/{id}/layout")
+    public Result<Map<String, Object>> layout(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dan.report_layout WHERE report_id=?", id);
+        return Result.success(rows.isEmpty() ? Map.of("reportId", id, "layoutJson", null) : rows.get(0));
+    }
+
+    @PutMapping("/{id}/layout")
+    public Result<Void> saveLayout(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dan.report_layout(report_id,layout_json,updated_at) VALUES(?,?,CURRENT_TIMESTAMP)
+                ON CONFLICT (report_id) DO UPDATE SET layout_json=EXCLUDED.layout_json,updated_at=CURRENT_TIMESTAMP
+                """, id, b.get("layoutJson"));
+        return Result.success();
+    }
+
     @GetMapping("/{id}/lineage")
     public Result<List<Map<String, Object>>> lineage(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_lineage WHERE report_id=? ORDER BY id DESC", id));

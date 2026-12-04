@@ -321,6 +321,37 @@ ALTER SEQUENCE dam_dan.report_delivery_log_id_seq OWNED BY dam_dan.report_delive
 
 
 --
+-- Name: report_layout; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.report_layout (
+    id bigint NOT NULL,
+    report_id bigint NOT NULL,
+    layout_json text,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: report_layout_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.report_layout_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: report_layout_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.report_layout_id_seq OWNED BY dam_dan.report_layout.id;
+
+
+--
 -- Name: report_lineage; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2866,6 +2897,13 @@ ALTER TABLE ONLY dam_dan.report_delivery_log ALTER COLUMN id SET DEFAULT nextval
 
 
 --
+-- Name: report_layout id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_layout ALTER COLUMN id SET DEFAULT nextval('dam_dan.report_layout_id_seq'::regclass);
+
+
+--
 -- Name: report_lineage id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3074,6 +3112,22 @@ ALTER TABLE ONLY dam_dan.report_catalog
 
 ALTER TABLE ONLY dam_dan.report_delivery_log
     ADD CONSTRAINT report_delivery_log_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_layout report_layout_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_layout
+    ADD CONSTRAINT report_layout_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_layout report_layout_report_id_key; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_layout
+    ADD CONSTRAINT report_layout_report_id_key UNIQUE (report_id);
 
 
 --

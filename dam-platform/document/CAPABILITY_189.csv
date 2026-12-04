@@ -109,7 +109,7 @@
 108,指标与分析,MET,指标中心,语义模型,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有语义模型记录接口，查询改写/语义层执行待补,MET-108
 109,指标与分析,MET,指标中心,指标血缘,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有版本/审批/血缘基础接口，审批流与通知待补,MET-109
 110,指标与分析,RPT,报表分析,报表目录,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,reports,RPT-110
-111,指标与分析,RPT,报表分析,报表设计,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,配置式,RPT-111
+111,指标与分析,RPT,报表分析,报表设计,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有报表布局 JSON 保存/读取，设计器 UI 待补,RPT-111
 112,指标与分析,RPT,报表分析,自助分析,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 SQL 自助查询接口和页面，可视化建模待补,RPT-112
 113,指标与分析,RPT,报表分析,看板,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,cards,RPT-113
 114,指标与分析,RPT,报表分析,下钻,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,drill,RPT-114
