@@ -5,7 +5,7 @@
         <h2 class="page-title">可观测与告警</h2>
         <p class="page-desc">DPM 服务监控、任务监控、日志、链路、指标与告警。</p>
       </div>
-      <div><el-button size="small" @click="collect">立即采集</el-button><el-button size="small" @click="evaluateAlerts">评估告警</el-button><el-tag type="success" effect="plain">DPM / OBS</el-tag></div>
+      <div><el-button size="small" @click="collect">立即采集</el-button><el-button size="small" @click="evaluateAlerts">评估告警</el-button><el-button size="small" @click="collectLogs">采集日志</el-button><el-tag type="success" effect="plain">DPM / OBS</el-tag></div>
     </div>
     <el-row :gutter="16" class="stats">
       <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ overview.services || 0 }}</b><span>服务</span></div></el-card></el-col>
@@ -87,6 +87,7 @@ async function load() {
   const ar = await observabilityApi.alertRules(); rules.value = ar.data || []
 }
 async function evaluateAlerts() { const r: any = await observabilityApi.evaluateAlerts(); ElMessage.success(`触发 ${r.data?.created || 0} 条告警`); await load() }
+async function collectLogs() { const r: any = await observabilityApi.collectLogs(); ElMessage.success(`采集 ${r.data?.collected || 0} 行日志`); await load() }
 async function collect() { const r: any = await observabilityApi.collect(); ElMessage.success(`采集 ${r.data?.collected || 0} 个目标`); await load() }
 async function resolve(id: number) {
   await observabilityApi.resolveAlert(id)

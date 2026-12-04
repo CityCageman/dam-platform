@@ -14,13 +14,16 @@ public class ObservabilityController {
     private final JdbcTemplate jdbc;
     private final com.dam.platform.observability.service.ObservabilityCollector collector;
     private final com.dam.platform.observability.service.AlertRuleEvaluator alertRuleEvaluator;
+    private final com.dam.platform.observability.service.LogFileCollector logFileCollector;
 
     public ObservabilityController(JdbcTemplate jdbc,
                                    com.dam.platform.observability.service.ObservabilityCollector collector,
-                                   com.dam.platform.observability.service.AlertRuleEvaluator alertRuleEvaluator) {
+                                   com.dam.platform.observability.service.AlertRuleEvaluator alertRuleEvaluator,
+                                   com.dam.platform.observability.service.LogFileCollector logFileCollector) {
         this.jdbc = jdbc;
         this.collector = collector;
         this.alertRuleEvaluator = alertRuleEvaluator;
+        this.logFileCollector = logFileCollector;
     }
 
     @GetMapping("/status")
@@ -53,6 +56,11 @@ public class ObservabilityController {
                 b.get("name"), b.get("metricName"), b.getOrDefault("operator", ">"), b.getOrDefault("threshold", 0),
                 b.getOrDefault("severity", "WARNING"), b.getOrDefault("enabled", true));
         return Result.success();
+    }
+
+    @PostMapping("/logs/collect/run")
+    public Result<Map<String, Object>> collectLogs() {
+        return Result.success(Map.of("collected", logFileCollector.run()));
     }
 
     @PostMapping("/alerts/evaluate")
