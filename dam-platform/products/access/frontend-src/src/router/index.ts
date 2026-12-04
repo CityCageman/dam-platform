@@ -117,6 +117,7 @@ const routes = [
       { path: 'integration/checkpoints', component: () => import('@/views/integration/IntegrationCheckpoints.vue'), meta: { title: '位点与校验', icon: 'Checked' } },
       { path: 'integration/streams', component: () => import('@/views/integration/IntegrationStreams.vue'), meta: { title: 'CDC 与消息', icon: 'Connection' } },
       { path: 'develop', component: () => import('@/views/develop/DataDevelopment.vue'), meta: moduleMeta('DEV', '数据开发', 'Cpu') },
+      { path: 'develop/sql-editor', component: () => import('@/views/develop/SqlEditor.vue'), meta: { title: 'SQL 编辑器', icon: 'Edit' } },
       { path: 'develop/governance', component: () => import('@/views/dev/DevGovernance.vue'), meta: { title: '开发治理', icon: 'SetUp' } },
       { path: 'scheduler', component: () => import('@/views/scheduler/SchedulerManagement.vue'), meta: moduleMeta('SCH', '调度中心', 'Timer') },
       { path: 'scheduler/operations', component: () => import('@/views/scheduler/SchedulerOperations.vue'), meta: { title: '调度运维', icon: 'Operation' } },

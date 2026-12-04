@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 47 |
-| 部分实现 | 142 |
+| 已实现 | 48 |
+| 部分实现 | 141 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -74,7 +74,7 @@
 | 44 | 数据工程 | INT-数据集成 | 增量位点 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 45 | 数据工程 | INT-数据集成 | 数据校验 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 46 | 数据工程 | INT-数据集成 | 同步监控 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 47 | 数据工程 | DEV-数据开发 | SQL开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
+| 47 | 数据工程 | DEV-数据开发 | SQL开发 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 48 | 数据工程 | DEV-数据开发 | 脚本开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 49 | 数据工程 | DEV-数据开发 | 任务编排 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 50 | 数据工程 | DEV-数据开发 | 开发调试 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |

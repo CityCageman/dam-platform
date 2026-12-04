@@ -45,7 +45,7 @@
 44,数据工程,INT,数据集成,增量位点,部分实现,DAP,access-integration,/api/integration/**,P1,已有位点保存/查询接口，CDC 执行器待补,INT-044
 45,数据工程,INT,数据集成,数据校验,部分实现,DAP,access-integration,/api/integration/**,P1,已有校验记录/状态接口，自动校验执行待补,INT-045
 46,数据工程,INT,数据集成,同步监控,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-046
-47,数据工程,DEV,数据开发,SQL开发,部分实现,DPP,processing-develop,/api/dev/**,P2,已有任务执行 API 和列表执行入口，独立 SQL 编辑器待补,DEV-047
+47,数据工程,DEV,数据开发,SQL开发,已实现,DPP,processing-develop,/api/dev/**,P2,已提供 SQL 编辑器页面和临时 SQL 只读执行接口，复用已发布任务的数据源配置,DEV-047
 48,数据工程,DEV,数据开发,脚本开发,部分实现,DPP,processing-develop,/api/dev/**,P2,任务类型有限,DEV-048
 49,数据工程,DEV,数据开发,任务编排,部分实现,DPP,processing-develop,/api/dev/**,P2,无 DAG 编排,DEV-049
 50,数据工程,DEV,数据开发,开发调试,部分实现,DPP,processing-develop,/api/dev/**,P2,直接执行,DEV-050

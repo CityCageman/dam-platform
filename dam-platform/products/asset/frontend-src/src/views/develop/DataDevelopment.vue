@@ -6,7 +6,7 @@
         <p class="page-desc">管理开发任务的编码、类型与脚本内容，支持发布、下线与历史版本查看。</p>
       </div>
       <div class="head-actions">
-        <el-button @click="router.push('/develop/governance')">开发治理</el-button>
+        <el-button @click="router.push('/develop/governance')">开发治理</el-button><el-button @click="router.push('/develop/sql-editor')">SQL 编辑器</el-button>
         <el-button :loading="loading" @click="loadTasks">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
