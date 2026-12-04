@@ -1046,3 +1046,59 @@ export const dataServiceGovernanceApi = {
   saveQuota(apiId: number, data: any) { return request.put(`/data-service/apis/${apiId}/quota`, data) },
   sdk() { return request.get('/data-service/sdk') }
 }
+
+export const contractApi = {
+  list() { return request.get('/catalog/contracts') },
+  detail(id: number) { return request.get(`/catalog/contracts/${id}`) },
+  create(data: any) { return request.post('/catalog/contracts', data) },
+  update(id: number, data: any) { return request.put(`/catalog/contracts/${id}`, data) },
+  publish(id: number) { return request.post(`/catalog/contracts/${id}/publish`) },
+  archive(id: number) { return request.post(`/catalog/contracts/${id}/archive`) },
+  versions(id: number) { return request.get(`/catalog/contracts/${id}/versions`) }
+}
+
+export const reportDeliveryApi = {
+  subscriptions(reportId: number) { return request.get(`/catalog/reports/${reportId}/subscriptions`) },
+  allSubscriptions() { return request.get('/catalog/reports/subscriptions') },
+  subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
+  updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
+  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
+}
+
+export const aiGovernanceApi = {
+  feedback() { return request.get('/ai-workbench/feedback') },
+  addFeedback(data: any) { return request.post('/ai-workbench/feedback', data) },
+  reviews() { return request.get('/ai-workbench/reviews') },
+  addReview(data: any) { return request.post('/ai-workbench/reviews', data) },
+  decide(id: number, data: any) { return request.post(`/ai-workbench/reviews/${id}/decide`, data) },
+  evaluations() { return request.get('/ai-workbench/evaluations') },
+  addEvaluation(data: any) { return request.post('/ai-workbench/evaluations', data) }
+}
+
+export const taskOpsApi = {
+  calendars() { return request.get('/task-center/calendars') },
+  createCalendar(data: any) { return request.post('/task-center/calendars', data) },
+  alerts(status?: string) { return request.get('/task-center/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/task-center/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/task-center/alerts/${id}/resolve`) }
+}
+
+export const operationsGovernanceApi = {
+  oncall() { return request.get('/operations/oncall') },
+  createOncall(data: any) { return request.post('/operations/oncall', data) },
+  alerts(status?: string) { return request.get('/operations/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/operations/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/operations/alerts/${id}/resolve`) },
+  costs() { return request.get('/operations/costs') },
+  createCost(data: any) { return request.post('/operations/costs', data) },
+  costSummary() { return request.get('/operations/cost-summary') }
+}
+
+export const modelGovernanceApi = {
+  domains() { return request.get('/catalog/models/theme-domains') },
+  createDomain(data: any) { return request.post('/catalog/models/theme-domains', data) },
+  layers() { return request.get('/catalog/models/layers') },
+  createLayer(data: any) { return request.post('/catalog/models/layers', data) },
+  ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+}

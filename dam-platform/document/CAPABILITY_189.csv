@@ -27,13 +27,13 @@
 26,标准与模型,STD,数据标准,标准稽核,已实现,DGP,governance-standard,/api/standard/**,P2,auto-validate/deviations,STD-026
 27,标准与模型,STD,数据标准,标准版本,部分实现,DGP,governance-standard,/api/standard/**,P2,有发布状态，无版本模型,STD-027
 28,标准与模型,STD,数据标准,标准发布,已实现,DGP,governance-standard,/api/standard/**,P2,publish/approve,STD-028
-29,标准与模型,MDL,数据建模,主题域,缺失,DPP,processing-model,/api/catalog/models/**,P2,无主题域模型,MDL-029
+29,标准与模型,MDL,数据建模,主题域,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL基础接口，模型审批和DDL执行待补,MDL-029
 30,标准与模型,MDL,数据建模,逻辑模型,部分实现,DPP,processing-model,/api/catalog/models/**,P2,通用模型/字段,MDL-030
 31,标准与模型,MDL,数据建模,物理模型,部分实现,DPP,processing-model,/api/catalog/models/**,P2,通用模型,MDL-031
-32,标准与模型,MDL,数据建模,数仓分层,缺失,DPP,processing-model,/api/catalog/models/**,P2,无分层模型,MDL-032
+32,标准与模型,MDL,数据建模,数仓分层,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL基础接口，模型审批和DDL执行待补,MDL-032
 33,标准与模型,MDL,数据建模,模型变更,部分实现,DPP,processing-model,/api/catalog/models/**,P2,有更新，无变更单,MDL-033
 34,标准与模型,MDL,数据建模,模型审批,部分实现,DPP,processing-model,/api/catalog/models/**,P2,发布，无审批流,MDL-034
-35,标准与模型,MDL,数据建模,DDL管理,缺失,DPP,processing-model,/api/catalog/models/**,P2,无 DDL 生成/执行,MDL-035
+35,标准与模型,MDL,数据建模,DDL管理,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL基础接口，模型审批和DDL执行待补,MDL-035
 36,数据工程,INT,数据集成,数据源与连接器,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-036
 37,数据工程,INT,数据集成,批量同步,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-037
 38,数据工程,INT,数据集成,CDC实时同步,缺失,DAP,access-integration,/api/integration/**,P1,无 CDC,INT-038

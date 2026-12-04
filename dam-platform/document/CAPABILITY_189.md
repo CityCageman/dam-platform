@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 128 |
+| 部分实现 | 131 |
 | 骨架 | 0 |
-| 缺失 | 16 |
+| 缺失 | 13 |
 
 ## 明细
 
@@ -56,13 +56,13 @@
 | 26 | 标准与模型 | STD-数据标准 | 标准稽核 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 27 | 标准与模型 | STD-数据标准 | 标准版本 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 28 | 标准与模型 | STD-数据标准 | 标准发布 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
-| 29 | 标准与模型 | MDL-数据建模 | 主题域 | 缺失 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 29 | 标准与模型 | MDL-数据建模 | 主题域 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 30 | 标准与模型 | MDL-数据建模 | 逻辑模型 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 31 | 标准与模型 | MDL-数据建模 | 物理模型 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 32 | 标准与模型 | MDL-数据建模 | 数仓分层 | 缺失 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 32 | 标准与模型 | MDL-数据建模 | 数仓分层 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 33 | 标准与模型 | MDL-数据建模 | 模型变更 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 34 | 标准与模型 | MDL-数据建模 | 模型审批 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 缺失 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 37 | 数据工程 | INT-数据集成 | 批量同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |

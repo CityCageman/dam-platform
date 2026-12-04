@@ -1304,10 +1304,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -1379,20 +1376,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -1652,17 +1635,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -2564,6 +2536,71 @@ ALTER SEQUENCE dam_dpp.model_column_mapping_id_seq OWNED BY dam_dpp.model_column
 
 
 --
+-- Name: model_data_layer; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.model_data_layer (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    layer_level integer DEFAULT 0,
+    description character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_data_layer_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.model_data_layer_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_data_layer_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.model_data_layer_id_seq OWNED BY dam_dpp.model_data_layer.id;
+
+
+--
+-- Name: model_ddl; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.model_ddl (
+    id bigint NOT NULL,
+    model_id bigint NOT NULL,
+    ddl_sql text,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    generated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_ddl_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.model_ddl_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_ddl_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.model_ddl_id_seq OWNED BY dam_dpp.model_ddl.id;
+
+
+--
 -- Name: model_dimension; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -2949,6 +2986,39 @@ ALTER SEQUENCE dam_dpp.model_fact_id_seq OWNED BY dam_dpp.model_fact.id;
 
 
 --
+-- Name: model_theme_domain; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.model_theme_domain (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(1024),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_theme_domain_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.model_theme_domain_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_theme_domain_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.model_theme_domain_id_seq OWNED BY dam_dpp.model_theme_domain.id;
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -3075,6 +3145,20 @@ ALTER TABLE ONLY dam_dpp.model_column_mapping ALTER COLUMN id SET DEFAULT nextva
 
 
 --
+-- Name: model_data_layer id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_data_layer ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_data_layer_id_seq'::regclass);
+
+
+--
+-- Name: model_ddl id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_ddl ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_ddl_id_seq'::regclass);
+
+
+--
 -- Name: model_dimension id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3093,6 +3177,13 @@ ALTER TABLE ONLY dam_dpp.model_domain ALTER COLUMN id SET DEFAULT nextval('dam_d
 --
 
 ALTER TABLE ONLY dam_dpp.model_fact ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_fact_id_seq'::regclass);
+
+
+--
+-- Name: model_theme_domain id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_theme_domain ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_theme_domain_id_seq'::regclass);
 
 
 --
@@ -3192,14 +3283,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -3256,6 +3339,38 @@ ALTER TABLE ONLY dam_dpp.model_column_mapping
 
 
 --
+-- Name: model_data_layer model_data_layer_code_key; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_data_layer
+    ADD CONSTRAINT model_data_layer_code_key UNIQUE (code);
+
+
+--
+-- Name: model_data_layer model_data_layer_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_data_layer
+    ADD CONSTRAINT model_data_layer_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_ddl model_ddl_model_id_key; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_ddl
+    ADD CONSTRAINT model_ddl_model_id_key UNIQUE (model_id);
+
+
+--
+-- Name: model_ddl model_ddl_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_ddl
+    ADD CONSTRAINT model_ddl_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: model_dimension model_dimension_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
 --
 
@@ -3277,6 +3392,22 @@ ALTER TABLE ONLY dam_dpp.model_domain
 
 ALTER TABLE ONLY dam_dpp.model_fact
     ADD CONSTRAINT model_fact_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_theme_domain model_theme_domain_code_key; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_theme_domain
+    ADD CONSTRAINT model_theme_domain_code_key UNIQUE (code);
+
+
+--
+-- Name: model_theme_domain model_theme_domain_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_theme_domain
+    ADD CONSTRAINT model_theme_domain_pkey PRIMARY KEY (id);
 
 
 --
@@ -3333,13 +3464,6 @@ CREATE INDEX idx_ticket_order_related_application_id ON dam_dpm.ticket_order USI
 --
 
 CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btree (related_asset_id);
-
-
---
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
 
 
 --

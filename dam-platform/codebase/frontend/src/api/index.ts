@@ -1093,3 +1093,12 @@ export const operationsGovernanceApi = {
   createCost(data: any) { return request.post('/operations/costs', data) },
   costSummary() { return request.get('/operations/cost-summary') }
 }
+
+export const modelGovernanceApi = {
+  domains() { return request.get('/catalog/models/theme-domains') },
+  createDomain(data: any) { return request.post('/catalog/models/theme-domains', data) },
+  layers() { return request.get('/catalog/models/layers') },
+  createLayer(data: any) { return request.post('/catalog/models/layers', data) },
+  ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+}

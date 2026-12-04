@@ -6,6 +6,7 @@
         <p class="page-desc">按主题域浏览资产，支持筛选、批量打标签、导出与列配置。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/catalog/contracts')">数据契约</el-button>
         <el-button @click="showSourceSystemDialog = true"><el-icon><Setting /></el-icon>来源系统</el-button>
         <el-button @click="showColumnConfig = true"><el-icon><Grid /></el-icon>列设置</el-button>
         <el-button @click="exportCurrent"><el-icon><Download /></el-icon>导出</el-button>

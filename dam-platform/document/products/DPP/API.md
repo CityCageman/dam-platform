@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（25 个）
+## 端点清单（31 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -31,10 +31,16 @@ token: <JWT>
 | processing-model | POST | `/api/catalog/models/compare` |
 | processing-model | GET | `/api/catalog/models/compare/assets` |
 | processing-model | DELETE | `/api/catalog/models/fields/{fieldId}` |
+| processing-model | GET | `/api/catalog/models/layers` |
+| processing-model | POST | `/api/catalog/models/layers` |
+| processing-model | GET | `/api/catalog/models/theme-domains` |
+| processing-model | POST | `/api/catalog/models/theme-domains` |
 | processing-model | DELETE | `/api/catalog/models/{id}` |
 | processing-model | GET | `/api/catalog/models/{id}` |
 | processing-model | POST | `/api/catalog/models/{id}/archive` |
 | processing-model | POST | `/api/catalog/models/{id}/publish` |
+| processing-model | GET | `/api/catalog/models/{modelId}/ddl` |
+| processing-model | POST | `/api/catalog/models/{modelId}/ddl` |
 | processing-model | GET | `/api/catalog/models/{modelId}/fields` |
 | processing-model | POST | `/api/catalog/models/{modelId}/fields` |
 | processing-model | PUT | `/api/catalog/models/{modelId}/fields` |
