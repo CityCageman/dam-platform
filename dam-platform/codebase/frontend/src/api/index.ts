@@ -954,6 +954,7 @@ export const storageApi = {
   overview() { return request.get('/storage/overview') },
   resources() { return request.get('/storage/resources') },
   createResource(data: any) { return request.post('/storage/resources', data) },
+  scanResource(id: number) { return request.post(`/storage/resources/${id}/scan`) },
   compute() { return request.get('/storage/compute') },
   tables() { return request.get('/storage/tables') },
   createTable(data: any) { return request.post('/storage/tables', data) },

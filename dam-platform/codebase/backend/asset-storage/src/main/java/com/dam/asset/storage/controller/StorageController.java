@@ -3,6 +3,8 @@ package com.dam.asset.storage.controller;
 import com.dam.platform.common.vo.Result;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Value;
+import java.nio.file.*;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -12,6 +14,9 @@ import java.util.*;
 public class StorageController {
 
     private final JdbcTemplate jdbc;
+
+    @Value("${dam.storage.file-root:/tmp}")
+    private String fileRoot;
 
     public StorageController(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
@@ -59,6 +64,26 @@ public class StorageController {
     public Result<Void> deleteResource(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_sto.sto_storage_resource WHERE id=?", id);
         return Result.success();
+    }
+
+    @PostMapping("/resources/{id}/scan")
+    public Result<Map<String, Object>> scanResource(@PathVariable long id) throws Exception {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_storage_resource WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "存储资源不存在");
+        String endpoint = String.valueOf(rows.get(0).get("endpoint"));
+        if (endpoint == null || !endpoint.startsWith("file:")) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "当前仅支持 file: 本地存储扫描");
+        }
+        String raw = endpoint.substring("file:".length());
+        Path root = Path.of(fileRoot).toAbsolutePath().normalize();
+        Path path = Path.of(raw).toAbsolutePath().normalize();
+        if (!path.startsWith(root)) throw new com.dam.platform.common.exception.BusinessException(400, "路径不在允许的存储根目录内");
+        if (!Files.exists(path)) throw new com.dam.platform.common.exception.BusinessException(400, "存储路径不存在");
+        FileStore store = Files.getFileStore(path);
+        BigDecimal capacity = BigDecimal.valueOf(store.getTotalSpace()).divide(BigDecimal.valueOf(1024L * 1024 * 1024), 2, java.math.RoundingMode.HALF_UP);
+        BigDecimal used = BigDecimal.valueOf(store.getTotalSpace() - store.getUsableSpace()).divide(BigDecimal.valueOf(1024L * 1024 * 1024), 2, java.math.RoundingMode.HALF_UP);
+        jdbc.update("UPDATE dam_sto.sto_storage_resource SET capacity_gb=?,used_gb=? WHERE id=?", capacity, used, id);
+        return Result.success(Map.of("id", id, "capacityGb", capacity, "usedGb", used));
     }
 
     @GetMapping("/compute")

@@ -3043,6 +3043,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/storage/resources/{id}/scan:
+    post:
+      tags:
+      - asset-storage
+      summary: POST /api/storage/resources/{id}/scan
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/storage/status:
     get:
       tags:
