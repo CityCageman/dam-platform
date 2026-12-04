@@ -157,6 +157,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/data-service/apis/{apiId}/quota/consume:
+    post:
+      tags:
+      - service-api
+      summary: POST /api/data-service/apis/{apiId}/quota/consume
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/data-service/apis/{apiId}/versions:
     get:
       tags:

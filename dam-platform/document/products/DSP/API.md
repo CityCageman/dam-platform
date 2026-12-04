@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/data-service/**`
 - `/open-api/**`
 
-## 端点清单（25 个）
+## 端点清单（26 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -32,6 +32,7 @@ token: <JWT>
 | service-api | POST | `/api/data-service/apis` |
 | service-api | GET | `/api/data-service/apis/{apiId}/quota` |
 | service-api | PUT | `/api/data-service/apis/{apiId}/quota` |
+| service-api | POST | `/api/data-service/apis/{apiId}/quota/consume` |
 | service-api | GET | `/api/data-service/apis/{apiId}/versions` |
 | service-api | POST | `/api/data-service/apis/{apiId}/versions` |
 | service-api | POST | `/api/data-service/apis/{apiId}/versions/{versionId}/publish` |
