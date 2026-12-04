@@ -31,6 +31,7 @@ import java.sql.Statement;
 import java.io.BufferedReader;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
+import org.apache.poi.ss.usermodel.*;
 import java.nio.file.Path;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -315,6 +316,10 @@ public class IntegrationExecutionService {
             executeJsonFileSync(file, source, job, stats);
             return;
         }
+        if ("EXCEL".equalsIgnoreCase(format) || "XLSX".equalsIgnoreCase(format) || "XLS".equalsIgnoreCase(format)) {
+            executeExcelFileSync(file, job, stats);
+            return;
+        }
         String charsetName = source.getStr("encoding", "UTF-8");
         Charset charset;
         try { charset = Charset.forName(charsetName); } catch (Exception e) { throw new SyncConfigException("不支持的编码: " + charsetName); }
@@ -347,6 +352,66 @@ public class IntegrationExecutionService {
                     for (int i = 0; i < columns.size(); i++) {
                         String value = values[i];
                         statement.setObject(i + 1, value == null || value.isEmpty() ? null : value);
+                    }
+                    statement.addBatch();
+                    stats.rowsRead++;
+                    pending++;
+                    if (pending >= 500) {
+                        statement.executeBatch();
+                        connection.commit();
+                        stats.rowsWritten += pending;
+                        pending = 0;
+                    }
+                }
+                if (pending > 0) {
+                    statement.executeBatch();
+                    connection.commit();
+                    stats.rowsWritten += pending;
+                }
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
+    /**
+     * Excel 文件 → JDBC 目标端：读取第一个 Sheet，首行作为列名。
+     */
+    private void executeExcelFileSync(Path file, IntegrationJob job, SyncStats stats) throws Exception {
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        try (Workbook workbook = WorkbookFactory.create(file.toFile());
+             Connection connection = openConnection(target, false)) {
+            Sheet sheet = workbook.getSheetAt(0);
+            if (sheet == null || sheet.getLastRowNum() < 1) throw new SyncConfigException("Excel 文件没有数据行");
+            Row header = sheet.getRow(0);
+            if (header == null) throw new SyncConfigException("Excel 首行表头为空");
+            DataFormatter formatter = new DataFormatter();
+            List<String> columns = new ArrayList<>();
+            for (int i = 0; i < header.getLastCellNum(); i++) {
+                String value = formatter.formatCellValue(header.getCell(i)).trim();
+                columns.add(validateIdentifier(value, "Excel 列名"));
+            }
+            connection.setAutoCommit(false);
+            DatabaseMetaData meta = connection.getMetaData();
+            requirePostgres(meta, "目标端");
+            String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
+                    + quoteIdentifier(target.table(), meta) + " ("
+                    + columns.stream().map(c -> {
+                        try { return quoteIdentifier(c, meta); } catch (Exception e) { throw new RuntimeException(e); }
+                    }).collect(java.util.stream.Collectors.joining(", "))
+                    + ") VALUES (" + String.join(", ", java.util.Collections.nCopies(columns.size(), "?")) + ")";
+            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                int pending = 0;
+                int last = Math.min(sheet.getLastRowNum(), MAX_FILE_ROWS);
+                for (int r = 1; r <= last; r++) {
+                    Row row = sheet.getRow(r);
+                    if (row == null) continue;
+                    if (stats.rowsRead >= MAX_FILE_ROWS) throw new SyncConfigException("Excel 行数超过 100000 限制");
+                    for (int i = 0; i < columns.size(); i++) {
+                        Cell cell = row.getCell(i);
+                        String value = cell == null ? null : formatter.formatCellValue(cell);
+                        statement.setObject(i + 1, value == null || value.isBlank() ? null : value);
                     }
                     statement.addBatch();
                     stats.rowsRead++;
