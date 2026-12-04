@@ -861,6 +861,7 @@ export const devApi = {
     return request.post<unknown, ApiResult<DevTask>>(`/dev/tasks/${id}/offline`)
   },
   /** 任务历史版本 */
+  executeTask(id: number, params: any = {}) { return request.post(`/dev/tasks/${id}/execute`, { params }) },
   getVersions(id: number) {
     return request.get<unknown, ApiResult<DevTaskVersion[] | PageResult<DevTaskVersion>>>(`/dev/tasks/${id}/versions`)
   }
