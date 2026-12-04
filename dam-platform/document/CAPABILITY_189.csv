@@ -51,8 +51,8 @@
 50,数据工程,DEV,数据开发,开发调试,部分实现,DPP,processing-develop,/api/dev/**,P2,直接执行,DEV-050
 51,数据工程,DEV,数据开发,版本管理,已实现,DPP,processing-develop,/api/dev/**,P2,versions,DEV-051
 52,数据工程,DEV,数据开发,发布管理,已实现,DPP,processing-develop,/api/dev/**,P2,publish/offline,DEV-052
-53,数据工程,DEV,数据开发,UDF管理,缺失,DPP,processing-develop,/api/dev/**,P2,无 UDF,DEV-053
-54,数据工程,DEV,数据开发,资源组,缺失,DPP,processing-develop,/api/dev/**,P2,无资源组,DEV-054
+53,数据工程,DEV,数据开发,UDF管理,部分实现,DPP,processing-develop,/api/dev/**,P2,已有 UDF 记录接口，运行期注册/执行待补,DEV-053
+54,数据工程,DEV,数据开发,资源组,部分实现,DPP,processing-develop,/api/dev/**,P2,已有资源组配置接口，执行器资源隔离待补,DEV-054
 55,数据工程,SCH,调度中心,调度计划,已实现,DPM,platform-scheduler,/api/scheduler/**,P2,jobs,SCH-055
 56,数据工程,SCH,调度中心,DAG,已实现,DPM,platform-scheduler,/api/scheduler/**,P2,dags,SCH-056
 57,数据工程,SCH,调度中心,任务依赖,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,DAG 顺序,SCH-057

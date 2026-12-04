@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（31 个）
+## 端点清单（37 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -44,6 +44,9 @@ token: <JWT>
 | processing-model | GET | `/api/catalog/models/{modelId}/fields` |
 | processing-model | POST | `/api/catalog/models/{modelId}/fields` |
 | processing-model | PUT | `/api/catalog/models/{modelId}/fields` |
+| processing-develop | GET | `/api/dev/resource-groups` |
+| processing-develop | POST | `/api/dev/resource-groups` |
+| processing-develop | DELETE | `/api/dev/resource-groups/{id}` |
 | processing-develop | GET | `/api/dev/status` |
 | processing-develop | GET | `/api/dev/tasks` |
 | processing-develop | POST | `/api/dev/tasks` |
@@ -56,6 +59,9 @@ token: <JWT>
 | processing-develop | POST | `/api/dev/tasks/{id}/publish` |
 | processing-develop | GET | `/api/dev/tasks/{id}/versions` |
 | processing-develop | GET | `/api/dev/tasks/{id}/versions/{versionNo}` |
+| processing-develop | GET | `/api/dev/udfs` |
+| processing-develop | POST | `/api/dev/udfs` |
+| processing-develop | DELETE | `/api/dev/udfs/{id}` |
 
 ## 跨产品调用
 

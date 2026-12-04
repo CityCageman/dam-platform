@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 132 |
+| 部分实现 | 134 |
 | 骨架 | 0 |
-| 缺失 | 12 |
+| 缺失 | 10 |
 
 ## 明细
 
@@ -80,8 +80,8 @@
 | 50 | 数据工程 | DEV-数据开发 | 开发调试 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 51 | 数据工程 | DEV-数据开发 | 版本管理 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 52 | 数据工程 | DEV-数据开发 | 发布管理 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
-| 53 | 数据工程 | DEV-数据开发 | UDF管理 | 缺失 | DPP | `processing-develop` | `/api/dev/**` | P2 |
-| 54 | 数据工程 | DEV-数据开发 | 资源组 | 缺失 | DPP | `processing-develop` | `/api/dev/**` | P2 |
+| 53 | 数据工程 | DEV-数据开发 | UDF管理 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
+| 54 | 数据工程 | DEV-数据开发 | 资源组 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 55 | 数据工程 | SCH-调度中心 | 调度计划 | 已实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 56 | 数据工程 | SCH-调度中心 | DAG | 已实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 57 | 数据工程 | SCH-调度中心 | 任务依赖 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |

@@ -380,6 +380,59 @@ paths:
           application/json:
             schema:
               type: object
+  /api/dev/resource-groups:
+    get:
+      tags:
+      - processing-develop
+      summary: GET /api/dev/resource-groups
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - processing-develop
+      summary: POST /api/dev/resource-groups
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dev/resource-groups/{id}:
+    delete:
+      tags:
+      - processing-develop
+      summary: DELETE /api/dev/resource-groups/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/dev/status:
     get:
       tags:
@@ -588,6 +641,59 @@ paths:
       tags:
       - processing-develop
       summary: GET /api/dev/tasks/{id}/versions/{versionNo}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/dev/udfs:
+    get:
+      tags:
+      - processing-develop
+      summary: GET /api/dev/udfs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - processing-develop
+      summary: POST /api/dev/udfs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dev/udfs/{id}:
+    delete:
+      tags:
+      - processing-develop
+      summary: DELETE /api/dev/udfs/{id}
       security:
       - token: []
       responses:

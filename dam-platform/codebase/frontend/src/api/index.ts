@@ -1109,3 +1109,12 @@ export const namingRuleApi = {
   validate(ruleId: number, value: string) { return request.post('/standard/naming-rules/validate', { ruleId, value }) },
   remove(id: number) { return request.delete(`/standard/naming-rules/${id}`) }
 }
+
+export const devAssetsApi = {
+  udfs() { return request.get('/dev/udfs') },
+  createUdf(data: any) { return request.post('/dev/udfs', data) },
+  removeUdf(id: number) { return request.delete(`/dev/udfs/${id}`) },
+  groups() { return request.get('/dev/resource-groups') },
+  createGroup(data: any) { return request.post('/dev/resource-groups', data) },
+  removeGroup(id: number) { return request.delete(`/dev/resource-groups/${id}`) }
+}

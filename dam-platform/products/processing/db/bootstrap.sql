@@ -2365,6 +2365,75 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: dev_resource_group; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.dev_resource_group (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    cpu_cores numeric(8,2) DEFAULT 0,
+    memory_gb numeric(8,2) DEFAULT 0,
+    max_tasks integer DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: dev_resource_group_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.dev_resource_group_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: dev_resource_group_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.dev_resource_group_id_seq OWNED BY dam_dpp.dev_resource_group.id;
+
+
+--
+-- Name: dev_udf; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.dev_udf (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    language character varying(32),
+    class_name character varying(255),
+    code text,
+    description character varying(1024),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: dev_udf_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.dev_udf_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: dev_udf_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.dev_udf_id_seq OWNED BY dam_dpp.dev_udf.id;
+
+
+--
 -- Name: model_column_mapping; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -3138,6 +3207,20 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: dev_resource_group id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_resource_group ALTER COLUMN id SET DEFAULT nextval('dam_dpp.dev_resource_group_id_seq'::regclass);
+
+
+--
+-- Name: dev_udf id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_udf ALTER COLUMN id SET DEFAULT nextval('dam_dpp.dev_udf_id_seq'::regclass);
+
+
+--
 -- Name: model_column_mapping id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3328,6 +3411,22 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: dev_resource_group dev_resource_group_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_resource_group
+    ADD CONSTRAINT dev_resource_group_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dev_udf dev_udf_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_udf
+    ADD CONSTRAINT dev_udf_pkey PRIMARY KEY (id);
 
 
 --

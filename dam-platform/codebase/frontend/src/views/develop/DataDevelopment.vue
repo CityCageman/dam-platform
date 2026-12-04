@@ -6,6 +6,7 @@
         <p class="page-desc">管理开发任务的编码、类型与脚本内容，支持发布、下线与历史版本查看。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/develop/governance')">开发治理</el-button>
         <el-button :loading="loading" @click="loadTasks">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
@@ -203,9 +204,12 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Plus, Refresh } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
+
+const router = useRouter()
 import { devApi } from '@/api'
 import type { DevTask, DevTaskPayload, DevTaskVersion } from '@/api'
 

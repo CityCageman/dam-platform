@@ -1102,3 +1102,19 @@ export const modelGovernanceApi = {
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
   saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
 }
+
+export const namingRuleApi = {
+  list() { return request.get('/standard/naming-rules') },
+  create(data: any) { return request.post('/standard/naming-rules', data) },
+  validate(ruleId: number, value: string) { return request.post('/standard/naming-rules/validate', { ruleId, value }) },
+  remove(id: number) { return request.delete(`/standard/naming-rules/${id}`) }
+}
+
+export const devAssetsApi = {
+  udfs() { return request.get('/dev/udfs') },
+  createUdf(data: any) { return request.post('/dev/udfs', data) },
+  removeUdf(id: number) { return request.delete(`/dev/udfs/${id}`) },
+  groups() { return request.get('/dev/resource-groups') },
+  createGroup(data: any) { return request.post('/dev/resource-groups', data) },
+  removeGroup(id: number) { return request.delete(`/dev/resource-groups/${id}`) }
+}
