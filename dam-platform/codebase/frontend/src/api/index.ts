@@ -1056,3 +1056,11 @@ export const contractApi = {
   archive(id: number) { return request.post(`/catalog/contracts/${id}/archive`) },
   versions(id: number) { return request.get(`/catalog/contracts/${id}/versions`) }
 }
+
+export const reportDeliveryApi = {
+  subscriptions(reportId: number) { return request.get(`/catalog/reports/${reportId}/subscriptions`) },
+  allSubscriptions() { return request.get('/catalog/reports/subscriptions') },
+  subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
+  updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
+  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
+}

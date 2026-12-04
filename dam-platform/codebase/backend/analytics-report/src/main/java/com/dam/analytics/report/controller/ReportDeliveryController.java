@@ -1,0 +1,87 @@
+package com.dam.analytics.report.controller;
+
+import com.dam.analytics.report.service.ReportCatalogService;
+import com.dam.platform.common.vo.Result;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/catalog/reports")
+public class ReportDeliveryController {
+
+    private final ReportCatalogService reportService;
+    private final JdbcTemplate jdbc;
+
+    public ReportDeliveryController(ReportCatalogService reportService, JdbcTemplate jdbc) {
+        this.reportService = reportService;
+        this.jdbc = jdbc;
+    }
+
+    @PostMapping("/{id}/export")
+    public ResponseEntity<byte[]> export(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        @SuppressWarnings("unchecked")
+        Map<String, Object> params = b != null && b.get("params") instanceof Map ? (Map<String, Object>) b.get("params") : Map.of();
+        Long dataSourceId = b != null && b.get("dataSourceId") instanceof Number n ? n.longValue() : null;
+        Map<String, Object> result = reportService.run(id, params, dataSourceId);
+        Object columnsRaw = result.get("columns");
+        Object rowsRaw = result.get("rows");
+        List<String> columns = new ArrayList<>();
+        if (columnsRaw instanceof List<?> list) for (Object c : list) columns.add(String.valueOf(c));
+        StringBuilder csv = new StringBuilder();
+        csv.append(String.join(",", columns.stream().map(this::escape).toList())).append("\n");
+        if (rowsRaw instanceof List<?> rows) {
+            for (Object rowObj : rows) {
+                if (rowObj instanceof Map<?, ?> row) {
+                    for (int i = 0; i < columns.size(); i++) {
+                        if (i > 0) csv.append(',');
+                        csv.append(escape(row.get(columns.get(i))));
+                    }
+                    csv.append('\n');
+                }
+            }
+        }
+        byte[] bytes = csv.toString().getBytes(StandardCharsets.UTF_8);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report-" + id + ".csv")
+                .contentType(MediaType.parseMediaType("text/csv;charset=UTF-8"))
+                .body(bytes);
+    }
+
+    @GetMapping("/{id}/subscriptions")
+    public Result<List<Map<String, Object>>> subscriptions(@PathVariable long id) {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_subscription WHERE report_id=? ORDER BY id DESC", id));
+    }
+
+    @PostMapping("/{id}/subscriptions")
+    public Result<Void> subscribe(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dan.report_subscription(report_id,subscriber,frequency,channel,status) VALUES(?,?,?,?,?)",
+                id, text(b, "subscriber"), textOr(b, "frequency", "DAILY"), textOr(b, "channel", "EMAIL"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PostMapping("/subscriptions/{id}/status")
+    public Result<Void> updateStatus(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_dan.report_subscription SET status=? WHERE id=?", textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @GetMapping("/subscriptions")
+    public Result<List<Map<String, Object>>> allSubscriptions() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_subscription ORDER BY id DESC LIMIT 500"));
+    }
+
+    private String escape(Object value) {
+        if (value == null) return "";
+        String s = String.valueOf(value);
+        if (s.contains(",") || s.contains("\"") || s.contains("\n")) return "\"" + s.replace("\"", "\"\"") + "\"";
+        return s;
+    }
+    private static String text(Map<String,Object> b, String k) { return b.get(k) == null ? null : String.valueOf(b.get(k)); }
+    private static String textOr(Map<String,Object> b, String k, String d) { String v=text(b,k); return v==null||v.isBlank()?d:v; }
+}

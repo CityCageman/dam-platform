@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（32 个）
+## 端点清单（37 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -35,10 +35,15 @@ token: <JWT>
 | analytics-report | POST | `/api/catalog/reports` |
 | analytics-report | GET | `/api/catalog/reports/cards` |
 | analytics-report | GET | `/api/catalog/reports/dimensions` |
+| analytics-report | GET | `/api/catalog/reports/subscriptions` |
+| analytics-report | POST | `/api/catalog/reports/subscriptions/{id}/status` |
 | analytics-report | DELETE | `/api/catalog/reports/{id}` |
 | analytics-report | GET | `/api/catalog/reports/{id}` |
 | analytics-report | PUT | `/api/catalog/reports/{id}` |
 | analytics-report | POST | `/api/catalog/reports/{id}/drill` |
+| analytics-report | POST | `/api/catalog/reports/{id}/export` |
+| analytics-report | GET | `/api/catalog/reports/{id}/subscriptions` |
+| analytics-report | POST | `/api/catalog/reports/{id}/subscriptions` |
 | analytics-metric | GET | `/api/metrics` |
 | analytics-metric | POST | `/api/metrics` |
 | analytics-metric | GET | `/api/metrics/approvals/pending` |

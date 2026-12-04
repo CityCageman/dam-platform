@@ -113,8 +113,8 @@
 112,指标与分析,RPT,报表分析,自助分析,缺失,DAN,analytics-report,/api/catalog/reports/**,P3,无自助分析,RPT-112
 113,指标与分析,RPT,报表分析,看板,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,cards,RPT-113
 114,指标与分析,RPT,报表分析,下钻,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,drill,RPT-114
-115,指标与分析,RPT,报表分析,导出,缺失,DAN,analytics-report,/api/catalog/reports/**,P3,无导出,RPT-115
-116,指标与分析,RPT,报表分析,订阅,缺失,DAN,analytics-report,/api/catalog/reports/**,P3,无订阅,RPT-116
+115,指标与分析,RPT,报表分析,导出,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 CSV 导出接口，Excel/PDF 和异步导出待补,RPT-115
+116,指标与分析,RPT,报表分析,订阅,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有订阅配置/启停接口，定时发送与渠道投递待补,RPT-116
 117,指标与分析,RPT,报表分析,报表血缘,缺失,DAN,analytics-report,/api/catalog/reports/**,P3,无血缘,RPT-117
 118,数据服务与市场,DS,数据服务,数据API定义,已实现,DSP,service-api,/api/data-service/**,P2,apis,DS-118
 119,数据服务与市场,DS,数据服务,API发布,已实现,DSP,service-api,/api/data-service/**,P2,publish/offline,DS-119

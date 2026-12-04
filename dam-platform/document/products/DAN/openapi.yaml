@@ -204,6 +204,44 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/catalog/reports/subscriptions:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/reports/subscriptions/{id}/status:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/subscriptions/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/reports/{id}:
     delete:
       tags:
@@ -261,6 +299,65 @@ paths:
       tags:
       - analytics-report
       summary: POST /api/catalog/reports/{id}/drill
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/{id}/export:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/{id}/export
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/{id}/subscriptions:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/{id}/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/{id}/subscriptions
       security:
       - token: []
       responses:

@@ -221,6 +221,41 @@ ALTER SEQUENCE dam_dan.report_catalog_id_seq OWNED BY dam_dan.report_catalog.id;
 
 
 --
+-- Name: report_subscription; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.report_subscription (
+    id bigint NOT NULL,
+    report_id bigint NOT NULL,
+    subscriber character varying(128) NOT NULL,
+    frequency character varying(32) DEFAULT 'DAILY'::character varying,
+    channel character varying(32) DEFAULT 'EMAIL'::character varying,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    last_sent_at timestamp without time zone
+);
+
+
+--
+-- Name: report_subscription_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.report_subscription_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: report_subscription_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.report_subscription_id_seq OWNED BY dam_dan.report_subscription.id;
+
+
+--
 -- Name: report_dimension; Type: TABLE; Schema: dam_dimension; Owner: -
 --
 
@@ -2677,6 +2712,13 @@ ALTER TABLE ONLY dam_dan.report_catalog ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: report_subscription id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_subscription ALTER COLUMN id SET DEFAULT nextval('dam_dan.report_subscription_id_seq'::regclass);
+
+
+--
 -- Name: report_dimension id; Type: DEFAULT; Schema: dam_dimension; Owner: -
 --
 
@@ -2839,6 +2881,14 @@ ALTER TABLE ONLY dam_dan.metric_version
 
 ALTER TABLE ONLY dam_dan.report_catalog
     ADD CONSTRAINT report_catalog_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_subscription report_subscription_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_subscription
+    ADD CONSTRAINT report_subscription_pkey PRIMARY KEY (id);
 
 
 --
@@ -3013,6 +3063,13 @@ CREATE INDEX idx_metric_approval_status ON dam_dan.metric_approval USING btree (
 --
 
 CREATE INDEX idx_report_catalog_status ON dam_dan.report_catalog USING btree (status);
+
+
+--
+-- Name: idx_report_sub_report; Type: INDEX; Schema: dam_dan; Owner: -
+--
+
+CREATE INDEX idx_report_sub_report ON dam_dan.report_subscription USING btree (report_id);
 
 
 --

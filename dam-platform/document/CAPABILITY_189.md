@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 116 |
+| 部分实现 | 118 |
 | 骨架 | 0 |
-| 缺失 | 28 |
+| 缺失 | 26 |
 
 ## 明细
 
@@ -142,8 +142,8 @@
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 113 | 指标与分析 | RPT-报表分析 | 看板 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 114 | 指标与分析 | RPT-报表分析 | 下钻 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 115 | 指标与分析 | RPT-报表分析 | 导出 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 116 | 指标与分析 | RPT-报表分析 | 订阅 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 115 | 指标与分析 | RPT-报表分析 | 导出 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 116 | 指标与分析 | RPT-报表分析 | 订阅 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 117 | 指标与分析 | RPT-报表分析 | 报表血缘 | 缺失 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 118 | 数据服务与市场 | DS-数据服务 | 数据API定义 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 119 | 数据服务与市场 | DS-数据服务 | API发布 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
