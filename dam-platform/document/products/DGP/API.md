@@ -24,7 +24,7 @@ token: <JWT>
 - `/api/lifecycle/**`
 - `/api/lineage/**`
 
-## 端点清单（115 个）
+## 端点清单（119 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -114,6 +114,10 @@ token: <JWT>
 | governance-security | POST | `/api/security/sensitive-rules` |
 | governance-standard | POST | `/api/standard` |
 | governance-standard | POST | `/api/standard/auto-validate` |
+| governance-standard | GET | `/api/standard/categories` |
+| governance-standard | POST | `/api/standard/categories` |
+| governance-standard | DELETE | `/api/standard/categories/{id}` |
+| governance-standard | PUT | `/api/standard/categories/{id}` |
 | governance-standard | GET | `/api/standard/coverage` |
 | governance-standard | GET | `/api/standard/deviations` |
 | governance-standard | PUT | `/api/standard/deviations/{id}/resolve` |
