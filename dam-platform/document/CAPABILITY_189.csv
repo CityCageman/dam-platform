@@ -75,7 +75,7 @@
 74,数据治理,DQ,数据质量,质量评分,部分实现,DGP,governance-quality,/api/quality/**,P2,asset summary,DQ-074
 75,数据治理,DQ,数据质量,质量告警,部分实现,DGP,governance-quality,/api/quality/**,P2,已有告警表/API，邮件外通知渠道待补,DQ-075
 76,数据治理,DQ,数据质量,问题闭环,部分实现,DGP,governance-quality,/api/quality/**,P2,已有质量问题/关闭 API，自动派单待补,DQ-076
-77,数据治理,DQ,数据质量,质量报告,部分实现,DGP,governance-quality,/api/quality/**,P2,已有告警/问题闭环汇总，正式报告导出待补,DQ-077
+77,数据治理,DQ,数据质量,质量报告,部分实现,DGP,governance-quality,/api/quality/**,P2,已有告警/问题闭环汇总和 CSV 导出，PDF/订阅待补,DQ-077
 78,数据治理,LIN,数据血缘,表级血缘,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-078
 79,数据治理,LIN,数据血缘,字段级血缘,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-079
 80,数据治理,LIN,数据血缘,SQL分析,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-080

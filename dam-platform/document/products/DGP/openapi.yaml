@@ -843,6 +843,22 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/quality/closure-report/export:
+    get:
+      tags:
+      - governance-quality
+      summary: GET /api/quality/closure-report/export
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/quality/issues:
     get:
       tags:

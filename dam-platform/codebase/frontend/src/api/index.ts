@@ -1016,7 +1016,8 @@ export const qualityClosureApi = {
   createAlert(data: any) { return request.post('/quality/alerts', data) },
   resolveAlert(id: number) { return request.post(`/quality/alerts/${id}/resolve`) },
   createIssue(data: any) { return request.post('/quality/issues', data) },
-  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
+  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) },
+  exportReport() { return request.get('/quality/closure-report/export', { responseType: 'blob' }) }
 }
 
 export const metricGovernanceApi = {

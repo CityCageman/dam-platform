@@ -3,6 +3,8 @@ package com.dam.governance.quality.controller;
 import com.dam.platform.common.vo.Result;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.*;
+import java.nio.charset.StandardCharsets;
 
 import java.util.*;
 
@@ -58,6 +60,38 @@ public class QualityClosureController {
     public Result<Void> close(@PathVariable long id) {
         jdbc.update("UPDATE dam_dgp.quality_issue SET status='CLOSED',closed_at=CURRENT_TIMESTAMP WHERE id=?", id);
         return Result.success();
+    }
+
+    @GetMapping("/closure-report/export")
+    public ResponseEntity<byte[]> exportReport() {
+        List<Map<String, Object>> alerts = jdbc.queryForList("SELECT * FROM dam_dgp.quality_alert ORDER BY id DESC LIMIT 1000");
+        List<Map<String, Object>> issues = jdbc.queryForList("SELECT * FROM dam_dgp.quality_issue ORDER BY id DESC LIMIT 1000");
+        StringBuilder csv = new StringBuilder();
+        csv.append("type,id,title,status,severity,owner,created_at\n");
+        for (Map<String, Object> row : alerts) {
+            csv.append("ALERT,").append(row.get("id")).append(',')
+                    .append(escape(row.get("rule_name"))).append(',')
+                    .append(escape(row.get("status"))).append(',')
+                    .append(escape(row.get("severity"))).append(",,")
+                    .append(escape(row.get("created_at"))).append('\n');
+        }
+        for (Map<String, Object> row : issues) {
+            csv.append("ISSUE,").append(row.get("id")).append(',')
+                    .append(escape(row.get("title"))).append(',')
+                    .append(escape(row.get("status"))).append(",,")
+                    .append(escape(row.get("assignee"))).append(',')
+                    .append(escape(row.get("created_at"))).append('\n');
+        }
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=quality-closure.csv")
+                .contentType(MediaType.parseMediaType("text/csv;charset=UTF-8"))
+                .body(csv.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static String escape(Object value) {
+        if (value == null) return "";
+        String s = String.valueOf(value);
+        return s.contains(",") || s.contains("\"") ? "\"" + s.replace("\"", "\"\"") + "\"" : s;
     }
 
     @GetMapping("/closure-report")
