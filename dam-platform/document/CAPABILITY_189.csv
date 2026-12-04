@@ -82,7 +82,7 @@
 81,数据治理,LIN,数据血缘,影响分析,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-081
 82,数据治理,LIN,数据血缘,链路查询,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-082
 83,数据治理,LIN,数据血缘,手工补录,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-083
-84,数据治理,LIN,数据血缘,血缘版本,缺失,DGP,governance-lineage,/api/lineage/**,P2,无版本,LIN-084
+84,数据治理,LIN,数据血缘,血缘版本,部分实现,DGP,governance-lineage,/api/lineage/**,P2,已有血缘快照/版本接口，版本对比和恢复待补,LIN-084
 85,数据治理,SEC,数据安全,分类分级,部分实现,DGP,governance-security,/api/security/**,P2,classify,SEC-085
 86,数据治理,SEC,数据安全,敏感识别,已实现,DGP,governance-security,/api/security/**,P2,scan-data,SEC-086
 87,数据治理,SEC,数据安全,脱敏规则,已实现,DGP,governance-security,/api/security/**,P2,masking,SEC-087
@@ -96,7 +96,7 @@
 95,数据治理,LIF,数据生命周期,归档,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,执行记录，归档细节有限,LIF-095
 96,数据治理,LIF,数据生命周期,销毁,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-096
 97,数据治理,LIF,数据生命周期,执行记录,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-097
-98,数据治理,LIF,数据生命周期,成本分析,缺失,DGP,governance-lifecycle,/api/lifecycle/**,P2,无成本,LIF-098
+98,数据治理,LIF,数据生命周期,成本分析,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,已有成本录入/汇总接口，成本分摊和预测待补,LIF-098
 99,指标与分析,MET,指标中心,指标分类,部分实现,DAN,analytics-metric,/api/metrics/**,P3,通用分类,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
 101,指标与分析,MET,指标中心,计算公式,部分实现,DAN,analytics-metric,/api/metrics/**,P3,有定义，无完整公式模型,MET-101

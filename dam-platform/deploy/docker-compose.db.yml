@@ -76,6 +76,7 @@ services:
       - ../db/v56_api_governance.sql:/docker-entrypoint-initdb.d/57_v56_api_governance.sql:ro
       - ../db/v57_data_contract.sql:/docker-entrypoint-initdb.d/58_v57_data_contract.sql:ro
       - ../db/v58_report_subscription.sql:/docker-entrypoint-initdb.d/59_v58_report_subscription.sql:ro
+      - ../db/v59_lineage_version_cost.sql:/docker-entrypoint-initdb.d/60_v59_lineage_version_cost.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dam -d damplatform"]
       interval: 5s

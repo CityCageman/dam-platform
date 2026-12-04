@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 118 |
+| 部分实现 | 120 |
 | 骨架 | 0 |
-| 缺失 | 26 |
+| 缺失 | 24 |
 
 ## 明细
 
@@ -111,7 +111,7 @@
 | 81 | 数据治理 | LIN-数据血缘 | 影响分析 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 82 | 数据治理 | LIN-数据血缘 | 链路查询 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 83 | 数据治理 | LIN-数据血缘 | 手工补录 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 84 | 数据治理 | LIN-数据血缘 | 血缘版本 | 缺失 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 84 | 数据治理 | LIN-数据血缘 | 血缘版本 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 85 | 数据治理 | SEC-数据安全 | 分类分级 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 86 | 数据治理 | SEC-数据安全 | 敏感识别 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 87 | 数据治理 | SEC-数据安全 | 脱敏规则 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
@@ -125,7 +125,7 @@
 | 95 | 数据治理 | LIF-数据生命周期 | 归档 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 96 | 数据治理 | LIF-数据生命周期 | 销毁 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 97 | 数据治理 | LIF-数据生命周期 | 执行记录 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 98 | 数据治理 | LIF-数据生命周期 | 成本分析 | 缺失 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 98 | 数据治理 | LIF-数据生命周期 | 成本分析 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 99 | 指标与分析 | MET-指标中心 | 指标分类 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 100 | 指标与分析 | MET-指标中心 | 指标定义 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 101 | 指标与分析 | MET-指标中心 | 计算公式 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |

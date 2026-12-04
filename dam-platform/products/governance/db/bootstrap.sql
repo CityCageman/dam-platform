@@ -292,6 +292,73 @@ ALTER SEQUENCE dam_dgp.data_standard_id_seq OWNED BY dam_dgp.data_standard.id;
 
 
 --
+-- Name: lifecycle_cost; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.lifecycle_cost (
+    id bigint NOT NULL,
+    asset_id bigint,
+    asset_name character varying(255),
+    storage_cost numeric(18,2) DEFAULT 0,
+    compute_cost numeric(18,2) DEFAULT 0,
+    total_cost numeric(18,2) DEFAULT 0,
+    period character varying(32),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: lifecycle_cost_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.lifecycle_cost_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: lifecycle_cost_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.lifecycle_cost_id_seq OWNED BY dam_dgp.lifecycle_cost.id;
+
+
+--
+-- Name: lineage_version; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.lineage_version (
+    id bigint NOT NULL,
+    version_name character varying(128) NOT NULL,
+    snapshot_json text,
+    created_by character varying(128),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: lineage_version_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.lineage_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: lineage_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.lineage_version_id_seq OWNED BY dam_dgp.lineage_version.id;
+
+
+--
 -- Name: quality_alert; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4468,6 +4535,20 @@ ALTER TABLE ONLY dam_dgp.data_standard ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: lifecycle_cost id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lifecycle_cost ALTER COLUMN id SET DEFAULT nextval('dam_dgp.lifecycle_cost_id_seq'::regclass);
+
+
+--
+-- Name: lineage_version id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lineage_version ALTER COLUMN id SET DEFAULT nextval('dam_dgp.lineage_version_id_seq'::regclass);
+
+
+--
 -- Name: quality_alert id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -4691,6 +4772,22 @@ ALTER TABLE ONLY dam_dgp.code_crosswalk
 
 ALTER TABLE ONLY dam_dgp.data_standard
     ADD CONSTRAINT data_standard_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: lifecycle_cost lifecycle_cost_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lifecycle_cost
+    ADD CONSTRAINT lifecycle_cost_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: lineage_version lineage_version_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lineage_version
+    ADD CONSTRAINT lineage_version_pkey PRIMARY KEY (id);
 
 
 --
@@ -4961,6 +5058,13 @@ CREATE INDEX idx_code_crosswalk_table ON dam_dgp.code_crosswalk USING btree (cod
 --
 
 CREATE INDEX idx_data_standard_category_id ON dam_dgp.data_standard USING btree (category_id);
+
+
+--
+-- Name: idx_lifecycle_cost_period; Type: INDEX; Schema: dam_dgp; Owner: -
+--
+
+CREATE INDEX idx_lifecycle_cost_period ON dam_dgp.lifecycle_cost USING btree (period);
 
 
 --

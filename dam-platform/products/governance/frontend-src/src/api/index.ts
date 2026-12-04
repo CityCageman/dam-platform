@@ -1046,3 +1046,21 @@ export const dataServiceGovernanceApi = {
   saveQuota(apiId: number, data: any) { return request.put(`/data-service/apis/${apiId}/quota`, data) },
   sdk() { return request.get('/data-service/sdk') }
 }
+
+export const contractApi = {
+  list() { return request.get('/catalog/contracts') },
+  detail(id: number) { return request.get(`/catalog/contracts/${id}`) },
+  create(data: any) { return request.post('/catalog/contracts', data) },
+  update(id: number, data: any) { return request.put(`/catalog/contracts/${id}`, data) },
+  publish(id: number) { return request.post(`/catalog/contracts/${id}/publish`) },
+  archive(id: number) { return request.post(`/catalog/contracts/${id}/archive`) },
+  versions(id: number) { return request.get(`/catalog/contracts/${id}/versions`) }
+}
+
+export const reportDeliveryApi = {
+  subscriptions(reportId: number) { return request.get(`/catalog/reports/${reportId}/subscriptions`) },
+  allSubscriptions() { return request.get('/catalog/reports/subscriptions') },
+  subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
+  updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
+  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
+}

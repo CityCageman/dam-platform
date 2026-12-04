@@ -24,6 +24,59 @@ components:
 security:
 - token: []
 paths:
+  /api/lifecycle/cost-summary:
+    get:
+      tags:
+      - governance-lifecycle
+      summary: GET /api/lifecycle/cost-summary
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/lifecycle/costs:
+    get:
+      tags:
+      - governance-lifecycle
+      summary: GET /api/lifecycle/costs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - governance-lifecycle
+      summary: POST /api/lifecycle/costs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/lifecycle/destructions:
     get:
       tags:
@@ -587,6 +640,59 @@ paths:
       tags:
       - governance-lineage
       summary: DELETE /api/lineage/sources/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/lineage/versions:
+    get:
+      tags:
+      - governance-lineage
+      summary: GET /api/lineage/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - governance-lineage
+      summary: POST /api/lineage/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/lineage/versions/{id}:
+    get:
+      tags:
+      - governance-lineage
+      summary: GET /api/lineage/versions/{id}
       security:
       - token: []
       responses:
