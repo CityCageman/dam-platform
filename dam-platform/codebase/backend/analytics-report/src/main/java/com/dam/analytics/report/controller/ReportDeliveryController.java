@@ -79,6 +79,12 @@ public class ReportDeliveryController {
         return Result.success(Map.of("sent", subscriptionScheduler.runDue()));
     }
 
+    @GetMapping("/delivery-logs")
+    public Result<List<Map<String, Object>>> deliveryLogs(@RequestParam(required = false) Long subscriptionId) {
+        if (subscriptionId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_delivery_log ORDER BY id DESC LIMIT 500"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_delivery_log WHERE subscription_id=? ORDER BY id DESC LIMIT 500", subscriptionId));
+    }
+
     @GetMapping("/subscriptions")
     public Result<List<Map<String, Object>>> allSubscriptions() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_subscription ORDER BY id DESC LIMIT 500"));

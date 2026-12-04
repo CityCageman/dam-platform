@@ -1063,7 +1063,8 @@ export const reportDeliveryApi = {
   subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
   updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
   exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` },
-  runSubscriptions() { return request.post('/catalog/reports/subscriptions/run') }
+  runSubscriptions() { return request.post('/catalog/reports/subscriptions/run') },
+  deliveryLogs(subscriptionId?: number) { return request.get('/catalog/reports/delivery-logs', { params: { subscriptionId } }) }
 }
 
 export const aiGovernanceApi = {

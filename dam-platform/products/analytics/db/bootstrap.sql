@@ -287,6 +287,40 @@ ALTER SEQUENCE dam_dan.report_catalog_id_seq OWNED BY dam_dan.report_catalog.id;
 
 
 --
+-- Name: report_delivery_log; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.report_delivery_log (
+    id bigint NOT NULL,
+    subscription_id bigint NOT NULL,
+    report_id bigint,
+    channel character varying(32),
+    status character varying(16) DEFAULT 'SENT'::character varying,
+    message character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: report_delivery_log_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.report_delivery_log_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: report_delivery_log_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.report_delivery_log_id_seq OWNED BY dam_dan.report_delivery_log.id;
+
+
+--
 -- Name: report_lineage; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2825,6 +2859,13 @@ ALTER TABLE ONLY dam_dan.report_catalog ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: report_delivery_log id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_delivery_log ALTER COLUMN id SET DEFAULT nextval('dam_dan.report_delivery_log_id_seq'::regclass);
+
+
+--
 -- Name: report_lineage id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3028,6 +3069,14 @@ ALTER TABLE ONLY dam_dan.report_catalog
 
 
 --
+-- Name: report_delivery_log report_delivery_log_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_delivery_log
+    ADD CONSTRAINT report_delivery_log_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: report_lineage report_lineage_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
 --
 
@@ -3215,6 +3264,13 @@ CREATE INDEX idx_metric_approval_status ON dam_dan.metric_approval USING btree (
 --
 
 CREATE INDEX idx_report_catalog_status ON dam_dan.report_catalog USING btree (status);
+
+
+--
+-- Name: idx_report_delivery_sub; Type: INDEX; Schema: dam_dan; Owner: -
+--
+
+CREATE INDEX idx_report_delivery_sub ON dam_dan.report_delivery_log USING btree (subscription_id);
 
 
 --

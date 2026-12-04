@@ -42,7 +42,11 @@ public class ReportSubscriptionScheduler {
                 """);
         int count = 0;
         for (Map<String, Object> row : due) {
-            jdbc.update("UPDATE dam_dan.report_subscription SET last_sent_at=CURRENT_TIMESTAMP WHERE id=?", row.get("id"));
+            Long id = ((Number) row.get("id")).longValue();
+            Integer reportId = jdbc.queryForObject("SELECT report_id FROM dam_dan.report_subscription WHERE id=?", Integer.class, id);
+            jdbc.update("UPDATE dam_dan.report_subscription SET last_sent_at=CURRENT_TIMESTAMP WHERE id=?", id);
+            jdbc.update("INSERT INTO dam_dan.report_delivery_log(subscription_id,report_id,channel,status,message) VALUES(?,?,?,'MARKED','定时扫描标记投递')",
+                    id, reportId, "SCHEDULED");
             count++;
         }
         return count;
