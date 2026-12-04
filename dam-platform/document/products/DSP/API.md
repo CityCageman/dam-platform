@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/data-service/**`
 - `/open-api/**`
 
-## 端点清单（26 个）
+## 端点清单（28 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -46,6 +46,8 @@ token: <JWT>
 | service-api | GET | `/api/data-service/apis/{id}/subscriptions` |
 | service-api | POST | `/api/data-service/apis/{id}/subscriptions` |
 | service-api | GET | `/api/data-service/sdk` |
+| service-api | GET | `/api/data-service/sdk/java` |
+| service-api | GET | `/api/data-service/sdk/javascript` |
 | service-api | GET | `/api/data-service/status` |
 | service-api | GET | `/api/data-service/subscriptions` |
 | service-api | POST | `/api/data-service/subscriptions/{id}/status` |

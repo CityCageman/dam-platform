@@ -425,6 +425,38 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/data-service/sdk/java:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/sdk/java
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/data-service/sdk/javascript:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/sdk/javascript
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/data-service/status:
     get:
       tags:

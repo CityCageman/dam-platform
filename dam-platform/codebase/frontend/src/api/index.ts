@@ -1047,6 +1047,9 @@ export const schedulerOpsApi = {
 }
 
 export const dataServiceGovernanceApi = {
+  sdkJavascript() { return request.get('/data-service/sdk/javascript', { responseType: 'blob' }) },
+  sdkJava() { return request.get('/data-service/sdk/java', { responseType: 'blob' }) },
+
   versions(apiId: number) { return request.get(`/data-service/apis/${apiId}/versions`) },
   createVersion(apiId: number, data: any) { return request.post(`/data-service/apis/${apiId}/versions`, data) },
   quota(apiId: number) { return request.get(`/data-service/apis/${apiId}/quota`) },

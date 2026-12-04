@@ -2365,6 +2365,42 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: data_api; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.data_api (
+    id bigint NOT NULL,
+    api_code character varying(64) NOT NULL,
+    api_name character varying(128) NOT NULL,
+    path character varying(255) NOT NULL,
+    method character varying(8) DEFAULT 'GET'::character varying,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    description character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: data_api_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.data_api_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_api_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.data_api_id_seq OWNED BY dam_dsp.data_api.id;
+
+
+--
 -- Name: data_api_quota; Type: TABLE; Schema: dam_dsp; Owner: -
 --
 
@@ -2553,6 +2589,13 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: data_api id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_id_seq'::regclass);
+
+
+--
 -- Name: data_api_quota id; Type: DEFAULT; Schema: dam_dsp; Owner: -
 --
 
@@ -2708,6 +2751,22 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: data_api data_api_api_code_key; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api
+    ADD CONSTRAINT data_api_api_code_key UNIQUE (api_code);
+
+
+--
+-- Name: data_api data_api_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api
+    ADD CONSTRAINT data_api_pkey PRIMARY KEY (id);
 
 
 --

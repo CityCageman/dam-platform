@@ -3,6 +3,7 @@ package com.dam.service.api.controller;
 import com.dam.platform.common.vo.Result;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.*;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -75,6 +76,37 @@ public class DataApiGovernanceController {
         long remainDaily = daily <= 0 ? -1 : daily - usedToday;
         long remainMonthly = monthly <= 0 ? -1 : monthly - usedMonth;
         return Result.success(Map.of("apiId", apiId, "consumed", count, "remainingDaily", remainDaily, "remainingMonthly", remainMonthly));
+    }
+
+    @GetMapping("/sdk/javascript")
+    public ResponseEntity<String> sdkJavascript() {
+        StringBuilder sb = new StringBuilder("// Generated DAM Data Service SDK\n");
+        sb.append("export class DamDataService {\n  constructor(baseUrl, token) { this.baseUrl=baseUrl; this.token=token; }\n");
+        sb.append("  async request(method, path, body) { const r=await fetch(this.baseUrl+path,{method,headers:{'Content-Type':'application/json','token':this.token},body:body?JSON.stringify(body):undefined}); if(!r.ok) throw new Error(await r.text()); return r.json(); }\n");
+        for (Map<String,Object> api : jdbc.queryForList("SELECT * FROM dam_dsp.data_api WHERE deleted_at IS NULL AND status='ACTIVE' ORDER BY id")) {
+            String code = String.valueOf(api.get("api_code")).replaceAll("[^a-zA-Z0-9_]", "_");
+            sb.append("  ").append(code).append("(body) { return this.request('")
+                    .append(api.get("method")).append("','").append(api.get("path")).append("', body); }\n");
+        }
+        sb.append("}\n");
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=dam-data-service-sdk.js")
+                .contentType(MediaType.TEXT_PLAIN).body(sb.toString());
+    }
+
+    @GetMapping("/sdk/java")
+    public ResponseEntity<String> sdkJava() {
+        StringBuilder sb = new StringBuilder("// Generated DAM Data Service Java SDK\npublic class DamDataService {\n");
+        sb.append("  private final String baseUrl; private final String token;\n");
+        sb.append("  public DamDataService(String baseUrl, String token) { this.baseUrl=baseUrl; this.token=token; }\n");
+        sb.append("  // Use RestClient/HttpClient with baseUrl and token headers.\n");
+        for (Map<String,Object> api : jdbc.queryForList("SELECT * FROM dam_dsp.data_api WHERE deleted_at IS NULL AND status='ACTIVE' ORDER BY id")) {
+            String code = String.valueOf(api.get("api_code")).replaceAll("[^a-zA-Z0-9_]", "_");
+            sb.append("  // ").append(api.get("method")).append(' ').append(api.get("path")).append("\n");
+            sb.append("  public String ").append(code).append("() { return \"\"; }\n");
+        }
+        sb.append("}\n");
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=DamDataService.java")
+                .contentType(MediaType.TEXT_PLAIN).body(sb.toString());
     }
 
     @GetMapping("/sdk")
