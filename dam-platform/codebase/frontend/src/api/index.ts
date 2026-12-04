@@ -1222,5 +1222,6 @@ export const promptTemplateApi = {
   list() { return request.get('/ai-workbench/prompts') },
   create(data: any) { return request.post('/ai-workbench/prompts', data) },
   update(id: number, data: any) { return request.put(`/ai-workbench/prompts/${id}`, data) },
-  remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) }
+  remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) },
+  render(id: number, variables: any) { return request.post(`/ai-workbench/prompts/${id}/render`, { variables }) }
 }

@@ -28,6 +28,18 @@ public class PromptTemplateController {
         return Result.success();
     }
 
+    @PostMapping("/{id}/render")
+    public Result<Map<String, Object>> render(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_ai.prompt_template WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "模板不存在");
+        String template = String.valueOf(rows.get(0).get("template"));
+        Map<String, Object> vars = b == null || b.get("variables") == null ? Map.of() : (Map<String, Object>) b.get("variables");
+        for (Map.Entry<String, Object> e : vars.entrySet()) {
+            template = template.replace("{{" + e.getKey() + "}}", String.valueOf(e.getValue()));
+        }
+        return Result.success(Map.of("id", id, "rendered", template));
+    }
+
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable long id, @RequestBody Map<String, Object> b) {
         jdbc.update("UPDATE dam_ai.prompt_template SET name=?,description=?,template=?,model_code=?,status=? WHERE id=?",

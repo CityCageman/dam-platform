@@ -143,7 +143,7 @@
 142,AI与知识,KNO,知识中心,WeKnora 同步,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,已有客户端,KNO-142
 143,AI与知识,AI,AI工作台,对话,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,workbench,AI-143
 144,AI与知识,AI,AI工作台,AI任务,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,tasks,AI-144
-145,AI与知识,AI,AI工作台,Prompt 模板,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已提供 Prompt 模板 CRUD 和前端管理页面,AI-145
+145,AI与知识,AI,AI工作台,Prompt 模板,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已提供 Prompt 模板 CRUD、变量渲染接口和前端管理页面,AI-145
 146,AI与知识,AI,AI工作台,RAG,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,知识检索,AI-146
 147,AI与知识,AI,AI工作台,报表生成,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-147
 148,AI与知识,AI,AI工作台,报表下钻,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-148
