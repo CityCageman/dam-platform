@@ -1082,3 +1082,14 @@ export const taskOpsApi = {
   createAlert(data: any) { return request.post('/task-center/alerts', data) },
   resolveAlert(id: number) { return request.post(`/task-center/alerts/${id}/resolve`) }
 }
+
+export const operationsGovernanceApi = {
+  oncall() { return request.get('/operations/oncall') },
+  createOncall(data: any) { return request.post('/operations/oncall', data) },
+  alerts(status?: string) { return request.get('/operations/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/operations/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/operations/alerts/${id}/resolve`) },
+  costs() { return request.get('/operations/costs') },
+  createCost(data: any) { return request.post('/operations/costs', data) },
+  costSummary() { return request.get('/operations/cost-summary') }
+}

@@ -1,0 +1,16 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dpm.ops_oncall (
+ id BIGSERIAL PRIMARY KEY, team_name VARCHAR(128), person_name VARCHAR(128),
+ start_time TIMESTAMP, end_time TIMESTAMP, status VARCHAR(16) DEFAULT 'ACTIVE'
+);
+CREATE TABLE IF NOT EXISTS dam_dpm.ops_alert (
+ id BIGSERIAL PRIMARY KEY, title VARCHAR(255) NOT NULL, severity VARCHAR(16) DEFAULT 'WARNING',
+ status VARCHAR(16) DEFAULT 'OPEN', source VARCHAR(128), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ resolved_at TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS dam_dpm.ops_cost (
+ id BIGSERIAL PRIMARY KEY, resource_type VARCHAR(64), amount NUMERIC(18,2) DEFAULT 0,
+ period VARCHAR(32), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_ops_alert_status ON dam_dpm.ops_alert(status);
+COMMIT;

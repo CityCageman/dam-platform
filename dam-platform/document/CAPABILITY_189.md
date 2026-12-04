@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 125 |
+| 部分实现 | 128 |
 | 骨架 | 0 |
-| 缺失 | 19 |
+| 缺失 | 16 |
 
 ## 明细
 
@@ -196,12 +196,12 @@
 | 166 | 平台与运维 | TC-任务中心 | 告警 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 167 | 平台与运维 | TC-任务中心 | SLA | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 168 | 平台与运维 | OPS-运维中心 | 运维总览 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
-| 169 | 平台与运维 | OPS-运维中心 | 告警 | 缺失 | DPM | `platform-operations` | `/api/operations/**` | P2 |
+| 169 | 平台与运维 | OPS-运维中心 | 告警 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 170 | 平台与运维 | OPS-运维中心 | 工单 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 171 | 平台与运维 | OPS-运维中心 | SLA | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
-| 172 | 平台与运维 | OPS-运维中心 | 值班 | 缺失 | DPM | `platform-operations` | `/api/operations/**` | P2 |
+| 172 | 平台与运维 | OPS-运维中心 | 值班 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 173 | 平台与运维 | OPS-运维中心 | 运营分析 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
-| 174 | 平台与运维 | OPS-运维中心 | 成本 | 缺失 | DPM | `platform-operations` | `/api/operations/**` | P2 |
+| 174 | 平台与运维 | OPS-运维中心 | 成本 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 175 | 平台与运维 | SYS-系统管理 | 用户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 176 | 平台与运维 | SYS-系统管理 | 角色 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 177 | 平台与运维 | SYS-系统管理 | 租户 | 缺失 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |

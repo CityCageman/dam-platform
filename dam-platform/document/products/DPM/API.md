@@ -25,7 +25,7 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（86 个）
+## 端点清单（94 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -46,8 +46,16 @@ token: <JWT>
 | platform-observability | POST | `/api/observability/tasks` |
 | platform-observability | GET | `/api/observability/traces` |
 | platform-observability | POST | `/api/observability/traces` |
+| platform-operations | GET | `/api/operations/alerts` |
+| platform-operations | POST | `/api/operations/alerts` |
+| platform-operations | POST | `/api/operations/alerts/{id}/resolve` |
+| platform-operations | GET | `/api/operations/cost-summary` |
+| platform-operations | GET | `/api/operations/costs` |
+| platform-operations | POST | `/api/operations/costs` |
 | platform-operations | GET | `/api/operations/dashboard` |
 | platform-operations | GET | `/api/operations/dashboard/overview` |
+| platform-operations | GET | `/api/operations/oncall` |
+| platform-operations | POST | `/api/operations/oncall` |
 | platform-operations | GET | `/api/operations/tickets` |
 | platform-operations | POST | `/api/operations/tickets` |
 | platform-operations | GET | `/api/operations/tickets/sla` |

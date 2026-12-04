@@ -167,12 +167,12 @@
 166,平台与运维,TC,任务中心,告警,部分实现,DPM,platform-task-center,/api/task-center/**,P2,已有任务告警/关闭接口，自动触发与通知待补,TC-166
 167,平台与运维,TC,任务中心,SLA,部分实现,DPM,platform-task-center,/api/task-center/**,P2,工单 SLA，非任务 SLA,TC-167
 168,平台与运维,OPS,运维中心,运维总览,已实现,DPM,platform-operations,/api/operations/**,P2,dashboard,OPS-168
-169,平台与运维,OPS,运维中心,告警,缺失,DPM,platform-operations,/api/operations/**,P2,无告警中心,OPS-169
+169,平台与运维,OPS,运维中心,告警,部分实现,DPM,platform-operations,/api/operations/**,P2,已有基础记录/查询接口，告警通知、值班排班和成本分摊待补,OPS-169
 170,平台与运维,OPS,运维中心,工单,已实现,DPM,platform-operations,/api/operations/**,P2,tickets,OPS-170
 171,平台与运维,OPS,运维中心,SLA,已实现,DPM,platform-operations,/api/operations/**,P2,tickets/sla,OPS-171
-172,平台与运维,OPS,运维中心,值班,缺失,DPM,platform-operations,/api/operations/**,P2,无值班,OPS-172
+172,平台与运维,OPS,运维中心,值班,部分实现,DPM,platform-operations,/api/operations/**,P2,已有基础记录/查询接口，告警通知、值班排班和成本分摊待补,OPS-172
 173,平台与运维,OPS,运维中心,运营分析,部分实现,DPM,platform-operations,/api/operations/**,P2,usage-stats,OPS-173
-174,平台与运维,OPS,运维中心,成本,缺失,DPM,platform-operations,/api/operations/**,P2,无成本,OPS-174
+174,平台与运维,OPS,运维中心,成本,部分实现,DPM,platform-operations,/api/operations/**,P2,已有基础记录/查询接口，告警通知、值班排班和成本分摊待补,OPS-174
 175,平台与运维,SYS,系统管理,用户,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-175
 176,平台与运维,SYS,系统管理,角色,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-176
 177,平台与运维,SYS,系统管理,租户,缺失,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,无租户,SYS-177

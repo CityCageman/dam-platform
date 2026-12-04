@@ -35,6 +35,105 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: ops_alert; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.ops_alert (
+    id bigint NOT NULL,
+    title character varying(255) NOT NULL,
+    severity character varying(16) DEFAULT 'WARNING'::character varying,
+    status character varying(16) DEFAULT 'OPEN'::character varying,
+    source character varying(128),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    resolved_at timestamp without time zone
+);
+
+
+--
+-- Name: ops_alert_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.ops_alert_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: ops_alert_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.ops_alert_id_seq OWNED BY dam_dpm.ops_alert.id;
+
+
+--
+-- Name: ops_cost; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.ops_cost (
+    id bigint NOT NULL,
+    resource_type character varying(64),
+    amount numeric(18,2) DEFAULT 0,
+    period character varying(32),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: ops_cost_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.ops_cost_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: ops_cost_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.ops_cost_id_seq OWNED BY dam_dpm.ops_cost.id;
+
+
+--
+-- Name: ops_oncall; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.ops_oncall (
+    id bigint NOT NULL,
+    team_name character varying(128),
+    person_name character varying(128),
+    start_time timestamp without time zone,
+    end_time timestamp without time zone,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying
+);
+
+
+--
+-- Name: ops_oncall_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.ops_oncall_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: ops_oncall_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.ops_oncall_id_seq OWNED BY dam_dpm.ops_oncall.id;
+
+
+--
 -- Name: sched_job; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -2736,6 +2835,27 @@ ALTER SEQUENCE dam_obs.obs_trace_id_seq OWNED BY dam_obs.obs_trace.id;
 
 
 --
+-- Name: ops_alert id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_alert ALTER COLUMN id SET DEFAULT nextval('dam_dpm.ops_alert_id_seq'::regclass);
+
+
+--
+-- Name: ops_cost id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_cost ALTER COLUMN id SET DEFAULT nextval('dam_dpm.ops_cost_id_seq'::regclass);
+
+
+--
+-- Name: ops_oncall id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_oncall ALTER COLUMN id SET DEFAULT nextval('dam_dpm.ops_oncall_id_seq'::regclass);
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2929,6 +3049,30 @@ ALTER TABLE ONLY dam_obs.obs_task_run ALTER COLUMN id SET DEFAULT nextval('dam_o
 --
 
 ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_trace_id_seq'::regclass);
+
+
+--
+-- Name: ops_alert ops_alert_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_alert
+    ADD CONSTRAINT ops_alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: ops_cost ops_cost_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_cost
+    ADD CONSTRAINT ops_cost_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: ops_oncall ops_oncall_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.ops_oncall
+    ADD CONSTRAINT ops_oncall_pkey PRIMARY KEY (id);
 
 
 --
@@ -3192,6 +3336,13 @@ ALTER TABLE ONLY dam_obs.obs_trace
 --
 
 CREATE INDEX idx_backfill_status ON dam_dpm.schedule_backfill USING btree (status);
+
+
+--
+-- Name: idx_ops_alert_status; Type: INDEX; Schema: dam_dpm; Owner: -
+--
+
+CREATE INDEX idx_ops_alert_status ON dam_dpm.ops_alert USING btree (status);
 
 
 --
