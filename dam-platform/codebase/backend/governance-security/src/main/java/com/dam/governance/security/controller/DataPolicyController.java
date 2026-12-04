@@ -82,7 +82,27 @@ public class DataPolicyController {
             maskExpressions.put(name, maskExpression(name, rule));
         }
         data.put("maskExpressions", maskExpressions);
+        data.put("maskedSql", maskSelectColumns(rewritten, maskExpressions));
         return Result.success(data);
+    }
+
+    private static String maskSelectColumns(String sql, Map<String, String> expressions) {
+        if (expressions.isEmpty()) return sql;
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(?is)^\\s*select\\s+(.*?)\\s+from\\s+").matcher(sql);
+        if (!matcher.find()) return sql;
+        String[] parts = matcher.group(1).split(",");
+        StringBuilder select = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            String part = parts[i].trim();
+            String bare = part.replaceAll("(?i)\\s+as\\s+.*$", "").trim();
+            String alias = part.substring(bare.length()).trim();
+            String expression = expressions.get(bare);
+            if (i > 0) select.append(", ");
+            if (expression != null) {
+                select.append(expression).append(" AS ").append(bare);
+            } else select.append(part);
+        }
+        return sql.substring(0, matcher.start(1)) + select + sql.substring(matcher.end(1));
     }
 
     private static String maskExpression(String column, String rule) {
