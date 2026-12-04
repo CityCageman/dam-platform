@@ -29,6 +29,7 @@ spring:
 dam:
   integration:
     file-root: ${DAM_INTEGRATION_FILE_ROOT:}
+    api-allow-loopback: ${DAM_INTEGRATION_API_ALLOW_LOOPBACK:false}
   # 统一任务中心地址：回调仅用于运行观测，不可用时只记录 warn，不影响集成任务执行与成功判定
   task-center-url: ${DAM_TASK_CENTER_URL:http://127.0.0.1:8099}
 

@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 110 |
+| 部分实现 | 111 |
 | 骨架 | 0 |
-| 缺失 | 34 |
+| 缺失 | 33 |
 
 ## 明细
 
@@ -67,7 +67,7 @@
 | 37 | 数据工程 | INT-数据集成 | 批量同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 39 | 数据工程 | INT-数据集成 | 文件接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 40 | 数据工程 | INT-数据集成 | API接入 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 40 | 数据工程 | INT-数据集成 | API接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 41 | 数据工程 | INT-数据集成 | 消息接入 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 42 | 数据工程 | INT-数据集成 | 字段映射 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 43 | 数据工程 | INT-数据集成 | 同步任务 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |

@@ -1,6 +1,7 @@
 package com.dam.access.integration.service;
 
 import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONNull;
 import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -31,6 +32,11 @@ import java.io.BufferedReader;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -159,6 +165,13 @@ public class IntegrationExecutionService {
     private static final long MAX_FILE_BYTES = 20L * 1024 * 1024;
     /** 文件接入最大行数 */
     private static final int MAX_FILE_ROWS = 100_000;
+    /** API 接入最大响应字节数 */
+    private static final long MAX_API_BYTES = 20L * 1024 * 1024;
+    /** API 接入最大行数 */
+    private static final int MAX_API_ROWS = 100_000;
+    /** 是否允许 API 接入访问回环地址（仅开发/测试） */
+    @Value("${dam.integration.api-allow-loopback:false}")
+    private boolean apiAllowLoopback;
 
     /**
      * 构造执行服务
@@ -197,9 +210,9 @@ public class IntegrationExecutionService {
         if (sourceType == null) {
             throw new BusinessException(400, "源端类型不能为空");
         }
-        if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType)) {
+        if (!TYPE_JDBC.equals(sourceType) && !"FILE".equals(sourceType) && !"API".equals(sourceType)) {
             throw new BusinessException(400,
-                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE");
+                    "不支持的源端类型: " + job.getSourceType() + "，当前仅支持 JDBC/FILE/API");
         }
         String targetType = normalizeType(job.getTargetType());
         if (targetType == null) {
@@ -255,6 +268,9 @@ public class IntegrationExecutionService {
             if ("FILE".equals(normalizeType(job.getSourceType()))) {
                 log.info("集成 FILE 同步开始: jobId={}, runId={}", jobId, runId);
                 executeFileSync(job, stats);
+            } else if ("API".equals(normalizeType(job.getSourceType()))) {
+                log.info("集成 API 同步开始: jobId={}, runId={}", jobId, runId);
+                executeApiSync(job, stats);
             } else {
                 SyncConfig config = parseSyncConfig(job);
                 log.info("集成 JDBC 全量同步开始: jobId={}, runId={}, batchSize={}",
@@ -326,6 +342,94 @@ public class IntegrationExecutionService {
                     for (int i = 0; i < columns.size(); i++) {
                         String value = values[i];
                         statement.setObject(i + 1, value == null || value.isEmpty() ? null : value);
+                    }
+                    statement.addBatch();
+                    stats.rowsRead++;
+                    pending++;
+                    if (pending >= 500) {
+                        statement.executeBatch();
+                        connection.commit();
+                        stats.rowsWritten += pending;
+                        pending = 0;
+                    }
+                }
+                if (pending > 0) {
+                    statement.executeBatch();
+                    connection.commit();
+                    stats.rowsWritten += pending;
+                }
+            } catch (Exception e) {
+                connection.rollback();
+                throw e;
+            }
+        }
+    }
+
+    /**
+     * API 源端 → JDBC 目标端的最小 JSON 同步。
+     * 接受 JSON 数组，或带 dataPath 的对象数组；按首行 key 作为目标列名。
+     */
+    private void executeApiSync(IntegrationJob job, SyncStats stats) throws Exception {
+        JSONObject source = JSONUtil.parseObj(job.getSourceConfig());
+        String url = source.getStr("url");
+        if (url == null || url.isBlank()) throw new SyncConfigException("sourceConfig.url 不能为空");
+        URI uri;
+        try { uri = URI.create(url); } catch (Exception e) { throw new SyncConfigException("API URL 不合法"); }
+        if (!"http".equalsIgnoreCase(uri.getScheme()) && !"https".equalsIgnoreCase(uri.getScheme())) {
+            throw new SyncConfigException("API 仅支持 http/https");
+        }
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+        if (!apiAllowLoopback && ("localhost".equals(host) || "127.0.0.1".equals(host)
+                || "::1".equals(host) || "169.254.169.254".equals(host))) {
+            throw new SyncConfigException("API 目标地址不允许访问: " + host);
+        }
+        HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        HttpRequest.Builder request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(60)).GET();
+        JSONObject headers = source.getJSONObject("headers");
+        if (headers != null) headers.forEach((k, v) -> request.header(k, String.valueOf(v)));
+        HttpResponse<String> response = client.send(request.build(), HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new SyncConfigException("API 返回非 2xx: " + response.statusCode());
+        }
+        if (response.body() == null || response.body().length() > MAX_API_BYTES) {
+            throw new SyncConfigException("API 响应为空或超过 20MB 限制");
+        }
+        Object parsed = JSONUtil.parse(response.body());
+        List<JSONObject> rows = new ArrayList<>();
+        if (parsed instanceof cn.hutool.json.JSONArray array) {
+            for (Object item : array) if (item instanceof JSONObject obj) rows.add(obj);
+        } else if (parsed instanceof JSONObject obj) {
+            String dataPath = source.getStr("dataPath");
+            Object data = dataPath == null ? obj : obj.getByPath(dataPath);
+            if (data instanceof cn.hutool.json.JSONArray array) {
+                for (Object item : array) if (item instanceof JSONObject row) rows.add(row);
+            } else {
+                rows.add(obj);
+            }
+        } else {
+            throw new SyncConfigException("API 响应不是 JSON 对象/数组");
+        }
+        if (rows.isEmpty()) throw new SyncConfigException("API 没有可写入的数据行");
+        if (rows.size() > MAX_API_ROWS) throw new SyncConfigException("API 行数超过 100000 限制");
+        List<String> columns = new ArrayList<>();
+        for (String key : rows.get(0).keySet()) columns.add(validateIdentifier(key, "API 字段名"));
+        Endpoint target = parseEndpoint(job.getTargetConfig(), "targetConfig", false);
+        try (Connection connection = openConnection(target, false)) {
+            connection.setAutoCommit(false);
+            DatabaseMetaData meta = connection.getMetaData();
+            requirePostgres(meta, "目标端");
+            String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
+                    + quoteIdentifier(target.table(), meta) + " ("
+                    + columns.stream().map(c -> {
+                        try { return quoteIdentifier(c, meta); } catch (Exception e) { throw new RuntimeException(e); }
+                    }).collect(java.util.stream.Collectors.joining(", "))
+                    + ") VALUES (" + String.join(", ", java.util.Collections.nCopies(columns.size(), "?")) + ")";
+            try (PreparedStatement statement = connection.prepareStatement(insertSql)) {
+                int pending = 0;
+                for (JSONObject row : rows) {
+                    for (int i = 0; i < columns.size(); i++) {
+                        Object value = row.get(columns.get(i));
+                        statement.setObject(i + 1, value == null || JSONNull.NULL.equals(value) ? null : value);
                     }
                     statement.addBatch();
                     stats.rowsRead++;
