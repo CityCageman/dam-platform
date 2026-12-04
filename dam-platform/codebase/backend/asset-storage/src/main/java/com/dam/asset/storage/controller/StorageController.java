@@ -86,6 +86,34 @@ public class StorageController {
         return Result.success(Map.of("id", id, "capacityGb", capacity, "usedGb", used));
     }
 
+    @GetMapping("/resources/{resourceId}/quota")
+    public Result<Map<String, Object>> quota(@PathVariable long resourceId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_quota WHERE resource_id=?", resourceId);
+        return Result.success(rows.isEmpty() ? Map.of("resourceId", resourceId, "quotaGb", 0, "usedGb", 0) : rows.get(0));
+    }
+
+    @PutMapping("/resources/{resourceId}/quota")
+    public Result<Void> saveQuota(@PathVariable long resourceId, @RequestBody Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_sto.sto_quota(resource_id,resource_type,resource_name,quota_gb,used_gb,status)
+                VALUES(?,'STORAGE',?,?,?,?)
+                ON CONFLICT (resource_id) WHERE resource_id IS NOT NULL DO UPDATE SET quota_gb=EXCLUDED.quota_gb,used_gb=EXCLUDED.used_gb,
+                  status=EXCLUDED.status
+                """, resourceId, "resource-" + resourceId, b.getOrDefault("quotaGb", 0), b.getOrDefault("usedGb", 0), b.getOrDefault("status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PostMapping("/resources/{resourceId}/quota/check")
+    public Result<Map<String, Object>> checkQuota(@PathVariable long resourceId, @RequestBody(required = false) Map<String, Object> b) {
+        java.math.BigDecimal add = new java.math.BigDecimal(String.valueOf(b == null ? 0 : b.getOrDefault("addGb", 0)));
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_quota WHERE resource_id=?", resourceId);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "未配置配额");
+        java.math.BigDecimal limit = new java.math.BigDecimal(String.valueOf(rows.get(0).get("quota_gb")));
+        java.math.BigDecimal used = new java.math.BigDecimal(String.valueOf(rows.get(0).get("used_gb")));
+        boolean allowed = limit.signum() <= 0 || used.add(add).compareTo(limit) <= 0;
+        return Result.success(Map.of("allowed", allowed, "quotaGb", limit, "usedGb", used, "remainingGb", limit.signum() <= 0 ? -1 : limit.subtract(used)));
+    }
+
     @GetMapping("/compute")
     public Result<List<Map<String, Object>>> compute() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_compute_resource ORDER BY id DESC"));

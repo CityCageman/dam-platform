@@ -61,13 +61,13 @@
 60,数据工程,SCH,调度中心,重跑,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,trigger/retry,SCH-060
 61,数据工程,SCH,调度中心,资源组,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有资源组配置接口，调度执行器资源隔离待补,SCH-061
 62,数据工程,SCH,调度中心,SLA配置,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有补数/日历/SLA基础接口，自动触发与告警待补,SCH-062
-63,数据工程,STO,数据存储与计算,存储资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-063
-64,数据工程,STO,数据存储与计算,计算资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-064
-65,数据工程,STO,数据存储与计算,湖仓表,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-065
-66,数据工程,STO,数据存储与计算,分区管理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-066
-67,数据工程,STO,数据存储与计算,小文件治理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-067
-68,数据工程,STO,数据存储与计算,冷热分层,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-068
-69,数据工程,STO,数据存储与计算,资源配额,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-069
+63,数据工程,STO,数据存储与计算,存储资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-063
+64,数据工程,STO,数据存储与计算,计算资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-064
+65,数据工程,STO,数据存储与计算,湖仓表,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-065
+66,数据工程,STO,数据存储与计算,分区管理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-066
+67,数据工程,STO,数据存储与计算,小文件治理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-067
+68,数据工程,STO,数据存储与计算,冷热分层,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-068
+69,数据工程,STO,数据存储与计算,资源配额,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,STO-069
 70,数据治理,DQ,数据质量,规则模版,部分实现,DGP,governance-quality,/api/quality/**,P2,已有规则 CRUD 和规则模板库/套用，自动生成规则待补,DQ-070
 71,数据治理,DQ,数据质量,规则配置,已实现,DGP,governance-quality,/api/quality/**,P2,rules,DQ-071
 72,数据治理,DQ,数据质量,质量任务,已实现,DGP,governance-quality,/api/quality/**,P2,execute,DQ-072
@@ -182,9 +182,9 @@
 181,平台与运维,SYS,系统管理,参数,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,配置,SYS-181
 182,平台与运维,SYS,系统管理,通知,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有通知记录/已读接口，推送渠道待补,SYS-182
 183,平台与运维,SYS,系统管理,审计,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,安全审计，非系统审计,SYS-183
-184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-184
-185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-185
-186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-186
-187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-187
-188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-188
+184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-184
+185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-185
+186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-186
+187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-187
+188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询、本地 file: 容量扫描和存储配额校验,OBS-188
 189,平台与运维,OBS,可观测与告警,告警,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有告警规则/阈值评估/告警记录/系统通知，邮件短信渠道待补,OBS-189

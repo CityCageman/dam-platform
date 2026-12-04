@@ -3141,6 +3141,65 @@ paths:
           application/json:
             schema:
               type: object
+  /api/storage/resources/{resourceId}/quota:
+    get:
+      tags:
+      - asset-storage
+      summary: GET /api/storage/resources/{resourceId}/quota
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-storage
+      summary: PUT /api/storage/resources/{resourceId}/quota
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/storage/resources/{resourceId}/quota/check:
+    post:
+      tags:
+      - asset-storage
+      summary: POST /api/storage/resources/{resourceId}/quota/check
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/storage/status:
     get:
       tags:

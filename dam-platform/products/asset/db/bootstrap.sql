@@ -6895,7 +6895,8 @@ CREATE TABLE dam_sto.sto_quota (
     quota_gb numeric(18,2) DEFAULT 0,
     used_gb numeric(18,2) DEFAULT 0,
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    resource_id bigint
 );
 
 
@@ -8306,6 +8307,13 @@ CREATE UNIQUE INDEX uk_mdm_gr_entity_key ON dam_mdm.mdm_golden_record USING btre
 --
 
 CREATE INDEX idx_sto_table_name ON dam_sto.sto_lakehouse_table USING btree (table_name);
+
+
+--
+-- Name: uk_sto_quota_resource; Type: INDEX; Schema: dam_sto; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_sto_quota_resource ON dam_sto.sto_quota USING btree (resource_id) WHERE (resource_id IS NOT NULL);
 
 
 --
