@@ -95,14 +95,20 @@ public class DataApiGovernanceController {
 
     @GetMapping("/sdk/java")
     public ResponseEntity<String> sdkJava() {
-        StringBuilder sb = new StringBuilder("// Generated DAM Data Service Java SDK\npublic class DamDataService {\n");
-        sb.append("  private final String baseUrl; private final String token;\n");
+        StringBuilder sb = new StringBuilder("// Generated DAM Data Service Java SDK\n");
+        sb.append("import java.net.URI;\nimport java.net.http.*;\nimport java.time.Duration;\n\n");
+        sb.append("public class DamDataService {\n");
+        sb.append("  private final String baseUrl; private final String token; private final HttpClient client = HttpClient.newHttpClient();\n");
         sb.append("  public DamDataService(String baseUrl, String token) { this.baseUrl=baseUrl; this.token=token; }\n");
-        sb.append("  // Use RestClient/HttpClient with baseUrl and token headers.\n");
+        sb.append("  private String request(String method, String path, String body) throws Exception {\n");
+        sb.append("    HttpRequest.Builder b=HttpRequest.newBuilder(URI.create(baseUrl+path)).timeout(Duration.ofSeconds(30)).header(\"Content-Type\",\"application/json\").header(\"token\",token);\n");
+        sb.append("    b=b.method(method, body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(body));\n");
+        sb.append("    return client.send(b.build(), HttpResponse.BodyHandlers.ofString()).body();\n  }\n");
         for (Map<String,Object> api : jdbc.queryForList("SELECT * FROM dam_dsp.data_api WHERE deleted_at IS NULL AND status='ACTIVE' ORDER BY id")) {
             String code = String.valueOf(api.get("api_code")).replaceAll("[^a-zA-Z0-9_]", "_");
             sb.append("  // ").append(api.get("method")).append(' ').append(api.get("path")).append("\n");
-            sb.append("  public String ").append(code).append("() { return \"\"; }\n");
+            sb.append("  public String ").append(code).append("(String body) throws Exception { return request(\"")
+                    .append(api.get("method")).append("\",\"").append(api.get("path")).append("\", body); }\n");
         }
         sb.append("}\n");
         return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=DamDataService.java")
