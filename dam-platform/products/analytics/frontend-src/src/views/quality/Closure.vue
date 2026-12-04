@@ -5,7 +5,7 @@
         <h2 class="page-title">质量闭环</h2>
         <p class="page-desc">质量告警、整改问题、责任人和关闭记录。</p>
       </div>
-      <el-tag type="warning" effect="plain">DGP / DQ</el-tag>
+      <div><el-button size="small" @click="exportReport">导出 CSV</el-button><el-tag type="warning" effect="plain">DGP / DQ</el-tag></div>
     </div>
     <el-row :gutter="16" class="stats">
       <el-col :xs="12" :md="6"><el-card shadow="never"><div class="stat"><b>{{ report.openAlerts || 0 }}</b><span>未关闭告警</span></div></el-card></el-col>
@@ -51,6 +51,7 @@ async function load() {
   alerts.value = a.data || []
   issues.value = i.data || []
 }
+async function exportReport() { const r: any = await qualityClosureApi.exportReport(); const url = URL.createObjectURL(new Blob([r.data])); const a = document.createElement('a'); a.href = url; a.download = 'quality-closure.csv'; a.click(); URL.revokeObjectURL(url) }
 async function resolveAlert(id: number) { await qualityClosureApi.resolveAlert(id); ElMessage.success('已关闭'); await load() }
 async function closeIssue(id: number) { await qualityClosureApi.closeIssue(id); ElMessage.success('已关闭'); await load() }
 onMounted(load)

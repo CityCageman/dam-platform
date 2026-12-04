@@ -975,7 +975,8 @@ export const observabilityApi = {
   collect() { return request.post('/observability/collect/run') },
   alertRules() { return request.get('/observability/alert-rules') },
   createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
-  evaluateAlerts() { return request.post('/observability/alerts/evaluate') }
+  evaluateAlerts() { return request.post('/observability/alerts/evaluate') },
+  collectLogs() { return request.post('/observability/logs/collect/run') }
 }
 
 export const mdmApi = {
@@ -1015,7 +1016,8 @@ export const qualityClosureApi = {
   createAlert(data: any) { return request.post('/quality/alerts', data) },
   resolveAlert(id: number) { return request.post(`/quality/alerts/${id}/resolve`) },
   createIssue(data: any) { return request.post('/quality/issues', data) },
-  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
+  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) },
+  exportReport() { return request.get('/quality/closure-report/export', { responseType: 'blob' }) }
 }
 
 export const metricGovernanceApi = {

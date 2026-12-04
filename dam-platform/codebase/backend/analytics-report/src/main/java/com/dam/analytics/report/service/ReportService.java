@@ -84,6 +84,7 @@ public class ReportService {
     private static final int DEFAULT_MAX_ROWS = 500;
 
     private final ReportDataClient reportDataClient;
+    private final com.dam.analytics.report.client.SecurityPolicyClient securityPolicyClient;
     private final CryptoService cryptoService;
 
     /** ai-model-gateway 服务地址（报表 SQL 生成调用编码智能体） */
@@ -471,6 +472,7 @@ public class ReportService {
         if (StrUtil.isBlank(statement)) throw new BusinessException("报表未配置查询语句");
 
         String trimmed = statement.trim();
+        trimmed = securityPolicyClient.apply(trimmed);
         // 1. 语句安全校验：单语句 + 白名单 + 危险关键字
         if (countStatements(trimmed) > 1) {
             throw new BusinessException("仅允许执行单条语句");
