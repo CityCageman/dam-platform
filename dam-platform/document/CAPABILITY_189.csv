@@ -187,4 +187,4 @@
 186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-186
 187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-187
 188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-188
-189,平台与运维,OBS,可观测与告警,告警,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,OBS-189
+189,平台与运维,OBS,可观测与告警,告警,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有告警规则/阈值评估/告警记录，通知渠道待补,OBS-189

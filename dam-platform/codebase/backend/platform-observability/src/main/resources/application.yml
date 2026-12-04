@@ -25,3 +25,4 @@ dam:
   observability:
     targets: ${DAM_OBSERVABILITY_TARGETS:}
     interval-ms: ${DAM_OBSERVABILITY_INTERVAL_MS:60000}
+    alert-interval-ms: ${DAM_OBSERVABILITY_ALERT_INTERVAL_MS:60000}

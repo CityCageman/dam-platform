@@ -25,13 +25,16 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（104 个）
+## 端点清单（107 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | platform-system | GET | `/api/catalog/menus` |
+| platform-observability | GET | `/api/observability/alert-rules` |
+| platform-observability | POST | `/api/observability/alert-rules` |
 | platform-observability | GET | `/api/observability/alerts` |
 | platform-observability | POST | `/api/observability/alerts` |
+| platform-observability | POST | `/api/observability/alerts/evaluate` |
 | platform-observability | PUT | `/api/observability/alerts/{id}/resolve` |
 | platform-observability | POST | `/api/observability/collect/run` |
 | platform-observability | GET | `/api/observability/logs` |

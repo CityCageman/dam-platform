@@ -13,11 +13,14 @@ public class ObservabilityController {
 
     private final JdbcTemplate jdbc;
     private final com.dam.platform.observability.service.ObservabilityCollector collector;
+    private final com.dam.platform.observability.service.AlertRuleEvaluator alertRuleEvaluator;
 
     public ObservabilityController(JdbcTemplate jdbc,
-                                   com.dam.platform.observability.service.ObservabilityCollector collector) {
+                                   com.dam.platform.observability.service.ObservabilityCollector collector,
+                                   com.dam.platform.observability.service.AlertRuleEvaluator alertRuleEvaluator) {
         this.jdbc = jdbc;
         this.collector = collector;
+        this.alertRuleEvaluator = alertRuleEvaluator;
     }
 
     @GetMapping("/status")
@@ -37,6 +40,24 @@ public class ObservabilityController {
         data.put("serviceDown", jdbc.queryForObject("SELECT COUNT(*) FROM dam_obs.obs_service WHERE status='DOWN'", Long.class));
         data.put("avgLatencyMs", jdbc.queryForObject("SELECT COALESCE(AVG(latency_ms),0) FROM dam_obs.obs_service", BigDecimal.class));
         return Result.success(data);
+    }
+
+    @GetMapping("/alert-rules")
+    public Result<List<Map<String, Object>>> alertRules() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_alert_rule ORDER BY id DESC"));
+    }
+
+    @PostMapping("/alert-rules")
+    public Result<Void> createAlertRule(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_obs.obs_alert_rule(name,metric_name,operator,threshold,severity,enabled) VALUES(?,?,?,?,?,?)",
+                b.get("name"), b.get("metricName"), b.getOrDefault("operator", ">"), b.getOrDefault("threshold", 0),
+                b.getOrDefault("severity", "WARNING"), b.getOrDefault("enabled", true));
+        return Result.success();
+    }
+
+    @PostMapping("/alerts/evaluate")
+    public Result<Map<String, Object>> evaluateAlerts() {
+        return Result.success(Map.of("created", alertRuleEvaluator.run()));
     }
 
     @PostMapping("/collect/run")

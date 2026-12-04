@@ -40,6 +40,43 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/observability/alert-rules:
+    get:
+      tags:
+      - platform-observability
+      summary: GET /api/observability/alert-rules
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-observability
+      summary: POST /api/observability/alert-rules
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/observability/alerts:
     get:
       tags:
@@ -60,6 +97,28 @@ paths:
       tags:
       - platform-observability
       summary: POST /api/observability/alerts
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/observability/alerts/evaluate:
+    post:
+      tags:
+      - platform-observability
+      summary: POST /api/observability/alerts/evaluate
       security:
       - token: []
       responses:

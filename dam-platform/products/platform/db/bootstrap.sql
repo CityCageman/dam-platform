@@ -2774,6 +2774,41 @@ ALTER SEQUENCE dam_obs.obs_alert_id_seq OWNED BY dam_obs.obs_alert.id;
 
 
 --
+-- Name: obs_alert_rule; Type: TABLE; Schema: dam_obs; Owner: -
+--
+
+CREATE TABLE dam_obs.obs_alert_rule (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    metric_name character varying(128) NOT NULL,
+    operator character varying(8) DEFAULT '>'::character varying,
+    threshold numeric(18,4) DEFAULT 0,
+    severity character varying(16) DEFAULT 'WARNING'::character varying,
+    enabled boolean DEFAULT true,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: obs_alert_rule_id_seq; Type: SEQUENCE; Schema: dam_obs; Owner: -
+--
+
+CREATE SEQUENCE dam_obs.obs_alert_rule_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: obs_alert_rule_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_obs; Owner: -
+--
+
+ALTER SEQUENCE dam_obs.obs_alert_rule_id_seq OWNED BY dam_obs.obs_alert_rule.id;
+
+
+--
 -- Name: obs_log; Type: TABLE; Schema: dam_obs; Owner: -
 --
 
@@ -3143,6 +3178,13 @@ ALTER TABLE ONLY dam_obs.obs_alert ALTER COLUMN id SET DEFAULT nextval('dam_obs.
 
 
 --
+-- Name: obs_alert_rule id; Type: DEFAULT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_alert_rule ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_alert_rule_id_seq'::regclass);
+
+
+--
 -- Name: obs_log id; Type: DEFAULT; Schema: dam_obs; Owner: -
 --
 
@@ -3455,6 +3497,14 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 ALTER TABLE ONLY dam_obs.obs_alert
     ADD CONSTRAINT obs_alert_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: obs_alert_rule obs_alert_rule_pkey; Type: CONSTRAINT; Schema: dam_obs; Owner: -
+--
+
+ALTER TABLE ONLY dam_obs.obs_alert_rule
+    ADD CONSTRAINT obs_alert_rule_pkey PRIMARY KEY (id);
 
 
 --

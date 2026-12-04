@@ -972,7 +972,10 @@ export const observabilityApi = {
   metrics(limit = 200) { return request.get('/observability/metrics', { params: { limit } }) },
   alerts() { return request.get('/observability/alerts') },
   resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) },
-  collect() { return request.post('/observability/collect/run') }
+  collect() { return request.post('/observability/collect/run') },
+  alertRules() { return request.get('/observability/alert-rules') },
+  createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
+  evaluateAlerts() { return request.post('/observability/alerts/evaluate') }
 }
 
 export const mdmApi = {
