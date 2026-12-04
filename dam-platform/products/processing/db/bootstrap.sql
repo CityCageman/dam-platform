@@ -2399,6 +2399,37 @@ ALTER SEQUENCE dam_dpp.dev_resource_group_id_seq OWNED BY dam_dpp.dev_resource_g
 
 
 --
+-- Name: dev_task_dependency; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.dev_task_dependency (
+    id bigint NOT NULL,
+    task_id bigint NOT NULL,
+    depends_on_task_id bigint NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: dev_task_dependency_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.dev_task_dependency_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: dev_task_dependency_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.dev_task_dependency_id_seq OWNED BY dam_dpp.dev_task_dependency.id;
+
+
+--
 -- Name: dev_udf; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -3248,6 +3279,13 @@ ALTER TABLE ONLY dam_dpp.dev_resource_group ALTER COLUMN id SET DEFAULT nextval(
 
 
 --
+-- Name: dev_task_dependency id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_task_dependency ALTER COLUMN id SET DEFAULT nextval('dam_dpp.dev_task_dependency_id_seq'::regclass);
+
+
+--
 -- Name: dev_udf id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3460,6 +3498,22 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 ALTER TABLE ONLY dam_dpp.dev_resource_group
     ADD CONSTRAINT dev_resource_group_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dev_task_dependency dev_task_dependency_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_task_dependency
+    ADD CONSTRAINT dev_task_dependency_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: dev_task_dependency dev_task_dependency_task_id_depends_on_task_id_key; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_task_dependency
+    ADD CONSTRAINT dev_task_dependency_task_id_depends_on_task_id_key UNIQUE (task_id, depends_on_task_id);
 
 
 --

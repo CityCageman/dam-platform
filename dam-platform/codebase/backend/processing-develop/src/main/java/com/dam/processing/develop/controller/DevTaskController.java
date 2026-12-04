@@ -50,6 +50,7 @@ public class DevTaskController {
 
     /** SQL 任务执行服务 */
     private final DevTaskExecutionService devTaskExecutionService;
+    private final com.dam.processing.develop.service.DevTaskDependencyService dependencies;
 
     /**
      * 数据开发服务运行状态
@@ -145,6 +146,26 @@ public class DevTaskController {
      * @param id 任务 ID
      * @return 发布后的任务
      */
+    @GetMapping("/tasks/{id}/dependencies")
+    public Result<List<Map<String, Object>>> dependencies(@PathVariable Long id) {
+        return Result.success(dependencies.query(id));
+    }
+
+    @PostMapping("/tasks/{id}/dependencies")
+    public Result<Void> addDependency(@PathVariable Long id, @RequestBody Map<String, Object> b) {
+        if (b.get("dependsOnTaskId") == null) throw new com.dam.platform.common.exception.BusinessException(400, "dependsOnTaskId 必填");
+        long dependsOn = ((Number) b.get("dependsOnTaskId")).longValue();
+        if (dependsOn == id) throw new com.dam.platform.common.exception.BusinessException(400, "任务不能依赖自身");
+        dependencies.add(id, dependsOn);
+        return Result.success();
+    }
+
+    @DeleteMapping("/tasks/{id}/dependencies/{dependsOnTaskId}")
+    public Result<Void> removeDependency(@PathVariable Long id, @PathVariable Long dependsOnTaskId) {
+        dependencies.remove(id, dependsOnTaskId);
+        return Result.success();
+    }
+
     @PostMapping("/tasks/{id}/publish")
     public Result<DevTask> publishTask(@PathVariable Long id) {
         return Result.success(devTaskService.publish(id));

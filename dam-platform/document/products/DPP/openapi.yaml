@@ -620,6 +620,59 @@ paths:
           application/json:
             schema:
               type: object
+  /api/dev/tasks/{id}/dependencies:
+    get:
+      tags:
+      - processing-develop
+      summary: GET /api/dev/tasks/{id}/dependencies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - processing-develop
+      summary: POST /api/dev/tasks/{id}/dependencies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dev/tasks/{id}/dependencies/{dependsOnTaskId}:
+    delete:
+      tags:
+      - processing-develop
+      summary: DELETE /api/dev/tasks/{id}/dependencies/{dependsOnTaskId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/dev/tasks/{id}/execute:
     post:
       tags:
