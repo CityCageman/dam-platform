@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（182 个）
+## 端点清单（186 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -186,6 +186,10 @@ token: <JWT>
 | asset-storage | PUT | `/api/storage/compute/{id}` |
 | asset-storage | GET | `/api/storage/file-scans` |
 | asset-storage | POST | `/api/storage/file-scans` |
+| asset-storage | GET | `/api/storage/lakehouse/tables` |
+| asset-storage | POST | `/api/storage/lakehouse/tables` |
+| asset-storage | DELETE | `/api/storage/lakehouse/tables/{id}` |
+| asset-storage | PUT | `/api/storage/lakehouse/tables/{id}` |
 | asset-storage | GET | `/api/storage/overview` |
 | asset-storage | GET | `/api/storage/quotas` |
 | asset-storage | POST | `/api/storage/quotas` |
