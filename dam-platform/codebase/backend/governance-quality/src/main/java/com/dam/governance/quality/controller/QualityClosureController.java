@@ -62,6 +62,26 @@ public class QualityClosureController {
         return Result.success();
     }
 
+    @GetMapping("/rule-templates")
+    public Result<List<Map<String, Object>>> templates() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_rule_template WHERE status='ACTIVE' ORDER BY id"));
+    }
+
+    @PostMapping("/rule-templates")
+    public Result<Void> createTemplate(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dgp.quality_rule_template(name,rule_type,description,config_json,status) VALUES(?,?,?,?,?)",
+                b.get("name"), b.get("ruleType"), b.get("description"), b.get("configJson"), b.getOrDefault("status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @GetMapping("/rule-templates/{id}/apply")
+    public Result<Map<String, Object>> applyTemplate(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dgp.quality_rule_template WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "模板不存在");
+        return Result.success(Map.of("template", rows.get(0), "ruleType", rows.get(0).get("rule_type"),
+                "configJson", rows.get(0).get("config_json")));
+    }
+
     @GetMapping("/closure-report/export")
     public ResponseEntity<byte[]> exportReport() {
         List<Map<String, Object>> alerts = jdbc.queryForList("SELECT * FROM dam_dgp.quality_alert ORDER BY id DESC LIMIT 1000");

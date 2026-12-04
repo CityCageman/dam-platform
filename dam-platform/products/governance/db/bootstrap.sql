@@ -430,6 +430,40 @@ ALTER SEQUENCE dam_dgp.quality_issue_id_seq OWNED BY dam_dgp.quality_issue.id;
 
 
 --
+-- Name: quality_rule_template; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.quality_rule_template (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    rule_type character varying(32) NOT NULL,
+    description character varying(1024),
+    config_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: quality_rule_template_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.quality_rule_template_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: quality_rule_template_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.quality_rule_template_id_seq OWNED BY dam_dgp.quality_rule_template.id;
+
+
+--
 -- Name: security_access_application; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4705,6 +4739,13 @@ ALTER TABLE ONLY dam_dgp.quality_issue ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: quality_rule_template id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_rule_template ALTER COLUMN id SET DEFAULT nextval('dam_dgp.quality_rule_template_id_seq'::regclass);
+
+
+--
 -- Name: security_access_application id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -4974,6 +5015,14 @@ ALTER TABLE ONLY dam_dgp.quality_alert
 
 ALTER TABLE ONLY dam_dgp.quality_issue
     ADD CONSTRAINT quality_issue_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: quality_rule_template quality_rule_template_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_rule_template
+    ADD CONSTRAINT quality_rule_template_pkey PRIMARY KEY (id);
 
 
 --

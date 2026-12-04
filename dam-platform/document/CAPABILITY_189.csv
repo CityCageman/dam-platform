@@ -68,7 +68,7 @@
 67,数据工程,STO,数据存储与计算,小文件治理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-067
 68,数据工程,STO,数据存储与计算,冷热分层,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-068
 69,数据工程,STO,数据存储与计算,资源配额,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，本地 file: 容量扫描已实现,STO-069
-70,数据治理,DQ,数据质量,规则模版,部分实现,DGP,governance-quality,/api/quality/**,P2,规则 CRUD，无模板,DQ-070
+70,数据治理,DQ,数据质量,规则模版,部分实现,DGP,governance-quality,/api/quality/**,P2,已有规则 CRUD 和规则模板库/套用，自动生成规则待补,DQ-070
 71,数据治理,DQ,数据质量,规则配置,已实现,DGP,governance-quality,/api/quality/**,P2,rules,DQ-071
 72,数据治理,DQ,数据质量,质量任务,已实现,DGP,governance-quality,/api/quality/**,P2,execute,DQ-072
 73,数据治理,DQ,数据质量,检查结果,已实现,DGP,governance-quality,/api/quality/**,P2,checks,DQ-073

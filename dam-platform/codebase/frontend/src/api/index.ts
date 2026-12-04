@@ -1204,3 +1204,9 @@ export const standardVersionApi = {
 }
 
 export const assetOverviewApi = { overview() { return request.get('/catalog/overview') } }
+
+export const qualityTemplateApi = {
+  list() { return request.get('/quality/rule-templates') },
+  create(data: any) { return request.post('/quality/rule-templates', data) },
+  apply(id: number) { return request.get(`/quality/rule-templates/${id}/apply`) }
+}
