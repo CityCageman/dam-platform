@@ -48,8 +48,14 @@ public class AlertRuleEvaluator {
             Long existing = jdbc.queryForObject("SELECT COUNT(*) FROM dam_obs.obs_alert WHERE title=? AND status='OPEN'",
                     Long.class, "规则触发: " + rule.get("name"));
             if (existing != null && existing > 0) continue;
+            String title = "规则触发: " + rule.get("name");
             jdbc.update("INSERT INTO dam_obs.obs_alert(title,severity,status,source) VALUES(?,?, 'OPEN', ?)",
-                    "规则触发: " + rule.get("name"), rule.get("severity"), "alert-rule:" + metricName);
+                    title, rule.get("severity"), "alert-rule:" + metricName);
+            try {
+                jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?,?, 'UNREAD')",
+                        title, "指标 " + metricName + " 当前值 " + value + " 触发阈值 " + operator + " " + threshold,
+                        "CRITICAL".equals(String.valueOf(rule.get("severity"))) ? "ERROR" : "WARNING");
+            } catch (Exception ignored) { }
             created++;
         }
         return created;
