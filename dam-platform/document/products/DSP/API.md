@@ -21,12 +21,13 @@ token: <JWT>
 - `/api/data-service/**`
 - `/open-api/**`
 
-## 端点清单（28 个）
+## 端点清单（29 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | service-api | GET | `/api/data-service/api-keys` |
 | service-api | POST | `/api/data-service/api-keys` |
+| service-api | POST | `/api/data-service/api-keys/verify` |
 | service-api | POST | `/api/data-service/api-keys/{id}/revoke` |
 | service-api | GET | `/api/data-service/apis` |
 | service-api | POST | `/api/data-service/apis` |

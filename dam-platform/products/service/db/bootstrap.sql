@@ -2401,6 +2401,40 @@ ALTER SEQUENCE dam_dsp.data_api_id_seq OWNED BY dam_dsp.data_api.id;
 
 
 --
+-- Name: data_api_key; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.data_api_key (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    key_prefix character varying(16) NOT NULL,
+    key_hash character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    last_used_at timestamp without time zone
+);
+
+
+--
+-- Name: data_api_key_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.data_api_key_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_api_key_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.data_api_key_id_seq OWNED BY dam_dsp.data_api_key.id;
+
+
+--
 -- Name: data_api_quota; Type: TABLE; Schema: dam_dsp; Owner: -
 --
 
@@ -2596,6 +2630,13 @@ ALTER TABLE ONLY dam_dsp.data_api ALTER COLUMN id SET DEFAULT nextval('dam_dsp.d
 
 
 --
+-- Name: data_api_key id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_key ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_key_id_seq'::regclass);
+
+
+--
 -- Name: data_api_quota id; Type: DEFAULT; Schema: dam_dsp; Owner: -
 --
 
@@ -2759,6 +2800,22 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 ALTER TABLE ONLY dam_dsp.data_api
     ADD CONSTRAINT data_api_api_code_key UNIQUE (api_code);
+
+
+--
+-- Name: data_api_key data_api_key_key_hash_key; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_key
+    ADD CONSTRAINT data_api_key_key_hash_key UNIQUE (key_hash);
+
+
+--
+-- Name: data_api_key data_api_key_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_key
+    ADD CONSTRAINT data_api_key_pkey PRIMARY KEY (id);
 
 
 --

@@ -1227,3 +1227,9 @@ export const promptTemplateApi = {
   remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) },
   render(id: number, variables: any) { return request.post(`/ai-workbench/prompts/${id}/render`, { variables }) }
 }
+
+export const dataApiKeyApi = {
+  list() { return request.get('/data-service/api-keys') },
+  create(name: string) { return request.post('/data-service/api-keys', { name }) },
+  revoke(id: number) { return request.post(`/data-service/api-keys/${id}/revoke`) }
+}

@@ -1,96 +1,63 @@
 package com.dam.service.api.controller;
 
-import cn.dev33.satoken.exception.NotLoginException;
-import cn.dev33.satoken.stp.StpUtil;
-import com.dam.platform.common.exception.BusinessException;
 import com.dam.platform.common.vo.Result;
-import com.dam.service.api.dto.DataApiKeyCreateRequest;
-import com.dam.service.api.dto.DataApiKeyCreateResult;
-import com.dam.service.api.dto.DataApiKeyView;
-import com.dam.service.api.service.DataApiKeyService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.*;
 
-/**
- * 数据服务 API Key 管理接口
- * <p>
- * 全部接口要求平台登录（Sa-Token），用于为订阅方签发、查询与撤销 OpenAPI
- * 调用凭据。明文 Key 只在创建响应中返回一次，列表与撤销接口均不返回明文或
- * SHA-256 摘要。
- *
- * @author DAM Platform
- */
 @RestController
 @RequestMapping("/api/data-service/api-keys")
-@RequiredArgsConstructor
 public class DataApiKeyController {
 
-    /** API Key 管理服务 */
-    private final DataApiKeyService apiKeyService;
+    private final JdbcTemplate jdbc;
+    private final SecureRandom random = new SecureRandom();
 
-    /**
-     * 创建 API Key（需平台登录）
-     * <p>
-     * 请求体：{@code {"name":"...","subscriber":"可选","expiresAt":"可选"}}；
-     * {@code subscriber} 为空时默认当前登录用户。响应中的 {@code key} 为明文，
-     * 仅返回这一次。
-     *
-     * @param request 创建请求
-     * @return 含明文 Key 的创建结果
-     */
-    @PostMapping
-    public Result<DataApiKeyCreateResult> create(
-            @RequestBody(required = false) DataApiKeyCreateRequest request) {
-        String loginId = requireLogin();
-        return Result.success(apiKeyService.create(request, loginId));
+    public DataApiKeyController(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
     }
 
-    /**
-     * 查询 API Key 列表（需平台登录）
-     * <p>
-     * 只返回 prefix/name/subscriber/status/expiresAt/lastUsedAt，不返回明文 Key
-     * 或摘要。
-     *
-     * @return API Key 视图列表
-     */
     @GetMapping
-    public Result<List<DataApiKeyView>> list() {
-        String loginId = requireLogin();
-        return Result.success(apiKeyService.list(loginId));
+    public Result<List<Map<String, Object>>> list() {
+        return Result.success(jdbc.queryForList("SELECT id,name,key_prefix,status,created_at,last_used_at FROM dam_dsp.data_api_key ORDER BY id DESC"));
     }
 
-    /**
-     * 撤销 API Key（需平台登录，幂等）
-     *
-     * @param id API Key 主键
-     * @return 撤销后的 API Key 视图
-     */
+    @PostMapping
+    public Result<Map<String, Object>> create(@RequestBody Map<String, Object> b) {
+        byte[] bytes = new byte[32];
+        random.nextBytes(bytes);
+        String plain = "dam_" + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        String prefix = plain.substring(0, 12);
+        jdbc.update("INSERT INTO dam_dsp.data_api_key(name,key_prefix,key_hash,status) VALUES(?,?,?,'ACTIVE')",
+                b.get("name"), prefix, sha256(plain));
+        return Result.success(Map.of("name", b.get("name"), "key", plain, "prefix", prefix));
+    }
+
     @PostMapping("/{id}/revoke")
-    public Result<DataApiKeyView> revoke(@PathVariable Long id) {
-        String loginId = requireLogin();
-        return Result.success(apiKeyService.revoke(id, loginId));
+    public Result<Void> revoke(@PathVariable long id) {
+        jdbc.update("UPDATE dam_dsp.data_api_key SET status='REVOKED' WHERE id=?", id);
+        return Result.success();
     }
 
-    /**
-     * 校验当前请求已登录，并返回登录用户标识
-     * <p>
-     * 未登录统一转换为 401 业务异常，避免 Sa-Token 异常落到兜底 500 处理。
-     *
-     * @return 当前登录用户标识
-     */
-    private static String requireLogin() {
+    @PostMapping("/verify")
+    public Result<Map<String, Object>> verify(@RequestBody Map<String, Object> b) {
+        String key = b.get("key") == null ? null : String.valueOf(b.get("key"));
+        if (key == null || key.isBlank()) throw new com.dam.platform.common.exception.BusinessException(400, "key 不能为空");
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_key WHERE key_hash=? AND status='ACTIVE'", sha256(key));
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(401, "API Key 无效");
+        jdbc.update("UPDATE dam_dsp.data_api_key SET last_used_at=CURRENT_TIMESTAMP WHERE id=?", rows.get(0).get("id"));
+        return Result.success(Map.of("valid", true, "name", rows.get(0).get("name")));
+    }
+
+    private static String sha256(String text) {
         try {
-            StpUtil.checkLogin();
-            return StpUtil.getLoginIdAsString();
-        } catch (NotLoginException e) {
-            throw new BusinessException(401, "未登录");
-        }
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte x : digest) sb.append(String.format("%02x", x));
+            return sb.toString();
+        } catch (Exception e) { throw new IllegalStateException(e); }
     }
 }
