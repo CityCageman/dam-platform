@@ -6,7 +6,8 @@
         <p class="page-desc">集中查看任务定义与运行实例，手动触发任务并排查实例执行日志。</p>
       </div>
       <div class="head-actions">
-        <el-button :loading="definitionsLoading || instancesLoading" @click="refreshAll">
+<el-button @click="router.push('/task-center/operations')">任务运维</el-button>
+                <el-button :loading="definitionsLoading || instancesLoading" @click="refreshAll">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
       </div>
@@ -164,7 +165,9 @@
 </template>
 
 <script setup lang="ts">
+const router = useRouter()
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Refresh } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { taskCenterApi } from '@/api'

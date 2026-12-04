@@ -23,6 +23,8 @@
 - 任务触发与运行记录
 - 运行重试与结果预览
 - FILE 文件接入（CSV/JSON/Excel→JDBC）
+- CDC 订阅
+- 消息接入
 - API 接入（JSON→JDBC）
 - 增量位点
 - 数据校验记录

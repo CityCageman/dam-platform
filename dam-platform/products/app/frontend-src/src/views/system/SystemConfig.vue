@@ -6,6 +6,7 @@
         <p class="page-desc">统一维护用户、角色、授权、导航菜单与数据字典。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/system-config/governance')">系统治理</el-button>
         <el-button :loading="refreshing" @click="refreshActiveTab">
           <el-icon><Refresh /></el-icon>刷新当前页
         </el-button>
@@ -588,6 +589,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { catalogApi, configApi, systemApi } from '@/api'
 import type {
   PageQuery,
@@ -597,6 +599,8 @@ import type {
   SystemUserPayload
 } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
+
+const router = useRouter()
 import { encryptPassword } from '@/utils/crypto'
 
 /** dam_config 中导航菜单的类型编码：菜单维护页只操作该类型 */

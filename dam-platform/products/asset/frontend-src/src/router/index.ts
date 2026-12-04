@@ -98,6 +98,8 @@ const routes = [
       { path: 'domains/:domainCode', component: () => import('@/views/portal/DomainHome.vue'), meta: { title: '能力域', icon: 'Grid', hidden: true } },
       // 数据资产模块：资产目录 / 元数据管理 / 资产详情
       { path: 'catalog', component: () => import('@/views/catalog/AssetList.vue'), meta: moduleMeta('DAM', '资产目录', 'FolderOpened') },
+      { path: 'catalog/contracts', component: () => import('@/views/catalog/DataContracts.vue'), meta: { title: '数据契约', icon: 'DocumentChecked' } },
+      { path: 'catalog/data-map', component: () => import('@/views/catalog/DataMap.vue'), meta: { title: '数据地图', icon: 'Share' } },
       { path: 'catalog-detail/:id', component: () => import('@/views/catalog/AssetDetail.vue'), meta: moduleMeta('DAM', '资产详情', 'Document') },
       { path: 'metadata', component: () => import('@/views/catalog/MetadataCollection.vue'), meta: moduleMeta('DAM', '元数据管理', 'DataBoard') },
       { path: 'storage', component: () => import('@/views/storage/StorageHome.vue'), meta: { title: '存储与计算', icon: 'Coin' } },
@@ -105,13 +107,18 @@ const routes = [
       { path: 'data-sources', component: () => import('@/views/catalog/DataSourceList.vue'), meta: moduleMeta('INT', '数据源管理', 'Connection') },
       // 标准与模型
       { path: 'models', component: () => import('@/views/catalog/ModelManagement.vue'), meta: moduleMeta('MDL', '模型管理', 'Collection') },
+      { path: 'models/governance', component: () => import('@/views/model/ModelGovernance.vue'), meta: { title: '模型治理', icon: 'SetUp' } },
       { path: 'standard', component: () => import('@/views/standard/Index.vue'), meta: moduleMeta('STD', '数据标准', 'Document') },
+      { path: 'standard/naming', component: () => import('@/views/standard/NamingRules.vue'), meta: { title: '命名规范', icon: 'EditPen' } },
       // 数据工程
       { path: 'integration', component: () => import('@/views/integration/IntegrationManagement.vue'), meta: moduleMeta('INT', '数据集成', 'Connection') },
       { path: 'integration/checkpoints', component: () => import('@/views/integration/IntegrationCheckpoints.vue'), meta: { title: '位点与校验', icon: 'Checked' } },
+      { path: 'integration/streams', component: () => import('@/views/integration/IntegrationStreams.vue'), meta: { title: 'CDC 与消息', icon: 'Connection' } },
       { path: 'develop', component: () => import('@/views/develop/DataDevelopment.vue'), meta: moduleMeta('DEV', '数据开发', 'Cpu') },
+      { path: 'develop/governance', component: () => import('@/views/dev/DevGovernance.vue'), meta: { title: '开发治理', icon: 'SetUp' } },
       { path: 'scheduler', component: () => import('@/views/scheduler/SchedulerManagement.vue'), meta: moduleMeta('SCH', '调度中心', 'Timer') },
       { path: 'scheduler/operations', component: () => import('@/views/scheduler/SchedulerOperations.vue'), meta: { title: '调度运维', icon: 'Operation' } },
+      { path: 'scheduler/resources', component: () => import('@/views/scheduler/SchedulerResources.vue'), meta: { title: '资源组', icon: 'Cpu' } },
       // 数据治理
       { path: 'lineage', component: () => import('@/views/lineage/Index.vue'), meta: moduleMeta('LIN', '数据血缘', 'Share') },
       { path: 'quality', component: () => import('@/views/quality/Index.vue'), meta: moduleMeta('DQ', '数据质量', 'Histogram') },
@@ -121,7 +128,10 @@ const routes = [
       // 指标与分析
       { path: 'metrics', component: () => import('@/views/metric/MetricManagement.vue'), meta: moduleMeta('MET', '指标管理', 'TrendCharts') },
       { path: 'metrics/governance', component: () => import('@/views/metric/MetricGovernance.vue'), meta: { title: '指标治理', icon: 'CircleCheck' } },
+      { path: 'metrics/semantics', component: () => import('@/views/metric/MetricSemantics.vue'), meta: { title: '指标语义', icon: 'SetUp' } },
       { path: 'reports', component: () => import('@/views/report/ReportCenter.vue'), meta: moduleMeta('RPT', '报表体系', 'DataAnalysis') },
+      { path: 'reports/subscriptions', component: () => import('@/views/report/ReportSubscriptions.vue'), meta: { title: '报表订阅', icon: 'Bell' } },
+      { path: 'reports/self-service', component: () => import('@/views/report/ReportSelfService.vue'), meta: { title: '自助分析', icon: 'Search' } },
       // 数据服务
       { path: 'data-service', component: () => import('@/views/dataService/DataServiceManagement.vue'), meta: moduleMeta('DS', '数据服务', 'Link') },
       { path: 'data-service/governance', component: () => import('@/views/dataService/DataServiceGovernance.vue'), meta: { title: 'API 治理', icon: 'SetUp' } },
@@ -130,8 +140,10 @@ const routes = [
       { path: 'agent', component: () => import('@/views/agent/AgentWorkbench.vue'), meta: moduleMeta('AI', 'AI 工作台', 'MagicStick') },
       // 兼容旧入口：AI 任务中心页面继续保留（不在初始菜单展示）
       { path: 'agent/tasks', component: () => import('@/views/agent/AiTaskCenter.vue'), meta: { ...moduleMeta('AI', 'AI 任务中心', 'Tickets'), hidden: true } },
+      { path: 'agent/governance', component: () => import('@/views/agent/AiGovernance.vue'), meta: { title: 'AI 治理', icon: 'CircleCheck' } },
       // 平台与运维
       { path: 'task-center', component: () => import('@/views/taskCenter/TaskCenter.vue'), meta: moduleMeta('TC', '任务中心', 'Tickets') },
+      { path: 'task-center/operations', component: () => import('@/views/taskCenter/TaskOperations.vue'), meta: { title: '任务运维', icon: 'Operation' } },
       { path: 'operations', component: () => import('@/views/operations/Index.vue'), meta: moduleMeta('OPS', '工单中心', 'Tickets') },
       { path: 'observability', component: () => import('@/views/observability/ObservabilityHome.vue'), meta: { title: '可观测', icon: 'DataLine' } },
       // 固定入口：个人中心 / 系统配置始终使用门户模式
@@ -143,6 +155,7 @@ const routes = [
         component: () => import('@/views/system/SystemConfig.vue'),
         meta: { title: '系统配置', icon: 'Setting', roles: SYSTEM_CONFIG_ROLES }
       },
+      { path: 'system-config/governance', component: () => import('@/views/system/SystemGovernance.vue'), meta: { title: '系统治理', icon: 'SetUp' } },
       {
         path: 'system-config/SYS',
         component: () => import('@/views/system/SystemConfig.vue'),

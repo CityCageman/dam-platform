@@ -35,6 +35,16 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: api_target; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.api_target (
+    name text,
+    age text
+);
+
+
+--
 -- Name: file_target; Type: TABLE; Schema: dam_dap; Owner: -
 --
 
@@ -42,6 +52,40 @@ CREATE TABLE dam_dap.file_target (
     name text,
     age text
 );
+
+
+--
+-- Name: integration_cdc_subscription; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_cdc_subscription (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    source_system character varying(128),
+    source_table character varying(128),
+    slot_name character varying(128),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: integration_cdc_subscription_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_cdc_subscription_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_cdc_subscription_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_cdc_subscription_id_seq OWNED BY dam_dap.integration_cdc_subscription.id;
 
 
 --
@@ -120,6 +164,40 @@ ALTER SEQUENCE dam_dap.integration_job_id_seq OWNED BY dam_dap.integration_job.i
 
 
 --
+-- Name: integration_message; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_message (
+    id bigint NOT NULL,
+    topic character varying(128) NOT NULL,
+    message_key character varying(128),
+    payload text,
+    status character varying(16) DEFAULT 'RECEIVED'::character varying,
+    received_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    processed_at timestamp without time zone
+);
+
+
+--
+-- Name: integration_message_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_message_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_message_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_message_id_seq OWNED BY dam_dap.integration_message.id;
+
+
+--
 -- Name: integration_run; Type: TABLE; Schema: dam_dap; Owner: -
 --
 
@@ -190,6 +268,26 @@ CREATE SEQUENCE dam_dap.integration_validation_id_seq
 --
 
 ALTER SEQUENCE dam_dap.integration_validation_id_seq OWNED BY dam_dap.integration_validation.id;
+
+
+--
+-- Name: json_target; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.json_target (
+    name text,
+    age text
+);
+
+
+--
+-- Name: xlsx_target; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.xlsx_target (
+    name text,
+    age text
+);
 
 
 --
@@ -2523,6 +2621,13 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: integration_cdc_subscription id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_cdc_subscription ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_cdc_subscription_id_seq'::regclass);
+
+
+--
 -- Name: integration_checkpoint id; Type: DEFAULT; Schema: dam_dap; Owner: -
 --
 
@@ -2534,6 +2639,13 @@ ALTER TABLE ONLY dam_dap.integration_checkpoint ALTER COLUMN id SET DEFAULT next
 --
 
 ALTER TABLE ONLY dam_dap.integration_job ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_job_id_seq'::regclass);
+
+
+--
+-- Name: integration_message id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_message ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_message_id_seq'::regclass);
 
 
 --
@@ -2670,6 +2782,14 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: integration_cdc_subscription integration_cdc_subscription_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_cdc_subscription
+    ADD CONSTRAINT integration_cdc_subscription_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: integration_checkpoint integration_checkpoint_job_id_key; Type: CONSTRAINT; Schema: dam_dap; Owner: -
 --
 
@@ -2699,6 +2819,14 @@ ALTER TABLE ONLY dam_dap.integration_job
 
 ALTER TABLE ONLY dam_dap.integration_job
     ADD CONSTRAINT integration_job_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: integration_message integration_message_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_message
+    ADD CONSTRAINT integration_message_pkey PRIMARY KEY (id);
 
 
 --
@@ -2866,6 +2994,13 @@ ALTER TABLE ONLY dam_dpm.sched_job
 --
 
 CREATE INDEX idx_integration_job_status ON dam_dap.integration_job USING btree (status);
+
+
+--
+-- Name: idx_integration_message_status; Type: INDEX; Schema: dam_dap; Owner: -
+--
+
+CREATE INDEX idx_integration_message_status ON dam_dap.integration_message USING btree (status);
 
 
 --

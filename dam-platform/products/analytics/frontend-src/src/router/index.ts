@@ -99,6 +99,7 @@ const routes = [
       // 数据资产模块：资产目录 / 元数据管理 / 资产详情
       { path: 'catalog', component: () => import('@/views/catalog/AssetList.vue'), meta: moduleMeta('DAM', '资产目录', 'FolderOpened') },
       { path: 'catalog/contracts', component: () => import('@/views/catalog/DataContracts.vue'), meta: { title: '数据契约', icon: 'DocumentChecked' } },
+      { path: 'catalog/data-map', component: () => import('@/views/catalog/DataMap.vue'), meta: { title: '数据地图', icon: 'Share' } },
       { path: 'catalog-detail/:id', component: () => import('@/views/catalog/AssetDetail.vue'), meta: moduleMeta('DAM', '资产详情', 'Document') },
       { path: 'metadata', component: () => import('@/views/catalog/MetadataCollection.vue'), meta: moduleMeta('DAM', '元数据管理', 'DataBoard') },
       { path: 'storage', component: () => import('@/views/storage/StorageHome.vue'), meta: { title: '存储与计算', icon: 'Coin' } },
@@ -112,6 +113,7 @@ const routes = [
       // 数据工程
       { path: 'integration', component: () => import('@/views/integration/IntegrationManagement.vue'), meta: moduleMeta('INT', '数据集成', 'Connection') },
       { path: 'integration/checkpoints', component: () => import('@/views/integration/IntegrationCheckpoints.vue'), meta: { title: '位点与校验', icon: 'Checked' } },
+      { path: 'integration/streams', component: () => import('@/views/integration/IntegrationStreams.vue'), meta: { title: 'CDC 与消息', icon: 'Connection' } },
       { path: 'develop', component: () => import('@/views/develop/DataDevelopment.vue'), meta: moduleMeta('DEV', '数据开发', 'Cpu') },
       { path: 'develop/governance', component: () => import('@/views/dev/DevGovernance.vue'), meta: { title: '开发治理', icon: 'SetUp' } },
       { path: 'scheduler', component: () => import('@/views/scheduler/SchedulerManagement.vue'), meta: moduleMeta('SCH', '调度中心', 'Timer') },

@@ -6,6 +6,7 @@
         <p class="page-desc">处理数据申请、质量问题与变更工单，跟踪 SLA、指派处理人并记录处理过程。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/operations/governance')">运维治理</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建工单</el-button>
       </div>
@@ -185,9 +186,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { operationsApi } from '@/api'
 import { ElMessage } from 'element-plus'
 import { Plus, Refresh } from '@element-plus/icons-vue'
+
+const router = useRouter()
 
 const TYPE_OPTIONS = [
   { value: 'data_access', label: '数据申请' },

@@ -6,6 +6,7 @@
         <p class="page-desc">任务 · 反馈 · 知识沉淀，AI 结果先审核再写回。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/agent/governance')">AI 治理</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button type="primary" @click="chatOpen = true"><el-icon><ChatDotRound /></el-icon>AI 助手</el-button>
       </div>
@@ -193,9 +194,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { useRouter } from 'vue-router'
 import { catalogApi, knowledgeApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Refresh, ChatDotRound, MagicStick, Check, CircleCheck, Collection, TrendCharts, Document, Files } from '@element-plus/icons-vue'
+
+const router = useRouter()
 import * as echarts from 'echarts'
 import { getChartTheme } from '@/utils/chartTheme'
 import AgentChat from './AgentChat.vue'

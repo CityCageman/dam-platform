@@ -20,16 +20,16 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 141 |
+| 部分实现 | 144 |
 | 骨架 | 0 |
-| 缺失 | 3 |
+| 缺失 | 0 |
 
 ## 明细
 
 | 序号 | 能力域 | 模块 | 能力项 | 状态 | 当前产品 | 当前服务 | 当前落点 | 建议阶段 |
 |---:|---|---|---|---|---|---|---|---|
 | 1 | 数据资产与主数据 | DAM-数据资产管理 | 资产总览 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 2 | 数据资产与主数据 | DAM-数据资产管理 | 数据地图 | 缺失 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
+| 2 | 数据资产与主数据 | DAM-数据资产管理 | 数据地图 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 3 | 数据资产与主数据 | DAM-数据资产管理 | 资产目录 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 4 | 数据资产与主数据 | DAM-数据资产管理 | 技术元数据 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 5 | 数据资产与主数据 | DAM-数据资产管理 | 业务元数据 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
@@ -65,10 +65,10 @@
 | 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 37 | 数据工程 | INT-数据集成 | 批量同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 39 | 数据工程 | INT-数据集成 | 文件接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 40 | 数据工程 | INT-数据集成 | API接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 41 | 数据工程 | INT-数据集成 | 消息接入 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 41 | 数据工程 | INT-数据集成 | 消息接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 42 | 数据工程 | INT-数据集成 | 字段映射 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 43 | 数据工程 | INT-数据集成 | 同步任务 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 44 | 数据工程 | INT-数据集成 | 增量位点 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |

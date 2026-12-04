@@ -1,6 +1,6 @@
 ﻿序号,能力域,模块编码,模块名称,能力项,当前状态,当前产品,当前服务,当前路由/落点,建议阶段,缺口/说明,能力编号
 1,数据资产与主数据,DAM,数据资产管理,资产总览,部分实现,DAM,asset-catalog,/api/catalog/**,P1,资产列表已有，独立总览缺失,DAM-001
-2,数据资产与主数据,DAM,数据资产管理,数据地图,缺失,DAM,asset-catalog,/api/catalog/**,P1,无地图页面/接口,DAM-002
+2,数据资产与主数据,DAM,数据资产管理,数据地图,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有资产节点/关系/布局接口和页面，图可视化和自动关系发现待补,DAM-002
 3,数据资产与主数据,DAM,数据资产管理,资产目录,已实现,DAM,asset-catalog,/api/catalog/**,P1,/catalog,DAM-003
 4,数据资产与主数据,DAM,数据资产管理,技术元数据,已实现,DAM,asset-catalog,/api/catalog/**,P1,/metadata + fields,DAM-004
 5,数据资产与主数据,DAM,数据资产管理,业务元数据,部分实现,DAM,asset-catalog,/api/catalog/**,P1,依赖字段注释/AI 注释,DAM-005
@@ -36,10 +36,10 @@
 35,标准与模型,MDL,数据建模,DDL管理,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL基础接口，模型审批和DDL执行待补,MDL-035
 36,数据工程,INT,数据集成,数据源与连接器,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-036
 37,数据工程,INT,数据集成,批量同步,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-037
-38,数据工程,INT,数据集成,CDC实时同步,缺失,DAP,access-integration,/api/integration/**,P1,无 CDC,INT-038
+38,数据工程,INT,数据集成,CDC实时同步,部分实现,DAP,access-integration,/api/integration/**,P1,已有 CDC 订阅配置接口，真实 CDC 消费执行待补,INT-038
 39,数据工程,INT,数据集成,文件接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 FILE CSV/JSON/Excel→JDBC 最小执行器和 file-root 限制，字段映射待补,INT-039
 40,数据工程,INT,数据集成,API接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 JSON API→JDBC 最小执行器和回环地址保护，鉴权/分页/复杂映射待补,INT-040
-41,数据工程,INT,数据集成,消息接入,缺失,DAP,access-integration,/api/integration/**,P1,无 MQ 接入,INT-041
+41,数据工程,INT,数据集成,消息接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有消息接入/状态接口，消息消费与目标写入待补,INT-041
 42,数据工程,INT,数据集成,字段映射,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-042
 43,数据工程,INT,数据集成,同步任务,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-043
 44,数据工程,INT,数据集成,增量位点,部分实现,DAP,access-integration,/api/integration/**,P1,已有位点保存/查询接口，CDC 执行器待补,INT-044

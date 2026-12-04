@@ -838,6 +838,66 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/catalog/data-map:
+    get:
+      tags:
+      - asset-catalog
+      summary: GET /api/catalog/data-map
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/data-map/edges:
+    post:
+      tags:
+      - asset-catalog
+      summary: POST /api/catalog/data-map/edges
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/data-map/layout/{assetId}:
+    put:
+      tags:
+      - asset-catalog
+      summary: PUT /api/catalog/data-map/layout/{assetId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/dict-types:
     get:
       tags:

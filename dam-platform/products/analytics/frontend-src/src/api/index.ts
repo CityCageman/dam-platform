@@ -1149,3 +1149,16 @@ export const reportSelfServiceApi = {
   addLineage(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/lineage`, data) },
   allLineage() { return request.get('/catalog/reports/lineage/all') }
 }
+
+export const integrationStreamApi = {
+  subscriptions() { return request.get('/integration/cdc/subscriptions') },
+  createSubscription(data: any) { return request.post('/integration/cdc/subscriptions', data) },
+  messages(status?: string) { return request.get('/integration/messages', { params: { status } }) },
+  ingest(data: any) { return request.post('/integration/messages', data) }
+}
+
+export const dataMapApi = {
+  map() { return request.get('/catalog/data-map') },
+  createEdge(data: any) { return request.post('/catalog/data-map/edges', data) },
+  saveLayout(assetId: number, data: any) { return request.put(`/catalog/data-map/layout/${assetId}`, data) }
+}

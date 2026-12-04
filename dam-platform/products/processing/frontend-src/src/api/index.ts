@@ -1118,3 +1118,47 @@ export const devAssetsApi = {
   createGroup(data: any) { return request.post('/dev/resource-groups', data) },
   removeGroup(id: number) { return request.delete(`/dev/resource-groups/${id}`) }
 }
+
+export const schedulerResourceApi = {
+  list() { return request.get('/scheduler/resource-groups') },
+  create(data: any) { return request.post('/scheduler/resource-groups', data) },
+  update(id: number, data: any) { return request.put(`/scheduler/resource-groups/${id}`, data) },
+  remove(id: number) { return request.delete(`/scheduler/resource-groups/${id}`) }
+}
+
+export const metricSemanticApi = {
+  grains() { return request.get('/metrics/time-grains') },
+  createGrain(data: any) { return request.post('/metrics/time-grains', data) },
+  removeGrain(id: number) { return request.delete(`/metrics/time-grains/${id}`) },
+  models() { return request.get('/metrics/semantic-models') },
+  createModel(data: any) { return request.post('/metrics/semantic-models', data) },
+  removeModel(id: number) { return request.delete(`/metrics/semantic-models/${id}`) }
+}
+
+export const systemGovernanceApi = {
+  tenants() { return request.get('/system/tenants') },
+  createTenant(data: any) { return request.post('/system/tenants', data) },
+  notifications(status?: string) { return request.get('/system/notifications', { params: { status } }) },
+  createNotification(data: any) { return request.post('/system/notifications', data) },
+  readNotification(id: number) { return request.post(`/system/notifications/${id}/read`) }
+}
+
+export const reportSelfServiceApi = {
+  query(data: any) { return request.post('/catalog/reports/self-service/query', data, { timeout: 120000 }) },
+  lineage(reportId: number) { return request.get(`/catalog/reports/${reportId}/lineage`) },
+  addLineage(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/lineage`, data) },
+  allLineage() { return request.get('/catalog/reports/lineage/all') }
+}
+
+export const integrationStreamApi = {
+  subscriptions() { return request.get('/integration/cdc/subscriptions') },
+  createSubscription(data: any) { return request.post('/integration/cdc/subscriptions', data) },
+  messages(status?: string) { return request.get('/integration/messages', { params: { status } }) },
+  ingest(data: any) { return request.post('/integration/messages', data) }
+}
+
+export const dataMapApi = {
+  map() { return request.get('/catalog/data-map') },
+  createEdge(data: any) { return request.post('/catalog/data-map/edges', data) },
+  saveLayout(assetId: number, data: any) { return request.put(`/catalog/data-map/layout/${assetId}`, data) }
+}

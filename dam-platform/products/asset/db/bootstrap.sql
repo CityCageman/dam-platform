@@ -1414,6 +1414,70 @@ ALTER SEQUENCE dam_dam.data_contract_version_id_seq OWNED BY dam_dam.data_contra
 
 
 --
+-- Name: data_map_edge; Type: TABLE; Schema: dam_dam; Owner: -
+--
+
+CREATE TABLE dam_dam.data_map_edge (
+    id bigint NOT NULL,
+    source_asset_id bigint NOT NULL,
+    target_asset_id bigint NOT NULL,
+    relation_type character varying(32) DEFAULT 'LINEAGE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: data_map_edge_id_seq; Type: SEQUENCE; Schema: dam_dam; Owner: -
+--
+
+CREATE SEQUENCE dam_dam.data_map_edge_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_map_edge_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dam; Owner: -
+--
+
+ALTER SEQUENCE dam_dam.data_map_edge_id_seq OWNED BY dam_dam.data_map_edge.id;
+
+
+--
+-- Name: data_map_layout; Type: TABLE; Schema: dam_dam; Owner: -
+--
+
+CREATE TABLE dam_dam.data_map_layout (
+    id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    x numeric(10,2) DEFAULT 0,
+    y numeric(10,2) DEFAULT 0,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: data_map_layout_id_seq; Type: SEQUENCE; Schema: dam_dam; Owner: -
+--
+
+CREATE SEQUENCE dam_dam.data_map_layout_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_map_layout_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dam; Owner: -
+--
+
+ALTER SEQUENCE dam_dam.data_map_layout_id_seq OWNED BY dam_dam.data_map_layout.id;
+
+
+--
 -- Name: metadata_business; Type: TABLE; Schema: dam_dam; Owner: -
 --
 
@@ -6977,6 +7041,20 @@ ALTER TABLE ONLY dam_dam.data_contract_version ALTER COLUMN id SET DEFAULT nextv
 
 
 --
+-- Name: data_map_edge id; Type: DEFAULT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_map_edge ALTER COLUMN id SET DEFAULT nextval('dam_dam.data_map_edge_id_seq'::regclass);
+
+
+--
+-- Name: data_map_layout id; Type: DEFAULT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_map_layout ALTER COLUMN id SET DEFAULT nextval('dam_dam.data_map_layout_id_seq'::regclass);
+
+
+--
 -- Name: metadata_business id; Type: DEFAULT; Schema: dam_dam; Owner: -
 --
 
@@ -7423,6 +7501,30 @@ ALTER TABLE ONLY dam_dam.data_contract
 
 ALTER TABLE ONLY dam_dam.data_contract_version
     ADD CONSTRAINT data_contract_version_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_map_edge data_map_edge_pkey; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_map_edge
+    ADD CONSTRAINT data_map_edge_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_map_layout data_map_layout_asset_id_key; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_map_layout
+    ADD CONSTRAINT data_map_layout_asset_id_key UNIQUE (asset_id);
+
+
+--
+-- Name: data_map_layout data_map_layout_pkey; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_map_layout
+    ADD CONSTRAINT data_map_layout_pkey PRIMARY KEY (id);
 
 
 --

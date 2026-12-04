@@ -6,6 +6,7 @@
         <p class="page-desc">查看调度任务编码、Cron 表达式与启停状态，统一掌握任务编排周期。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/scheduler/resources')">资源组</el-button>
         <el-button :loading="loading" @click="loadJobs">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
