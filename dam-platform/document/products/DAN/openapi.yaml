@@ -460,11 +460,117 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/metrics/semantic-models:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/semantic-models
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/semantic-models
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/semantic-models/{id}:
+    delete:
+      tags:
+      - analytics-metric
+      summary: DELETE /api/metrics/semantic-models/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/metrics/status:
     get:
       tags:
       - analytics-metric
       summary: GET /api/metrics/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/metrics/time-grains:
+    get:
+      tags:
+      - analytics-metric
+      summary: GET /api/metrics/time-grains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-metric
+      summary: POST /api/metrics/time-grains
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/metrics/time-grains/{id}:
+    delete:
+      tags:
+      - analytics-metric
+      summary: DELETE /api/metrics/time-grains/{id}
       security:
       - token: []
       responses:

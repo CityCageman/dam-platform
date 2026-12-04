@@ -1064,3 +1064,73 @@ export const reportDeliveryApi = {
   updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
   exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
 }
+
+export const aiGovernanceApi = {
+  feedback() { return request.get('/ai-workbench/feedback') },
+  addFeedback(data: any) { return request.post('/ai-workbench/feedback', data) },
+  reviews() { return request.get('/ai-workbench/reviews') },
+  addReview(data: any) { return request.post('/ai-workbench/reviews', data) },
+  decide(id: number, data: any) { return request.post(`/ai-workbench/reviews/${id}/decide`, data) },
+  evaluations() { return request.get('/ai-workbench/evaluations') },
+  addEvaluation(data: any) { return request.post('/ai-workbench/evaluations', data) }
+}
+
+export const taskOpsApi = {
+  calendars() { return request.get('/task-center/calendars') },
+  createCalendar(data: any) { return request.post('/task-center/calendars', data) },
+  alerts(status?: string) { return request.get('/task-center/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/task-center/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/task-center/alerts/${id}/resolve`) }
+}
+
+export const operationsGovernanceApi = {
+  oncall() { return request.get('/operations/oncall') },
+  createOncall(data: any) { return request.post('/operations/oncall', data) },
+  alerts(status?: string) { return request.get('/operations/alerts', { params: { status } }) },
+  createAlert(data: any) { return request.post('/operations/alerts', data) },
+  resolveAlert(id: number) { return request.post(`/operations/alerts/${id}/resolve`) },
+  costs() { return request.get('/operations/costs') },
+  createCost(data: any) { return request.post('/operations/costs', data) },
+  costSummary() { return request.get('/operations/cost-summary') }
+}
+
+export const modelGovernanceApi = {
+  domains() { return request.get('/catalog/models/theme-domains') },
+  createDomain(data: any) { return request.post('/catalog/models/theme-domains', data) },
+  layers() { return request.get('/catalog/models/layers') },
+  createLayer(data: any) { return request.post('/catalog/models/layers', data) },
+  ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
+  saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) }
+}
+
+export const namingRuleApi = {
+  list() { return request.get('/standard/naming-rules') },
+  create(data: any) { return request.post('/standard/naming-rules', data) },
+  validate(ruleId: number, value: string) { return request.post('/standard/naming-rules/validate', { ruleId, value }) },
+  remove(id: number) { return request.delete(`/standard/naming-rules/${id}`) }
+}
+
+export const devAssetsApi = {
+  udfs() { return request.get('/dev/udfs') },
+  createUdf(data: any) { return request.post('/dev/udfs', data) },
+  removeUdf(id: number) { return request.delete(`/dev/udfs/${id}`) },
+  groups() { return request.get('/dev/resource-groups') },
+  createGroup(data: any) { return request.post('/dev/resource-groups', data) },
+  removeGroup(id: number) { return request.delete(`/dev/resource-groups/${id}`) }
+}
+
+export const schedulerResourceApi = {
+  list() { return request.get('/scheduler/resource-groups') },
+  create(data: any) { return request.post('/scheduler/resource-groups', data) },
+  update(id: number, data: any) { return request.put(`/scheduler/resource-groups/${id}`, data) },
+  remove(id: number) { return request.delete(`/scheduler/resource-groups/${id}`) }
+}
+
+export const metricSemanticApi = {
+  grains() { return request.get('/metrics/time-grains') },
+  createGrain(data: any) { return request.post('/metrics/time-grains', data) },
+  removeGrain(id: number) { return request.delete(`/metrics/time-grains/${id}`) },
+  models() { return request.get('/metrics/semantic-models') },
+  createModel(data: any) { return request.post('/metrics/semantic-models', data) },
+  removeModel(id: number) { return request.delete(`/metrics/semantic-models/${id}`) }
+}

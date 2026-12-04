@@ -109,6 +109,72 @@ ALTER SEQUENCE dam_dan.metric_lineage_id_seq OWNED BY dam_dan.metric_lineage.id;
 
 
 --
+-- Name: metric_semantic_model; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_semantic_model (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(1024),
+    model_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: metric_semantic_model_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_semantic_model_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_semantic_model_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_semantic_model_id_seq OWNED BY dam_dan.metric_semantic_model.id;
+
+
+--
+-- Name: metric_time_grain; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_time_grain (
+    id bigint NOT NULL,
+    code character varying(32) NOT NULL,
+    name character varying(64) NOT NULL,
+    expression character varying(255),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: metric_time_grain_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_time_grain_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_time_grain_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_time_grain_id_seq OWNED BY dam_dan.metric_time_grain.id;
+
+
+--
 -- Name: metric_version; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2698,6 +2764,20 @@ ALTER TABLE ONLY dam_dan.metric_lineage ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: metric_semantic_model id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_semantic_model ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_semantic_model_id_seq'::regclass);
+
+
+--
+-- Name: metric_time_grain id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_time_grain ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_time_grain_id_seq'::regclass);
+
+
+--
 -- Name: metric_version id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -2865,6 +2945,30 @@ ALTER TABLE ONLY dam_dan.metric_approval
 
 ALTER TABLE ONLY dam_dan.metric_lineage
     ADD CONSTRAINT metric_lineage_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_semantic_model metric_semantic_model_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_semantic_model
+    ADD CONSTRAINT metric_semantic_model_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_time_grain metric_time_grain_code_key; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_time_grain
+    ADD CONSTRAINT metric_time_grain_code_key UNIQUE (code);
+
+
+--
+-- Name: metric_time_grain metric_time_grain_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_time_grain
+    ADD CONSTRAINT metric_time_grain_pkey PRIMARY KEY (id);
 
 
 --
