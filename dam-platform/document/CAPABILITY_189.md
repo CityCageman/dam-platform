@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 108 |
+| 部分实现 | 109 |
 | 骨架 | 0 |
-| 缺失 | 36 |
+| 缺失 | 35 |
 
 ## 明细
 
@@ -86,7 +86,7 @@
 | 56 | 数据工程 | SCH-调度中心 | DAG | 已实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 57 | 数据工程 | SCH-调度中心 | 任务依赖 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 58 | 数据工程 | SCH-调度中心 | 定时日历 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
-| 59 | 数据工程 | SCH-调度中心 | 补数 | 缺失 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
+| 59 | 数据工程 | SCH-调度中心 | 补数 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 60 | 数据工程 | SCH-调度中心 | 重跑 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 61 | 数据工程 | SCH-调度中心 | 资源组 | 缺失 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 62 | 数据工程 | SCH-调度中心 | SLA配置 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |

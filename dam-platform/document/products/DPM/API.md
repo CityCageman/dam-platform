@@ -25,7 +25,7 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（74 个）
+## 端点清单（81 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -65,6 +65,10 @@ token: <JWT>
 | platform-portal | GET | `/api/portal/domains/{code}` |
 | platform-portal | GET | `/api/portal/home/summary` |
 | platform-portal | GET | `/api/portal/status` |
+| platform-scheduler | GET | `/api/scheduler/backfills` |
+| platform-scheduler | POST | `/api/scheduler/backfills/{id}/status` |
+| platform-scheduler | GET | `/api/scheduler/calendars` |
+| platform-scheduler | POST | `/api/scheduler/calendars` |
 | platform-scheduler | GET | `/api/scheduler/dags` |
 | platform-scheduler | POST | `/api/scheduler/dags` |
 | platform-scheduler | DELETE | `/api/scheduler/dags/{code}` |
@@ -82,6 +86,9 @@ token: <JWT>
 | platform-scheduler | GET | `/api/scheduler/jobs/{id}/runs` |
 | platform-scheduler | POST | `/api/scheduler/jobs/{id}/status` |
 | platform-scheduler | POST | `/api/scheduler/jobs/{id}/trigger` |
+| platform-scheduler | POST | `/api/scheduler/jobs/{jobId}/backfill` |
+| platform-scheduler | GET | `/api/scheduler/sla` |
+| platform-scheduler | POST | `/api/scheduler/sla` |
 | platform-scheduler | GET | `/api/scheduler/status` |
 | platform-task-center | POST | `/api/task-center/callbacks/start` |
 | platform-task-center | GET | `/api/task-center/callbacks/{instanceId}` |

@@ -61,9 +61,12 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Refresh } from '@element-plus/icons-vue'
 import { schedulerApi } from '@/api'
 import type { PageQuery, SchedulerJob } from '@/api'
+
+const router = useRouter()
 
 const STATUS_OPTIONS = [
   { value: 'DRAFT', label: '草稿' },

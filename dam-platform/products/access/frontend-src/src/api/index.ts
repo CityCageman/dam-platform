@@ -1029,3 +1029,12 @@ export const integrationCheckpointApi = {
   createValidation(jobId: number, data: any) { return request.post(`/integration/jobs/${jobId}/validations`, data) },
   updateValidation(id: number, data: any) { return request.post(`/integration/validations/${id}/status`, data) }
 }
+
+export const schedulerOpsApi = {
+  backfills() { return request.get('/scheduler/backfills') },
+  createBackfill(jobId: number, data: any) { return request.post(`/scheduler/jobs/${jobId}/backfill`, data) },
+  calendars() { return request.get('/scheduler/calendars') },
+  createCalendar(data: any) { return request.post('/scheduler/calendars', data) },
+  sla() { return request.get('/scheduler/sla') },
+  saveSla(data: any) { return request.post('/scheduler/sla', data) }
+}

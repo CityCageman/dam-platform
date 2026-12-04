@@ -104,6 +104,7 @@ services:
       - ../db/v51_quality_closure.sql:/docker-entrypoint-initdb.d/52_v51_quality_closure.sql:ro
       - ../db/v52_metric_governance.sql:/docker-entrypoint-initdb.d/53_v52_metric_governance.sql:ro
       - ../db/v53_integration_checkpoint.sql:/docker-entrypoint-initdb.d/54_v53_integration_checkpoint.sql:ro
+      - ../db/v54_scheduler_ops.sql:/docker-entrypoint-initdb.d/55_v54_scheduler_ops.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dam -d damplatform"]
       interval: 5s

@@ -56,11 +56,11 @@
 55,数据工程,SCH,调度中心,调度计划,已实现,DPM,platform-scheduler,/api/scheduler/**,P2,jobs,SCH-055
 56,数据工程,SCH,调度中心,DAG,已实现,DPM,platform-scheduler,/api/scheduler/**,P2,dags,SCH-056
 57,数据工程,SCH,调度中心,任务依赖,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,DAG 顺序,SCH-057
-58,数据工程,SCH,调度中心,定时日历,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,无完整日历,SCH-058
-59,数据工程,SCH,调度中心,补数,缺失,DPM,platform-scheduler,/api/scheduler/**,P2,无补数,SCH-059
+58,数据工程,SCH,调度中心,定时日历,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有补数/日历/SLA基础接口，自动触发与告警待补,SCH-058
+59,数据工程,SCH,调度中心,补数,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有补数/日历/SLA基础接口，自动触发与告警待补,SCH-059
 60,数据工程,SCH,调度中心,重跑,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,trigger/retry,SCH-060
 61,数据工程,SCH,调度中心,资源组,缺失,DPM,platform-scheduler,/api/scheduler/**,P2,无资源组,SCH-061
-62,数据工程,SCH,调度中心,SLA配置,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,工单 SLA，非调度 SLA,SCH-062
+62,数据工程,SCH,调度中心,SLA配置,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有补数/日历/SLA基础接口，自动触发与告警待补,SCH-062
 63,数据工程,STO,数据存储与计算,存储资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，采集/执行能力待补,STO-063
 64,数据工程,STO,数据存储与计算,计算资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，采集/执行能力待补,STO-064
 65,数据工程,STO,数据存储与计算,湖仓表,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有基础 CRUD/查询接口和页面，采集/执行能力待补,STO-065

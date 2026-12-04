@@ -670,6 +670,81 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/scheduler/backfills:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/backfills
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/scheduler/backfills/{id}/status:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/backfills/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/calendars:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/calendars
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/calendars
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/scheduler/dags:
     get:
       tags:
@@ -967,6 +1042,65 @@ paths:
       tags:
       - platform-scheduler
       summary: POST /api/scheduler/jobs/{id}/trigger
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/jobs/{jobId}/backfill:
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/jobs/{jobId}/backfill
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/sla:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/sla
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/sla
       security:
       - token: []
       responses:

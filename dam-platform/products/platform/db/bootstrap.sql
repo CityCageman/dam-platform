@@ -361,6 +361,108 @@ ALTER SEQUENCE dam_dpm.sched_job_log_id_seq OWNED BY dam_dpm.sched_job_log.id;
 
 
 --
+-- Name: schedule_backfill; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.schedule_backfill (
+    id bigint NOT NULL,
+    job_id bigint NOT NULL,
+    start_date date NOT NULL,
+    end_date date NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_by character varying(128),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    finished_at timestamp without time zone
+);
+
+
+--
+-- Name: schedule_backfill_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.schedule_backfill_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: schedule_backfill_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.schedule_backfill_id_seq OWNED BY dam_dpm.schedule_backfill.id;
+
+
+--
+-- Name: schedule_calendar; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.schedule_calendar (
+    id bigint NOT NULL,
+    calendar_code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    timezone character varying(64) DEFAULT 'Asia/Shanghai'::character varying,
+    workdays text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: schedule_calendar_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.schedule_calendar_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: schedule_calendar_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.schedule_calendar_id_seq OWNED BY dam_dpm.schedule_calendar.id;
+
+
+--
+-- Name: schedule_sla; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.schedule_sla (
+    id bigint NOT NULL,
+    job_id bigint NOT NULL,
+    expected_minutes integer DEFAULT 60,
+    alert_channel character varying(64),
+    enabled boolean DEFAULT true,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: schedule_sla_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.schedule_sla_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: schedule_sla_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.schedule_sla_id_seq OWNED BY dam_dpm.schedule_sla.id;
+
+
+--
 -- Name: sys_audit_log; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -2579,6 +2681,27 @@ ALTER TABLE ONLY dam_dpm.sched_job_log ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: schedule_backfill id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_backfill ALTER COLUMN id SET DEFAULT nextval('dam_dpm.schedule_backfill_id_seq'::regclass);
+
+
+--
+-- Name: schedule_calendar id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_calendar ALTER COLUMN id SET DEFAULT nextval('dam_dpm.schedule_calendar_id_seq'::regclass);
+
+
+--
+-- Name: schedule_sla id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_sla ALTER COLUMN id SET DEFAULT nextval('dam_dpm.schedule_sla_id_seq'::regclass);
+
+
+--
 -- Name: sys_audit_log id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2739,6 +2862,46 @@ ALTER TABLE ONLY dam_dpm.sched_job_log
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT sched_job_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: schedule_backfill schedule_backfill_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_backfill
+    ADD CONSTRAINT schedule_backfill_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: schedule_calendar schedule_calendar_calendar_code_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_calendar
+    ADD CONSTRAINT schedule_calendar_calendar_code_key UNIQUE (calendar_code);
+
+
+--
+-- Name: schedule_calendar schedule_calendar_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_calendar
+    ADD CONSTRAINT schedule_calendar_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: schedule_sla schedule_sla_job_id_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_sla
+    ADD CONSTRAINT schedule_sla_job_id_key UNIQUE (job_id);
+
+
+--
+-- Name: schedule_sla schedule_sla_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_sla
+    ADD CONSTRAINT schedule_sla_pkey PRIMARY KEY (id);
 
 
 --
@@ -2915,6 +3078,13 @@ ALTER TABLE ONLY dam_obs.obs_task_run
 
 ALTER TABLE ONLY dam_obs.obs_trace
     ADD CONSTRAINT obs_trace_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_backfill_status; Type: INDEX; Schema: dam_dpm; Owner: -
+--
+
+CREATE INDEX idx_backfill_status ON dam_dpm.schedule_backfill USING btree (status);
 
 
 --
