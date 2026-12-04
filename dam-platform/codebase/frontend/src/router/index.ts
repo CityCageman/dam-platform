@@ -129,6 +129,7 @@ const routes = [
       { path: 'metrics/semantics', component: () => import('@/views/metric/MetricSemantics.vue'), meta: { title: '指标语义', icon: 'SetUp' } },
       { path: 'reports', component: () => import('@/views/report/ReportCenter.vue'), meta: moduleMeta('RPT', '报表体系', 'DataAnalysis') },
       { path: 'reports/subscriptions', component: () => import('@/views/report/ReportSubscriptions.vue'), meta: { title: '报表订阅', icon: 'Bell' } },
+      { path: 'reports/self-service', component: () => import('@/views/report/ReportSelfService.vue'), meta: { title: '自助分析', icon: 'Search' } },
       // 数据服务
       { path: 'data-service', component: () => import('@/views/dataService/DataServiceManagement.vue'), meta: moduleMeta('DS', '数据服务', 'Link') },
       { path: 'data-service/governance', component: () => import('@/views/dataService/DataServiceGovernance.vue'), meta: { title: 'API 治理', icon: 'SetUp' } },

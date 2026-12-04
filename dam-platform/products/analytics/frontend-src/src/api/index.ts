@@ -1134,3 +1134,18 @@ export const metricSemanticApi = {
   createModel(data: any) { return request.post('/metrics/semantic-models', data) },
   removeModel(id: number) { return request.delete(`/metrics/semantic-models/${id}`) }
 }
+
+export const systemGovernanceApi = {
+  tenants() { return request.get('/system/tenants') },
+  createTenant(data: any) { return request.post('/system/tenants', data) },
+  notifications(status?: string) { return request.get('/system/notifications', { params: { status } }) },
+  createNotification(data: any) { return request.post('/system/notifications', data) },
+  readNotification(id: number) { return request.post(`/system/notifications/${id}/read`) }
+}
+
+export const reportSelfServiceApi = {
+  query(data: any) { return request.post('/catalog/reports/self-service/query', data, { timeout: 120000 }) },
+  lineage(reportId: number) { return request.get(`/catalog/reports/${reportId}/lineage`) },
+  addLineage(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/lineage`, data) },
+  allLineage() { return request.get('/catalog/reports/lineage/all') }
+}

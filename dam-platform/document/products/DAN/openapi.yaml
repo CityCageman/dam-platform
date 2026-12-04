@@ -204,6 +204,44 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/catalog/reports/lineage/all:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/lineage/all
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/reports/self-service/query:
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/self-service/query
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/reports/subscriptions:
     get:
       tags:
@@ -321,6 +359,43 @@ paths:
       tags:
       - analytics-report
       summary: POST /api/catalog/reports/{id}/export
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/{id}/lineage:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/{id}/lineage
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/{id}/lineage
       security:
       - token: []
       responses:
