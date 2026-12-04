@@ -6640,6 +6640,44 @@ ALTER SEQUENCE dam_mdm.mdm_match_rule_id_seq OWNED BY dam_mdm.mdm_match_rule.id;
 
 
 --
+-- Name: mdm_review_queue; Type: TABLE; Schema: dam_mdm; Owner: -
+--
+
+CREATE TABLE dam_mdm.mdm_review_queue (
+    id bigint NOT NULL,
+    entity_id bigint,
+    business_key character varying(128),
+    input_json text,
+    candidate_id bigint,
+    score numeric(8,4),
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    reviewer character varying(128),
+    comment character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    decided_at timestamp without time zone
+);
+
+
+--
+-- Name: mdm_review_queue_id_seq; Type: SEQUENCE; Schema: dam_mdm; Owner: -
+--
+
+CREATE SEQUENCE dam_mdm.mdm_review_queue_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mdm_review_queue_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mdm; Owner: -
+--
+
+ALTER SEQUENCE dam_mdm.mdm_review_queue_id_seq OWNED BY dam_mdm.mdm_review_queue.id;
+
+
+--
 -- Name: mdm_source; Type: TABLE; Schema: dam_mdm; Owner: -
 --
 
@@ -7321,6 +7359,13 @@ ALTER TABLE ONLY dam_mdm.mdm_match_rule ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: mdm_review_queue id; Type: DEFAULT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_review_queue ALTER COLUMN id SET DEFAULT nextval('dam_mdm.mdm_review_queue_id_seq'::regclass);
+
+
+--
 -- Name: mdm_source id; Type: DEFAULT; Schema: dam_mdm; Owner: -
 --
 
@@ -7848,6 +7893,14 @@ ALTER TABLE ONLY dam_mdm.mdm_match_rule
 
 
 --
+-- Name: mdm_review_queue mdm_review_queue_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
+--
+
+ALTER TABLE ONLY dam_mdm.mdm_review_queue
+    ADD CONSTRAINT mdm_review_queue_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: mdm_source mdm_source_pkey; Type: CONSTRAINT; Schema: dam_mdm; Owner: -
 --
 
@@ -8225,6 +8278,13 @@ CREATE INDEX idx_mdm_entity_domain ON dam_mdm.mdm_entity USING btree (domain_id)
 --
 
 CREATE INDEX idx_mdm_gr_entity ON dam_mdm.mdm_golden_record USING btree (entity_id);
+
+
+--
+-- Name: idx_mdm_review_status; Type: INDEX; Schema: dam_mdm; Owner: -
+--
+
+CREATE INDEX idx_mdm_review_status ON dam_mdm.mdm_review_queue USING btree (status);
 
 
 --

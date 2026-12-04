@@ -184,7 +184,23 @@ public class MdmController {
             result.add(item);
         }
         result.sort((a, b2) -> Double.compare((Double) b2.get("score"), (Double) a.get("score")));
+        if (!result.isEmpty()) {
+            Map<String, Object> top = result.get(0);
+            double score = (Double) top.get("score");
+            if (score < 1 && score >= 0.5) {
+                Long existing = jdbc.queryForObject("SELECT COUNT(*) FROM dam_mdm.mdm_review_queue WHERE entity_id=? AND candidate_id=? AND status='PENDING'",
+                        Long.class, entityId, top.get("recordId"));
+                if (existing == null || existing == 0) {
+                    jdbc.update("INSERT INTO dam_mdm.mdm_review_queue(entity_id,business_key,input_json,candidate_id,score,status) VALUES(?,?,?,?,?,'PENDING')",
+                            entityId, businessKey, json(input), top.get("recordId"), score);
+                }
+            }
+        }
         return Result.success(result.stream().limit(10).toList());
+    }
+
+    private static String json(Map<String, Object> value) {
+        try { return new ObjectMapper().writeValueAsString(value); } catch (Exception e) { return String.valueOf(value); }
     }
 
     private static double similarity(String a, String b) {
@@ -202,6 +218,21 @@ public class MdmController {
             int[] tmp = prev; prev = cur; cur = tmp;
         }
         return 1d - (double) prev[y.length()] / Math.max(x.length(), y.length());
+    }
+
+    @GetMapping("/review-queue")
+    public Result<List<Map<String, Object>>> reviewQueue(@RequestParam(required = false) String status) {
+        if (status == null || status.isBlank()) return Result.success(jdbc.queryForList("SELECT * FROM dam_mdm.mdm_review_queue ORDER BY id DESC LIMIT 500"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_mdm.mdm_review_queue WHERE status=? ORDER BY id DESC LIMIT 500", status));
+    }
+
+    @PostMapping("/review-queue/{id}/decide")
+    public Result<Void> decideReview(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        String status = textOr(b, "status", "APPROVED");
+        if (!"APPROVED".equals(status) && !"REJECTED".equals(status)) throw new com.dam.platform.common.exception.BusinessException(400, "status 仅支持 APPROVED/REJECTED");
+        jdbc.update("UPDATE dam_mdm.mdm_review_queue SET status=?,reviewer=?,comment=?,decided_at=CURRENT_TIMESTAMP WHERE id=?",
+                status, text(b, "reviewer"), text(b, "comment"), id);
+        return Result.success();
     }
 
     @GetMapping("/golden-records")
