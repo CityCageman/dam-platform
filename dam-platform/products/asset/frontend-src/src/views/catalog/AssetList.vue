@@ -1,5 +1,9 @@
 <template>
-  <div class="page-container">
+  
+    <el-row :gutter="12" class="overview-row">
+      <el-col :span="6"><el-card shadow="never"><div class="metric"><b>{{ overview.total || 0 }}</b><span>资产总数</span></div></el-card></el-col>
+      <el-col :span="18"><el-card shadow="never"><div class="overview-tags"><el-tag v-for="x in overview.byType || []" :key="x.name" type="info">{{ x.name }}: {{ x.value }}</el-tag><el-tag v-for="x in overview.byStatus || []" :key="x.name" type="warning">{{ x.name }}: {{ x.value }}</el-tag></div></el-card></el-col>
+    </el-row><div class="page-container">
     <div class="page-head">
       <div>
         <h2 class="page-title">资产目录</h2>
@@ -441,7 +445,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { catalogApi } from '@/api'
+import { catalogApi, assetOverviewApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import type { TagProps } from 'element-plus'
 import {
@@ -472,6 +476,7 @@ const page = ref(1)
 const pageSize = ref(20)
 const total = ref(0)
 const assetList = ref<any[]>([])
+const overview = ref<any>({})
 const dataSources = ref<any[]>([])
 const tagList = ref<any[]>([])
 const dataSourceId = ref<number>()
@@ -678,6 +683,7 @@ async function handleDeleteCategory(data: any) {
 
 onMounted(async () => {
   loadDicts()
+  await loadOverview()
   await loadCategoryTypes()
   await loadCategories()
   loadSourceSystems()
@@ -687,6 +693,7 @@ onMounted(async () => {
   loadAssets()
 })
 
+async function loadOverview() { try { const r: any = await assetOverviewApi.overview(); overview.value = r.data || {} } catch (_e) { overview.value = {} } }
 async function loadDataSources() {
   try {
     const res: any = await catalogApi.getDataSources()
@@ -1091,6 +1098,11 @@ async function handleImportFile(uploadFile: any) {
 </script>
 
 <style scoped>
+.overview-row { margin-bottom: 12px; }
+.metric { display:flex; flex-direction:column; align-items:center; }
+.metric b { font-size: 28px; }
+.metric span { color:#6b7280; }
+.overview-tags { display:flex; flex-wrap:wrap; gap:8px; }
 /* 页面头部 */
 .page-header {
   display: flex;

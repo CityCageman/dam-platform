@@ -1199,3 +1199,5 @@ export const standardVersionApi = {
   approve(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/approve`, {}) },
   reject(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/reject`, {}) }
 }
+
+export const assetOverviewApi = { overview() { return request.get('/catalog/overview') } }

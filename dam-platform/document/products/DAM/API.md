@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（175 个）
+## 端点清单（176 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -123,6 +123,7 @@ token: <JWT>
 | asset-catalog | POST | `/api/catalog/metadata/tables/{tableId}/ai-annotate` |
 | asset-catalog | GET | `/api/catalog/metadata/technical/{assetId}` |
 | asset-catalog | GET | `/api/catalog/navigation` |
+| asset-catalog | GET | `/api/catalog/overview` |
 | asset-catalog | POST | `/api/catalog/ratings` |
 | asset-catalog | POST | `/api/catalog/report-data/asset-categories` |
 | asset-catalog | GET | `/api/catalog/report-data/asset-categories/{assetId}` |
