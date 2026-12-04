@@ -6,6 +6,7 @@
         <p class="page-desc">管理数据集成任务，查看任务状态、源端/目标端与创建时间。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/integration/checkpoints')">位点与校验</el-button>
         <el-button :loading="loading" @click="loadJobs">
           <el-icon><Refresh /></el-icon>刷新
         </el-button>
@@ -64,8 +65,11 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Refresh } from '@element-plus/icons-vue'
 import { integrationApi } from '@/api'
+
+const router = useRouter()
 import type { IntegrationJob, PageQuery } from '@/api'
 
 const STATUS_OPTIONS = [

@@ -188,6 +188,22 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/integration/checkpoints:
+    get:
+      tags:
+      - access-integration
+      summary: GET /api/integration/checkpoints
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/integration/connectors:
     get:
       tags:
@@ -397,6 +413,80 @@ paths:
           application/json:
             schema:
               type: object
+  /api/integration/jobs/{jobId}/checkpoint:
+    get:
+      tags:
+      - access-integration
+      summary: GET /api/integration/jobs/{jobId}/checkpoint
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - access-integration
+      summary: PUT /api/integration/jobs/{jobId}/checkpoint
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/integration/jobs/{jobId}/validations:
+    get:
+      tags:
+      - access-integration
+      summary: GET /api/integration/jobs/{jobId}/validations
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - access-integration
+      summary: POST /api/integration/jobs/{jobId}/validations
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/integration/runs/{runId}:
     get:
       tags:
@@ -451,3 +541,25 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/integration/validations/{id}/status:
+    post:
+      tags:
+      - access-integration
+      summary: POST /api/integration/validations/{id}/status
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object

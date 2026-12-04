@@ -1021,3 +1021,11 @@ export const metricGovernanceApi = {
   reject(versionId: number) { return request.post(`/metrics/versions/${versionId}/reject`, {}) },
   lineage(metricId: number) { return request.get(`/metrics/${metricId}/lineage`) }
 }
+
+export const integrationCheckpointApi = {
+  checkpoint(jobId: number) { return request.get(`/integration/jobs/${jobId}/checkpoint`) },
+  saveCheckpoint(jobId: number, data: any) { return request.put(`/integration/jobs/${jobId}/checkpoint`, data) },
+  validations(jobId: number) { return request.get(`/integration/jobs/${jobId}/validations`) },
+  createValidation(jobId: number, data: any) { return request.post(`/integration/jobs/${jobId}/validations`, data) },
+  updateValidation(id: number, data: any) { return request.post(`/integration/validations/${id}/status`, data) }
+}

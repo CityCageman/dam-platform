@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/integration/**`
 - `/api/access/**`
 
-## 端点清单（23 个）
+## 端点清单（29 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -34,6 +34,7 @@ token: <JWT>
 | access-integration | GET | `/api/access/data-sources/{id}` |
 | access-integration | PUT | `/api/access/data-sources/{id}` |
 | access-integration | GET | `/api/access/public-key` |
+| access-integration | GET | `/api/integration/checkpoints` |
 | access-integration | GET | `/api/integration/connectors` |
 | access-integration | GET | `/api/integration/jobs` |
 | access-integration | POST | `/api/integration/jobs` |
@@ -45,9 +46,14 @@ token: <JWT>
 | access-integration | POST | `/api/integration/jobs/{id}/status` |
 | access-integration | POST | `/api/integration/jobs/{id}/test-connection` |
 | access-integration | POST | `/api/integration/jobs/{id}/trigger` |
+| access-integration | GET | `/api/integration/jobs/{jobId}/checkpoint` |
+| access-integration | PUT | `/api/integration/jobs/{jobId}/checkpoint` |
+| access-integration | GET | `/api/integration/jobs/{jobId}/validations` |
+| access-integration | POST | `/api/integration/jobs/{jobId}/validations` |
 | access-integration | GET | `/api/integration/runs/{runId}` |
 | access-integration | POST | `/api/integration/runs/{runId}/retry` |
 | access-integration | GET | `/api/integration/status` |
+| access-integration | POST | `/api/integration/validations/{id}/status` |
 
 ## 跨产品调用
 

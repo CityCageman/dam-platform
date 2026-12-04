@@ -35,6 +35,74 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: integration_checkpoint; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_checkpoint (
+    id bigint NOT NULL,
+    job_id bigint NOT NULL,
+    source_type character varying(32),
+    cursor_value character varying(1024),
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: integration_checkpoint_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_checkpoint_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_checkpoint_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_checkpoint_id_seq OWNED BY dam_dap.integration_checkpoint.id;
+
+
+--
+-- Name: integration_validation; Type: TABLE; Schema: dam_dap; Owner: -
+--
+
+CREATE TABLE dam_dap.integration_validation (
+    id bigint NOT NULL,
+    job_id bigint NOT NULL,
+    run_id bigint,
+    rule_name character varying(128) NOT NULL,
+    expected_value character varying(512),
+    actual_value character varying(512),
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    message character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: integration_validation_id_seq; Type: SEQUENCE; Schema: dam_dap; Owner: -
+--
+
+CREATE SEQUENCE dam_dap.integration_validation_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: integration_validation_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dap; Owner: -
+--
+
+ALTER SEQUENCE dam_dap.integration_validation_id_seq OWNED BY dam_dap.integration_validation.id;
+
+
+--
 -- Name: sched_job; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -1304,10 +1372,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -1379,20 +1444,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -1652,17 +1703,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -2393,6 +2433,20 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: integration_checkpoint id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_checkpoint ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_checkpoint_id_seq'::regclass);
+
+
+--
+-- Name: integration_validation id; Type: DEFAULT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_validation ALTER COLUMN id SET DEFAULT nextval('dam_dap.integration_validation_id_seq'::regclass);
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2512,6 +2566,30 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: integration_checkpoint integration_checkpoint_job_id_key; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_checkpoint
+    ADD CONSTRAINT integration_checkpoint_job_id_key UNIQUE (job_id);
+
+
+--
+-- Name: integration_checkpoint integration_checkpoint_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_checkpoint
+    ADD CONSTRAINT integration_checkpoint_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: integration_validation integration_validation_pkey; Type: CONSTRAINT; Schema: dam_dap; Owner: -
+--
+
+ALTER TABLE ONLY dam_dap.integration_validation
+    ADD CONSTRAINT integration_validation_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: sched_job_log sched_job_log_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2608,14 +2686,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2661,6 +2731,13 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: idx_integration_validation_job; Type: INDEX; Schema: dam_dap; Owner: -
+--
+
+CREATE INDEX idx_integration_validation_job ON dam_dap.integration_validation USING btree (job_id);
 
 
 --
@@ -2717,13 +2794,6 @@ CREATE INDEX idx_ticket_order_related_application_id ON dam_dpm.ticket_order USI
 --
 
 CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btree (related_asset_id);
-
-
---
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
 
 
 --

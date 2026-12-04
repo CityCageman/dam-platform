@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 106 |
+| 部分实现 | 108 |
 | 骨架 | 0 |
-| 缺失 | 38 |
+| 缺失 | 36 |
 
 ## 明细
 
@@ -71,8 +71,8 @@
 | 41 | 数据工程 | INT-数据集成 | 消息接入 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 42 | 数据工程 | INT-数据集成 | 字段映射 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 43 | 数据工程 | INT-数据集成 | 同步任务 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 44 | 数据工程 | INT-数据集成 | 增量位点 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 45 | 数据工程 | INT-数据集成 | 数据校验 | 缺失 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 44 | 数据工程 | INT-数据集成 | 增量位点 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 45 | 数据工程 | INT-数据集成 | 数据校验 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 46 | 数据工程 | INT-数据集成 | 同步监控 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 47 | 数据工程 | DEV-数据开发 | SQL开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 48 | 数据工程 | DEV-数据开发 | 脚本开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
