@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（38 个）
+## 端点清单（41 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -39,12 +39,15 @@ token: <JWT>
 | processing-model | GET | `/api/catalog/models/{id}` |
 | processing-model | POST | `/api/catalog/models/{id}/archive` |
 | processing-model | POST | `/api/catalog/models/{id}/publish` |
+| processing-model | GET | `/api/catalog/models/{modelId}/approval` |
+| processing-model | POST | `/api/catalog/models/{modelId}/approve` |
 | processing-model | GET | `/api/catalog/models/{modelId}/ddl` |
 | processing-model | POST | `/api/catalog/models/{modelId}/ddl` |
 | processing-model | POST | `/api/catalog/models/{modelId}/ddl/generate` |
 | processing-model | GET | `/api/catalog/models/{modelId}/fields` |
 | processing-model | POST | `/api/catalog/models/{modelId}/fields` |
 | processing-model | PUT | `/api/catalog/models/{modelId}/fields` |
+| processing-model | POST | `/api/catalog/models/{modelId}/reject` |
 | processing-develop | GET | `/api/dev/resource-groups` |
 | processing-develop | POST | `/api/dev/resource-groups` |
 | processing-develop | DELETE | `/api/dev/resource-groups/{id}` |

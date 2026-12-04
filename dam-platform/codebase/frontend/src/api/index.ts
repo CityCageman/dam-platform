@@ -1110,7 +1110,10 @@ export const modelGovernanceApi = {
   createLayer(data: any) { return request.post('/catalog/models/layers', data) },
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
   saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) },
-  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) }
+  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) },
+  approval(modelId: number) { return request.get(`/catalog/models/${modelId}/approval`) },
+  approveModel(modelId: number) { return request.post(`/catalog/models/${modelId}/approve`, {}) },
+  rejectModel(modelId: number) { return request.post(`/catalog/models/${modelId}/reject`, {}) }
 }
 
 export const namingRuleApi = {

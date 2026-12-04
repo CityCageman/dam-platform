@@ -1110,7 +1110,10 @@ export const modelGovernanceApi = {
   createLayer(data: any) { return request.post('/catalog/models/layers', data) },
   ddl(modelId: number) { return request.get(`/catalog/models/${modelId}/ddl`) },
   saveDdl(modelId: number, data: any) { return request.post(`/catalog/models/${modelId}/ddl`, data) },
-  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) }
+  generateDdl(modelId: number) { return request.post(`/catalog/models/${modelId}/ddl/generate`) },
+  approval(modelId: number) { return request.get(`/catalog/models/${modelId}/approval`) },
+  approveModel(modelId: number) { return request.post(`/catalog/models/${modelId}/approve`, {}) },
+  rejectModel(modelId: number) { return request.post(`/catalog/models/${modelId}/reject`, {}) }
 }
 
 export const namingRuleApi = {
@@ -1191,5 +1194,8 @@ export const dataPolicyApi = {
 export const standardVersionApi = {
   versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
   snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
-  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) }
+  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) },
+  rollback(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/rollback`) },
+  approve(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/approve`, {}) },
+  reject(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/reject`, {}) }
 }

@@ -285,6 +285,44 @@ paths:
           application/json:
             schema:
               type: object
+  /api/catalog/models/{modelId}/approval:
+    get:
+      tags:
+      - processing-model
+      summary: GET /api/catalog/models/{modelId}/approval
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/catalog/models/{modelId}/approve:
+    post:
+      tags:
+      - processing-model
+      summary: POST /api/catalog/models/{modelId}/approve
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/models/{modelId}/ddl:
     get:
       tags:
@@ -385,6 +423,28 @@ paths:
       tags:
       - processing-model
       summary: PUT /api/catalog/models/{modelId}/fields
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/models/{modelId}/reject:
+    post:
+      tags:
+      - processing-model
+      summary: POST /api/catalog/models/{modelId}/reject
       security:
       - token: []
       responses:

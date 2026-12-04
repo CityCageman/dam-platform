@@ -46,6 +46,34 @@ public class ModelGovernanceController {
         return Result.success(rows.isEmpty() ? Map.of("modelId", modelId, "ddlSql", null) : rows.get(0));
     }
 
+    @GetMapping("/{modelId}/approval")
+    public Result<Map<String, Object>> approval(@PathVariable long modelId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpp.model_approval WHERE model_id=?", modelId);
+        return Result.success(rows.isEmpty() ? Map.of("modelId", modelId, "status", "PENDING") : rows.get(0));
+    }
+
+    @PostMapping("/{modelId}/approve")
+    public Result<Void> approve(@PathVariable long modelId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dpp.model_approval(model_id,status,approver,comment,decided_at)
+                VALUES(?, 'APPROVED', ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT (model_id) DO UPDATE SET status='APPROVED',approver=EXCLUDED.approver,
+                  comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
+                """, modelId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
+        return Result.success();
+    }
+
+    @PostMapping("/{modelId}/reject")
+    public Result<Void> reject(@PathVariable long modelId, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dpp.model_approval(model_id,status,approver,comment,decided_at)
+                VALUES(?, 'REJECTED', ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT (model_id) DO UPDATE SET status='REJECTED',approver=EXCLUDED.approver,
+                  comment=EXCLUDED.comment,decided_at=CURRENT_TIMESTAMP
+                """, modelId, b == null ? null : b.get("approver"), b == null ? null : b.get("comment"));
+        return Result.success();
+    }
+
     @PostMapping("/{modelId}/ddl/generate")
     public Result<Map<String, Object>> generateDdl(@PathVariable long modelId) {
         List<Map<String, Object>> models = jdbc.queryForList("SELECT * FROM dam_dpp.model_domain WHERE id=?", modelId);

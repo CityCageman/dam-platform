@@ -2434,6 +2434,40 @@ ALTER SEQUENCE dam_dpp.dev_udf_id_seq OWNED BY dam_dpp.dev_udf.id;
 
 
 --
+-- Name: model_approval; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.model_approval (
+    id bigint NOT NULL,
+    model_id bigint NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    approver character varying(128),
+    comment character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    decided_at timestamp without time zone
+);
+
+
+--
+-- Name: model_approval_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.model_approval_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_approval_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.model_approval_id_seq OWNED BY dam_dpp.model_approval.id;
+
+
+--
 -- Name: model_column_mapping; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -3221,6 +3255,13 @@ ALTER TABLE ONLY dam_dpp.dev_udf ALTER COLUMN id SET DEFAULT nextval('dam_dpp.de
 
 
 --
+-- Name: model_approval id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_approval ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_approval_id_seq'::regclass);
+
+
+--
 -- Name: model_column_mapping id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3427,6 +3468,22 @@ ALTER TABLE ONLY dam_dpp.dev_resource_group
 
 ALTER TABLE ONLY dam_dpp.dev_udf
     ADD CONSTRAINT dev_udf_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_approval model_approval_model_id_key; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_approval
+    ADD CONSTRAINT model_approval_model_id_key UNIQUE (model_id);
+
+
+--
+-- Name: model_approval model_approval_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_approval
+    ADD CONSTRAINT model_approval_pkey PRIMARY KEY (id);
 
 
 --
