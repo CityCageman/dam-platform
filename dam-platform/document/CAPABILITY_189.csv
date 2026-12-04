@@ -1,5 +1,5 @@
 ﻿序号,能力域,模块编码,模块名称,能力项,当前状态,当前产品,当前服务,当前路由/落点,建议阶段,缺口/说明,能力编号
-1,数据资产与主数据,DAM,数据资产管理,资产总览,部分实现,DAM,asset-catalog,/api/catalog/**,P1,资产列表已有，独立总览缺失,DAM-001
+1,数据资产与主数据,DAM,数据资产管理,资产总览,已实现,DAM,asset-catalog,/api/catalog/**,P1,独立总览接口已提供总数/类型/状态/分类分布，并在资产列表展示,DAM-001
 2,数据资产与主数据,DAM,数据资产管理,数据地图,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有资产节点/关系/布局接口和 ECharts 关系图，自动关系发现待补,DAM-002
 3,数据资产与主数据,DAM,数据资产管理,资产目录,已实现,DAM,asset-catalog,/api/catalog/**,P1,/catalog,DAM-003
 4,数据资产与主数据,DAM,数据资产管理,技术元数据,已实现,DAM,asset-catalog,/api/catalog/**,P1,/metadata + fields,DAM-004
