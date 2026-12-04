@@ -28,3 +28,10 @@ sa-token:
 dam:
   # DAM 数据接口由 asset-catalog 独占，报表通过 HTTP 读取数据源/资产/分类/元数据，不直连 DAM 表
   asset-catalog-url: ${DAM_CATALOG_URL:http://127.0.0.1:8092}
+
+spring:
+  mail:
+    host: ${SPRING_MAIL_HOST:}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}

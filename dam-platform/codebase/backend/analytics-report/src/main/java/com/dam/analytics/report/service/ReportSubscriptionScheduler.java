@@ -13,9 +13,11 @@ import java.util.Map;
 public class ReportSubscriptionScheduler {
 
     private final JdbcTemplate jdbc;
+    private final ReportMailSender mailSender;
 
-    public ReportSubscriptionScheduler(JdbcTemplate jdbc) {
+    public ReportSubscriptionScheduler(JdbcTemplate jdbc, ReportMailSender mailSender) {
         this.jdbc = jdbc;
+        this.mailSender = mailSender;
     }
 
     @Scheduled(initialDelayString = "${dam.report.subscription-initial-delay-ms:60000}",
@@ -45,8 +47,19 @@ public class ReportSubscriptionScheduler {
             Long id = ((Number) row.get("id")).longValue();
             Integer reportId = jdbc.queryForObject("SELECT report_id FROM dam_dan.report_subscription WHERE id=?", Integer.class, id);
             jdbc.update("UPDATE dam_dan.report_subscription SET last_sent_at=CURRENT_TIMESTAMP WHERE id=?", id);
-            jdbc.update("INSERT INTO dam_dan.report_delivery_log(subscription_id,report_id,channel,status,message) VALUES(?,?,?,'MARKED','定时扫描标记投递')",
-                    id, reportId, "SCHEDULED");
+            String channel = "SCHEDULED";
+            String status = "SKIPPED";
+            String message = "未配置 SMTP，跳过邮件投递";
+            try {
+                java.util.Map<String,Object> sub = jdbc.queryForMap("SELECT * FROM dam_dan.report_subscription WHERE id=?", id);
+                String to = sub.get("subscriber") == null ? "" : String.valueOf(sub.get("subscriber"));
+                boolean sent = mailSender.send(to, "报表订阅: " + reportId, "报表 " + reportId + " 已到投递时间");
+                if (sent) { status = "SENT"; message = "邮件投递成功"; }
+            } catch (Exception e) {
+                status = "FAILED"; message = "邮件投递失败";
+            }
+            jdbc.update("INSERT INTO dam_dan.report_delivery_log(subscription_id,report_id,channel,status,message) VALUES(?,?,?,?,?)",
+                    id, reportId, channel, status, message);
             count++;
         }
         return count;
