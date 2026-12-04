@@ -111,6 +111,7 @@ const routes = [
       { path: 'standard', component: () => import('@/views/standard/Index.vue'), meta: moduleMeta('STD', '数据标准', 'Document') },
       { path: 'standard/naming', component: () => import('@/views/standard/NamingRules.vue'), meta: { title: '命名规范', icon: 'EditPen' } },
       { path: 'standard/versions', component: () => import('@/views/standard/StandardVersions.vue'), meta: { title: '标准版本', icon: 'Files' } },
+      { path: 'standard/categories', component: () => import('@/views/standard/StandardCategories.vue'), meta: { title: '标准分类', icon: 'Folder' } },
       // 数据工程
       { path: 'integration', component: () => import('@/views/integration/IntegrationManagement.vue'), meta: moduleMeta('INT', '数据集成', 'Connection') },
       { path: 'integration/checkpoints', component: () => import('@/views/integration/IntegrationCheckpoints.vue'), meta: { title: '位点与校验', icon: 'Checked' } },

@@ -1210,3 +1210,10 @@ export const qualityTemplateApi = {
   create(data: any) { return request.post('/quality/rule-templates', data) },
   apply(id: number) { return request.get(`/quality/rule-templates/${id}/apply`) }
 }
+
+export const standardCategoryApi = {
+  list() { return request.get('/standard/categories') },
+  create(data: any) { return request.post('/standard/categories', data) },
+  update(id: number, data: any) { return request.put(`/standard/categories/${id}`, data) },
+  remove(id: number) { return request.delete(`/standard/categories/${id}`) }
+}
