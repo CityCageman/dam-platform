@@ -994,3 +994,11 @@ export const marketApi = {
   reject(id: number) { return request.post(`/app-market/subscriptions/${id}/reject`, {}) },
   publish(id: number) { return request.post(`/app-market/products/${id}/publish`) }
 }
+
+export const studioApi = {
+  overview() { return request.get('/app-studio/overview') },
+  apps(status?: string) { return request.get('/app-studio/apps', { params: { status } }) },
+  publish(id: number) { return request.post(`/app-studio/apps/${id}/publish`) },
+  offline(id: number) { return request.post(`/app-studio/apps/${id}/offline`) },
+  versions(id: number) { return request.get(`/app-studio/apps/${id}/versions`) }
+}

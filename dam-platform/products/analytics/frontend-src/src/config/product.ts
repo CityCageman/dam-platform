@@ -38,7 +38,7 @@ export function productAllowsPath(path: string): boolean {
     DPP: ['/models', '/develop', '/scheduler'],
     DSP: ['/data-service'],
     DAN: ['/metrics', '/reports'],
-    DAPP: ['/app-home', '/app-market', '/portal']
+    DAPP: ['/app-home', '/app-market', '/app-studio', '/portal']
   }
   return (allowed[PRODUCT_CODE] || []).some(prefix => path === prefix || path.startsWith(prefix + '/'))
 }

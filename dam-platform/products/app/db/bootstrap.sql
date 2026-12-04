@@ -42,6 +42,76 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: app_application; Type: TABLE; Schema: dam_dapp; Owner: -
+--
+
+CREATE TABLE dam_dapp.app_application (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(1024),
+    app_type character varying(32) DEFAULT 'DASHBOARD'::character varying,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    version integer DEFAULT 1,
+    config_json text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    published_at timestamp without time zone
+);
+
+
+--
+-- Name: app_application_id_seq; Type: SEQUENCE; Schema: dam_dapp; Owner: -
+--
+
+CREATE SEQUENCE dam_dapp.app_application_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: app_application_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dapp; Owner: -
+--
+
+ALTER SEQUENCE dam_dapp.app_application_id_seq OWNED BY dam_dapp.app_application.id;
+
+
+--
+-- Name: app_version; Type: TABLE; Schema: dam_dapp; Owner: -
+--
+
+CREATE TABLE dam_dapp.app_version (
+    id bigint NOT NULL,
+    app_id bigint NOT NULL,
+    version integer NOT NULL,
+    config_json text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: app_version_id_seq; Type: SEQUENCE; Schema: dam_dapp; Owner: -
+--
+
+CREATE SEQUENCE dam_dapp.app_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: app_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dapp; Owner: -
+--
+
+ALTER SEQUENCE dam_dapp.app_version_id_seq OWNED BY dam_dapp.app_version.id;
+
+
+--
 -- Name: sched_job; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -2511,6 +2581,20 @@ ALTER SEQUENCE dam_mkt.mkt_subscription_id_seq OWNED BY dam_mkt.mkt_subscription
 
 
 --
+-- Name: app_application id; Type: DEFAULT; Schema: dam_dapp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dapp.app_application ALTER COLUMN id SET DEFAULT nextval('dam_dapp.app_application_id_seq'::regclass);
+
+
+--
+-- Name: app_version id; Type: DEFAULT; Schema: dam_dapp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dapp.app_version ALTER COLUMN id SET DEFAULT nextval('dam_dapp.app_version_id_seq'::regclass);
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2655,6 +2739,30 @@ ALTER TABLE ONLY dam_mkt.mkt_rating ALTER COLUMN id SET DEFAULT nextval('dam_mkt
 --
 
 ALTER TABLE ONLY dam_mkt.mkt_subscription ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_subscription_id_seq'::regclass);
+
+
+--
+-- Name: app_application app_application_code_key; Type: CONSTRAINT; Schema: dam_dapp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dapp.app_application
+    ADD CONSTRAINT app_application_code_key UNIQUE (code);
+
+
+--
+-- Name: app_application app_application_pkey; Type: CONSTRAINT; Schema: dam_dapp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dapp.app_application
+    ADD CONSTRAINT app_application_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: app_version app_version_pkey; Type: CONSTRAINT; Schema: dam_dapp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dapp.app_version
+    ADD CONSTRAINT app_version_pkey PRIMARY KEY (id);
 
 
 --
@@ -2839,6 +2947,13 @@ ALTER TABLE ONLY dam_mkt.mkt_rating
 
 ALTER TABLE ONLY dam_mkt.mkt_subscription
     ADD CONSTRAINT mkt_subscription_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_app_status; Type: INDEX; Schema: dam_dapp; Owner: -
+--
+
+CREATE INDEX idx_app_status ON dam_dapp.app_application USING btree (status);
 
 
 --

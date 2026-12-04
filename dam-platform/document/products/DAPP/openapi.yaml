@@ -329,6 +329,156 @@ paths:
           application/json:
             schema:
               type: object
+  /api/app-studio/apps:
+    get:
+      tags:
+      - app-studio
+      summary: GET /api/app-studio/apps
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - app-studio
+      summary: POST /api/app-studio/apps
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-studio/apps/{id}:
+    delete:
+      tags:
+      - app-studio
+      summary: DELETE /api/app-studio/apps/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - app-studio
+      summary: PUT /api/app-studio/apps/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-studio/apps/{id}/offline:
+    post:
+      tags:
+      - app-studio
+      summary: POST /api/app-studio/apps/{id}/offline
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-studio/apps/{id}/publish:
+    post:
+      tags:
+      - app-studio
+      summary: POST /api/app-studio/apps/{id}/publish
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-studio/apps/{id}/versions:
+    get:
+      tags:
+      - app-studio
+      summary: GET /api/app-studio/apps/{id}/versions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/app-studio/overview:
+    get:
+      tags:
+      - app-studio
+      summary: GET /api/app-studio/overview
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/app-studio/status:
     get:
       tags:

@@ -100,6 +100,7 @@ services:
       - ../db/v47_sto_obs.sql:/docker-entrypoint-initdb.d/48_v47_sto_obs.sql:ro
       - ../db/v48_mdm.sql:/docker-entrypoint-initdb.d/49_v48_mdm.sql:ro
       - ../db/v49_app_market.sql:/docker-entrypoint-initdb.d/50_v49_app_market.sql:ro
+      - ../db/v50_app_studio.sql:/docker-entrypoint-initdb.d/51_v50_app_studio.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dam -d damplatform"]
       interval: 5s
