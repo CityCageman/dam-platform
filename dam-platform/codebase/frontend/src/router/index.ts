@@ -141,6 +141,7 @@ const routes = [
       // AI 与知识：知识中心独立路由，内部复用 AI 工作台同一套知识库组件
       { path: 'knowledge', component: () => import('@/views/knowledge/KnowledgePage.vue'), meta: moduleMeta('KNO', '知识中心', 'Reading') },
       { path: 'agent', component: () => import('@/views/agent/AgentWorkbench.vue'), meta: moduleMeta('AI', 'AI 工作台', 'MagicStick') },
+      { path: 'agent/prompts', component: () => import('@/views/agent/PromptTemplates.vue'), meta: { title: 'Prompt 模板', icon: 'Document' } },
       // 兼容旧入口：AI 任务中心页面继续保留（不在初始菜单展示）
       { path: 'agent/tasks', component: () => import('@/views/agent/AiTaskCenter.vue'), meta: { ...moduleMeta('AI', 'AI 任务中心', 'Tickets'), hidden: true } },
       { path: 'agent/governance', component: () => import('@/views/agent/AiGovernance.vue'), meta: { title: 'AI 治理', icon: 'CircleCheck' } },
