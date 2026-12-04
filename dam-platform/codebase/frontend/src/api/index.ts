@@ -1118,3 +1118,10 @@ export const devAssetsApi = {
   createGroup(data: any) { return request.post('/dev/resource-groups', data) },
   removeGroup(id: number) { return request.delete(`/dev/resource-groups/${id}`) }
 }
+
+export const schedulerResourceApi = {
+  list() { return request.get('/scheduler/resource-groups') },
+  create(data: any) { return request.post('/scheduler/resource-groups', data) },
+  update(id: number, data: any) { return request.put(`/scheduler/resource-groups/${id}`, data) },
+  remove(id: number) { return request.delete(`/scheduler/resource-groups/${id}`) }
+}

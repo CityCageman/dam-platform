@@ -1230,6 +1230,80 @@ paths:
           application/json:
             schema:
               type: object
+  /api/scheduler/resource-groups:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/resource-groups
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-scheduler
+      summary: POST /api/scheduler/resource-groups
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/scheduler/resource-groups/{id}:
+    delete:
+      tags:
+      - platform-scheduler
+      summary: DELETE /api/scheduler/resource-groups/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - platform-scheduler
+      summary: PUT /api/scheduler/resource-groups/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/scheduler/sla:
     get:
       tags:

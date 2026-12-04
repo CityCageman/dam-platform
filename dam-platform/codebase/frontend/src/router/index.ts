@@ -116,6 +116,7 @@ const routes = [
       { path: 'develop/governance', component: () => import('@/views/dev/DevGovernance.vue'), meta: { title: '开发治理', icon: 'SetUp' } },
       { path: 'scheduler', component: () => import('@/views/scheduler/SchedulerManagement.vue'), meta: moduleMeta('SCH', '调度中心', 'Timer') },
       { path: 'scheduler/operations', component: () => import('@/views/scheduler/SchedulerOperations.vue'), meta: { title: '调度运维', icon: 'Operation' } },
+      { path: 'scheduler/resources', component: () => import('@/views/scheduler/SchedulerResources.vue'), meta: { title: '资源组', icon: 'Cpu' } },
       // 数据治理
       { path: 'lineage', component: () => import('@/views/lineage/Index.vue'), meta: moduleMeta('LIN', '数据血缘', 'Share') },
       { path: 'quality', component: () => import('@/views/quality/Index.vue'), meta: moduleMeta('DQ', '数据质量', 'Histogram') },

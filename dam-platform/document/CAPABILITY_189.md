@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 134 |
+| 部分实现 | 135 |
 | 骨架 | 0 |
-| 缺失 | 10 |
+| 缺失 | 9 |
 
 ## 明细
 
@@ -88,7 +88,7 @@
 | 58 | 数据工程 | SCH-调度中心 | 定时日历 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 59 | 数据工程 | SCH-调度中心 | 补数 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 60 | 数据工程 | SCH-调度中心 | 重跑 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
-| 61 | 数据工程 | SCH-调度中心 | 资源组 | 缺失 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
+| 61 | 数据工程 | SCH-调度中心 | 资源组 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 62 | 数据工程 | SCH-调度中心 | SLA配置 | 部分实现 | DPM | `platform-scheduler` | `/api/scheduler/**` | P2 |
 | 63 | 数据工程 | STO-数据存储与计算 | 存储资源 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |

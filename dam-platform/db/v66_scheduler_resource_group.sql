@@ -1,0 +1,8 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dpm.schedule_resource_group (
+ id BIGSERIAL PRIMARY KEY, code VARCHAR(64) NOT NULL UNIQUE, name VARCHAR(128) NOT NULL,
+ cpu_limit NUMERIC(8,2) DEFAULT 0, memory_gb NUMERIC(8,2) DEFAULT 0,
+ max_concurrent_tasks INT DEFAULT 0, status VARCHAR(16) DEFAULT 'ACTIVE',
+ description VARCHAR(1024), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

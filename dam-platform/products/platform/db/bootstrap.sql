@@ -529,6 +529,42 @@ ALTER SEQUENCE dam_dpm.schedule_calendar_id_seq OWNED BY dam_dpm.schedule_calend
 
 
 --
+-- Name: schedule_resource_group; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.schedule_resource_group (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    cpu_limit numeric(8,2) DEFAULT 0,
+    memory_gb numeric(8,2) DEFAULT 0,
+    max_concurrent_tasks integer DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    description character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: schedule_resource_group_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.schedule_resource_group_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: schedule_resource_group_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.schedule_resource_group_id_seq OWNED BY dam_dpm.schedule_resource_group.id;
+
+
+--
 -- Name: schedule_sla; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -2884,6 +2920,13 @@ ALTER TABLE ONLY dam_dpm.schedule_calendar ALTER COLUMN id SET DEFAULT nextval('
 
 
 --
+-- Name: schedule_resource_group id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_resource_group ALTER COLUMN id SET DEFAULT nextval('dam_dpm.schedule_resource_group_id_seq'::regclass);
+
+
+--
 -- Name: schedule_sla id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -3113,6 +3156,22 @@ ALTER TABLE ONLY dam_dpm.schedule_calendar
 
 ALTER TABLE ONLY dam_dpm.schedule_calendar
     ADD CONSTRAINT schedule_calendar_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: schedule_resource_group schedule_resource_group_code_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_resource_group
+    ADD CONSTRAINT schedule_resource_group_code_key UNIQUE (code);
+
+
+--
+-- Name: schedule_resource_group schedule_resource_group_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.schedule_resource_group
+    ADD CONSTRAINT schedule_resource_group_pkey PRIMARY KEY (id);
 
 
 --
