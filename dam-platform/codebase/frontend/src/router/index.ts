@@ -98,6 +98,7 @@ const routes = [
       { path: 'domains/:domainCode', component: () => import('@/views/portal/DomainHome.vue'), meta: { title: '能力域', icon: 'Grid', hidden: true } },
       // 数据资产模块：资产目录 / 元数据管理 / 资产详情
       { path: 'catalog', component: () => import('@/views/catalog/AssetList.vue'), meta: moduleMeta('DAM', '资产目录', 'FolderOpened') },
+      { path: 'catalog/contracts', component: () => import('@/views/catalog/DataContracts.vue'), meta: { title: '数据契约', icon: 'DocumentChecked' } },
       { path: 'catalog-detail/:id', component: () => import('@/views/catalog/AssetDetail.vue'), meta: moduleMeta('DAM', '资产详情', 'Document') },
       { path: 'metadata', component: () => import('@/views/catalog/MetadataCollection.vue'), meta: moduleMeta('DAM', '元数据管理', 'DataBoard') },
       { path: 'storage', component: () => import('@/views/storage/StorageHome.vue'), meta: { title: '存储与计算', icon: 'Coin' } },

@@ -1342,6 +1342,78 @@ ALTER SEQUENCE dam_dam.collect_task_log_id_seq OWNED BY dam_dam.collect_task_log
 
 
 --
+-- Name: data_contract; Type: TABLE; Schema: dam_dam; Owner: -
+--
+
+CREATE TABLE dam_dam.data_contract (
+    id bigint NOT NULL,
+    contract_code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    asset_id bigint,
+    table_name character varying(128),
+    version integer DEFAULT 1,
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    schema_json text,
+    owner_name character varying(128),
+    description character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    published_at timestamp without time zone
+);
+
+
+--
+-- Name: data_contract_id_seq; Type: SEQUENCE; Schema: dam_dam; Owner: -
+--
+
+CREATE SEQUENCE dam_dam.data_contract_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_contract_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dam; Owner: -
+--
+
+ALTER SEQUENCE dam_dam.data_contract_id_seq OWNED BY dam_dam.data_contract.id;
+
+
+--
+-- Name: data_contract_version; Type: TABLE; Schema: dam_dam; Owner: -
+--
+
+CREATE TABLE dam_dam.data_contract_version (
+    id bigint NOT NULL,
+    contract_id bigint NOT NULL,
+    version integer NOT NULL,
+    schema_json text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: data_contract_version_id_seq; Type: SEQUENCE; Schema: dam_dam; Owner: -
+--
+
+CREATE SEQUENCE dam_dam.data_contract_version_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_contract_version_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dam; Owner: -
+--
+
+ALTER SEQUENCE dam_dam.data_contract_version_id_seq OWNED BY dam_dam.data_contract_version.id;
+
+
+--
 -- Name: metadata_business; Type: TABLE; Schema: dam_dam; Owner: -
 --
 
@@ -6891,6 +6963,20 @@ ALTER TABLE ONLY dam_dam.collect_task_log ALTER COLUMN id SET DEFAULT nextval('d
 
 
 --
+-- Name: data_contract id; Type: DEFAULT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_contract ALTER COLUMN id SET DEFAULT nextval('dam_dam.data_contract_id_seq'::regclass);
+
+
+--
+-- Name: data_contract_version id; Type: DEFAULT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_contract_version ALTER COLUMN id SET DEFAULT nextval('dam_dam.data_contract_version_id_seq'::regclass);
+
+
+--
 -- Name: metadata_business id; Type: DEFAULT; Schema: dam_dam; Owner: -
 --
 
@@ -7313,6 +7399,30 @@ ALTER TABLE ONLY dam_dam.collect_task
 
 ALTER TABLE ONLY dam_dam.collect_task
     ADD CONSTRAINT collect_task_task_code_key UNIQUE (task_code);
+
+
+--
+-- Name: data_contract data_contract_contract_code_key; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_contract
+    ADD CONSTRAINT data_contract_contract_code_key UNIQUE (contract_code);
+
+
+--
+-- Name: data_contract data_contract_pkey; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_contract
+    ADD CONSTRAINT data_contract_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_contract_version data_contract_version_pkey; Type: CONSTRAINT; Schema: dam_dam; Owner: -
+--
+
+ALTER TABLE ONLY dam_dam.data_contract_version
+    ADD CONSTRAINT data_contract_version_pkey PRIMARY KEY (id);
 
 
 --
@@ -7768,6 +7878,13 @@ CREATE INDEX idx_asset_tag_rel_asset_id ON dam_dam.asset_tag_rel USING btree (as
 --
 
 CREATE INDEX idx_asset_usage_log_asset_id ON dam_dam.asset_usage_log USING btree (asset_id);
+
+
+--
+-- Name: idx_contract_asset; Type: INDEX; Schema: dam_dam; Owner: -
+--
+
+CREATE INDEX idx_contract_asset ON dam_dam.data_contract USING btree (asset_id);
 
 
 --

@@ -20,9 +20,9 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 115 |
+| 部分实现 | 116 |
 | 骨架 | 0 |
-| 缺失 | 29 |
+| 缺失 | 28 |
 
 ## 明细
 
@@ -39,7 +39,7 @@
 | 9 | 数据资产与主数据 | DAM-数据资产管理 | 资产详情 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 10 | 数据资产与主数据 | DAM-数据资产管理 | 资产版本 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 11 | 数据资产与主数据 | DAM-数据资产管理 | 收藏与评价 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 12 | 数据资产与主数据 | DAM-数据资产管理 | 数据契约 | 缺失 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
+| 12 | 数据资产与主数据 | DAM-数据资产管理 | 数据契约 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 13 | 数据资产与主数据 | MDM-主数据管理 | 主数据域 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 14 | 数据资产与主数据 | MDM-主数据管理 | 实体模型 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 15 | 数据资产与主数据 | MDM-主数据管理 | 主数据接入 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |

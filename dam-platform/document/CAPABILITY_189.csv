@@ -10,7 +10,7 @@
 9,数据资产与主数据,DAM,数据资产管理,资产详情,已实现,DAM,asset-catalog,/api/catalog/**,P1,/assets/{id},DAM-009
 10,数据资产与主数据,DAM,数据资产管理,资产版本,已实现,DAM,asset-catalog,/api/catalog/**,P1,versions/compare,DAM-010
 11,数据资产与主数据,DAM,数据资产管理,收藏与评价,已实现,DAM,asset-catalog,/api/catalog/**,P1,favorites/ratings,DAM-011
-12,数据资产与主数据,DAM,数据资产管理,数据契约,缺失,DAM,asset-catalog,/api/catalog/**,P1,无契约模型/API,DAM-012
+12,数据资产与主数据,DAM,数据资产管理,数据契约,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有契约定义/版本/发布/归档基础接口，字段级校验和下游约束待补,DAM-012
 13,数据资产与主数据,MDM,主数据管理,主数据域,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发接口，匹配算法与质量闭环待补,MDM-013
 14,数据资产与主数据,MDM,主数据管理,实体模型,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发接口，匹配算法与质量闭环待补,MDM-014
 15,数据资产与主数据,MDM,主数据管理,主数据接入,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发接口，匹配算法与质量闭环待补,MDM-015

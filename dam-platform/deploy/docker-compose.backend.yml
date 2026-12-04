@@ -107,6 +107,7 @@ services:
       - ../db/v54_scheduler_ops.sql:/docker-entrypoint-initdb.d/55_v54_scheduler_ops.sql:ro
       - ../db/v55_integration_core.sql:/docker-entrypoint-initdb.d/56_v55_integration_core.sql:ro
       - ../db/v56_api_governance.sql:/docker-entrypoint-initdb.d/57_v56_api_governance.sql:ro
+      - ../db/v57_data_contract.sql:/docker-entrypoint-initdb.d/58_v57_data_contract.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dam -d damplatform"]
       interval: 5s
