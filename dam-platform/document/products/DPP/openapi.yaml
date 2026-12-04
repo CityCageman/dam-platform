@@ -642,6 +642,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/dev/tasks/{id}/execute-sql:
+    post:
+      tags:
+      - processing-develop
+      summary: POST /api/dev/tasks/{id}/execute-sql
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/dev/tasks/{id}/execute/schema:
     get:
       tags:

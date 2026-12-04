@@ -144,8 +144,22 @@ public class DevTaskExecutionService {
      */
     public DevTaskExecutionResult execute(Long taskId, Map<String, Object> params) {
         DevTask task = requireExecutableSqlTask(taskId);
+        return executeWithSql(task, task.getContent(), params, false);
+    }
+
+    /**
+     * 使用已发布任务的连接配置执行临时 SQL（只读单条查询），用于 SQL 编辑器。
+     */
+    public DevTaskExecutionResult executeAdhoc(Long taskId, String sql, Map<String, Object> params) {
+        DevTask task = requireExecutableSqlTask(taskId);
+        if (sql == null || sql.isBlank()) throw new BusinessException(400, "SQL 不能为空");
+        return executeWithSql(task, sql, params, true);
+    }
+
+    private DevTaskExecutionResult executeWithSql(DevTask task, String sql, Map<String, Object> params, boolean adhoc) {
+        long taskId = task.getId();
         JdbcConfig config = parseConfig(task.getDatasourceConfig());
-        PreparedSql prepared = prepareSql(task.getContent());
+        PreparedSql prepared = prepareSql(sql);
 
         Map<String, Object> parameterValues = params == null ? Map.of() : params;
         validateParameters(prepared.parameterNames(), parameterValues);
@@ -169,8 +183,8 @@ public class DevTaskExecutionService {
             quietRollback(connection);
 
             long elapsedMs = (System.nanoTime() - startedAt) / 1_000_000L;
-            log.info("数据开发 SQL 任务执行成功: taskId={}, rowCount={}, elapsedMs={}, maxRows={}, timeoutSeconds={}",
-                    taskId, rows.size(), elapsedMs, config.maxRows(), config.queryTimeoutSeconds());
+            log.info("数据开发 SQL {}执行成功: taskId={}, rowCount={}, elapsedMs={}, maxRows={}, timeoutSeconds={}",
+                    adhoc ? "临时" : "任务", taskId, rows.size(), elapsedMs, config.maxRows(), config.queryTimeoutSeconds());
             return new DevTaskExecutionResult(toColumnMaps(columns), rows, rows.size(), elapsedMs);
         } catch (SQLException e) {
             throw executionFailure(taskId, e, config);

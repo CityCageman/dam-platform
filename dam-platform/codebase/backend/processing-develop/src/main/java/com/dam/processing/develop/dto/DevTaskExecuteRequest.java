@@ -25,4 +25,6 @@ public class DevTaskExecuteRequest {
      */
     @JsonAlias("parameters")
     private Map<String, Object> params;
+    /** 临时 SQL（execute-sql 使用） */
+    private String sql;
 }

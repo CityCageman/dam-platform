@@ -191,6 +191,16 @@ public class DevTaskController {
      * @param id 任务 ID
      * @return 参数名与列信息
      */
+    @PostMapping("/tasks/{id}/execute-sql")
+    public Result<DevTaskExecutionResult> executeSql(
+            @PathVariable Long id,
+            @RequestBody(required = false) DevTaskExecuteRequest request) {
+        requireLogin();
+        if (request == null || request.getSql() == null) throw new com.dam.platform.common.exception.BusinessException(400, "SQL 不能为空");
+        Map<String, Object> params = request.getParams() == null ? Map.of() : request.getParams();
+        return Result.success(devTaskExecutionService.executeAdhoc(id, request.getSql(), params));
+    }
+
     @GetMapping("/tasks/{id}/execute/schema")
     public Result<DevTaskSchemaResult> executeSchema(@PathVariable Long id) {
         requireLogin();
