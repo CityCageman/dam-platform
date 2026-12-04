@@ -34,6 +34,48 @@ public class StandardVersionController {
         return Result.success(Map.of("id", id, "version", next));
     }
 
+    @GetMapping("/{standardId}/versions/{versionId}/diff/{otherVersionId}")
+    public Result<Map<String, Object>> diff(@PathVariable long standardId,
+                                            @PathVariable long versionId,
+                                            @PathVariable long otherVersionId) {
+        String a = snapshot(standardId, versionId);
+        String b = snapshot(standardId, otherVersionId);
+        Map<String, Map<String, Object>> left = index(a);
+        Map<String, Map<String, Object>> right = index(b);
+        List<Map<String, Object>> added = new ArrayList<>();
+        List<Map<String, Object>> removed = new ArrayList<>();
+        List<Map<String, Object>> changed = new ArrayList<>();
+        for (String key : right.keySet()) {
+            if (!left.containsKey(key)) added.add(right.get(key));
+            else if (!left.get(key).equals(right.get(key))) {
+                changed.add(Map.of("key", key, "before", left.get(key), "after", right.get(key)));
+            }
+        }
+        for (String key : left.keySet()) if (!right.containsKey(key)) removed.add(left.get(key));
+        return Result.success(Map.of("added", added, "removed", removed, "changed", changed));
+    }
+
+    private String snapshot(long standardId, long versionId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT snapshot_json FROM dam_dgp.standard_version WHERE id=? AND standard_id=?", versionId, standardId);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "版本不存在");
+        return rows.get(0).get("snapshot_json") == null ? "[]" : String.valueOf(rows.get(0).get("snapshot_json"));
+    }
+
+    private Map<String, Map<String, Object>> index(String json) {
+        try {
+            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            List<Map<String, Object>> rows = mapper.readValue(json, new com.fasterxml.jackson.core.type.TypeReference<>() {});
+            Map<String, Map<String, Object>> result = new java.util.LinkedHashMap<>();
+            for (Map<String, Object> row : rows) {
+                String key = row.get("id") == null ? String.valueOf(row.get("code_value")) : String.valueOf(row.get("id"));
+                result.put(key, row);
+            }
+            return result;
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "版本快照不是合法 JSON");
+        }
+    }
+
     @PostMapping("/{standardId}/versions/{versionId}/publish")
     public Result<Void> publish(@PathVariable long standardId, @PathVariable long versionId) {
         jdbc.update("UPDATE dam_dgp.standard_version SET status='PUBLISHED',published_at=CURRENT_TIMESTAMP WHERE id=? AND standard_id=?", versionId, standardId);
