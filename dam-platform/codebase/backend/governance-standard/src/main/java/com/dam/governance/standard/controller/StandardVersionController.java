@@ -128,6 +128,11 @@ public class StandardVersionController {
 
     @PostMapping("/{standardId}/versions/{versionId}/publish")
     public Result<Void> publish(@PathVariable long standardId, @PathVariable long versionId) {
+        List<Map<String, Object>> approvals = jdbc.queryForList(
+                "SELECT status FROM dam_dgp.standard_approval WHERE version_id=?", versionId);
+        if (approvals.isEmpty() || !"APPROVED".equals(String.valueOf(approvals.get(0).get("status")))) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "标准版本未审批通过，不能发布");
+        }
         jdbc.update("UPDATE dam_dgp.standard_version SET status='PUBLISHED',published_at=CURRENT_TIMESTAMP WHERE id=? AND standard_id=?", versionId, standardId);
         return Result.success();
     }
