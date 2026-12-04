@@ -2191,6 +2191,42 @@ ALTER SEQUENCE dam_dgp.standard_mapping_id_seq OWNED BY dam_dgp.standard_mapping
 
 
 --
+-- Name: standard_naming_rule; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.standard_naming_rule (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    target_type character varying(32),
+    pattern character varying(512),
+    example character varying(255),
+    description character varying(1024),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: standard_naming_rule_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.standard_naming_rule_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: standard_naming_rule_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.standard_naming_rule_id_seq OWNED BY dam_dgp.standard_naming_rule.id;
+
+
+--
 -- Name: sched_job; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -4640,6 +4676,13 @@ ALTER TABLE ONLY dam_dgp.standard_mapping ALTER COLUMN id SET DEFAULT nextval('d
 
 
 --
+-- Name: standard_naming_rule id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_naming_rule ALTER COLUMN id SET DEFAULT nextval('dam_dgp.standard_naming_rule_id_seq'::regclass);
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -4892,6 +4935,22 @@ ALTER TABLE ONLY dam_dgp.standard_deviation_report
 
 ALTER TABLE ONLY dam_dgp.standard_mapping
     ADD CONSTRAINT standard_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: standard_naming_rule standard_naming_rule_code_key; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_naming_rule
+    ADD CONSTRAINT standard_naming_rule_code_key UNIQUE (code);
+
+
+--
+-- Name: standard_naming_rule standard_naming_rule_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.standard_naming_rule
+    ADD CONSTRAINT standard_naming_rule_pkey PRIMARY KEY (id);
 
 
 --

@@ -6,6 +6,7 @@
         <p class="page-desc">维护主题域模型与字段映射，支持模型发布、DDL 预览和资产合规对比。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/models/governance')">模型治理</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button @click="triggerImport"><el-icon><Upload /></el-icon>导入模型</el-button>
         <input ref="importInput" type="file" accept=".json,application/json" style="display: none;" @change="onImportFile" />
@@ -293,9 +294,12 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { modelApi, catalogApi } from '@/api'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Refresh, Search, Upload } from '@element-plus/icons-vue'
+
+const router = useRouter()
 
 const TYPE_OPTIONS = ['VARCHAR(100)', 'VARCHAR(200)', 'VARCHAR(500)', 'CHAR(10)', 'INT', 'BIGINT', 'DECIMAL(18,2)', 'FLOAT', 'DATE', 'DATETIME', 'TIMESTAMP', 'TEXT', 'BOOLEAN']
 
