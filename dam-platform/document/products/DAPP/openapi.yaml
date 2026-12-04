@@ -24,6 +24,214 @@ components:
 security:
 - token: []
 paths:
+  /api/app-market/metering:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/metering
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/metering
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/overview:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/overview
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/app-market/products:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/products
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/products
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/products/{id}:
+    delete:
+      tags:
+      - app-market
+      summary: DELETE /api/app-market/products/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - app-market
+      summary: PUT /api/app-market/products/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/products/{id}/offline:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/products/{id}/offline
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/products/{id}/publish:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/products/{id}/publish
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/ratings:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/ratings
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/ratings
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/app-market/status:
     get:
       tags:
@@ -40,6 +248,87 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/app-market/subscriptions:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/subscriptions
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/subscriptions/{id}/approve:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/subscriptions/{id}/approve
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/app-market/subscriptions/{id}/reject:
+    post:
+      tags:
+      - app-market
+      summary: POST /api/app-market/subscriptions/{id}/reject
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/app-studio/status:
     get:
       tags:

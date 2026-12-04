@@ -20,8 +20,8 @@
 | 状态 | 数量 |
 |---|---:|
 | 已实现 | 45 |
-| 部分实现 | 93 |
-| 骨架 | 8 |
+| 部分实现 | 101 |
+| 骨架 | 0 |
 | 缺失 | 43 |
 
 ## 明细
@@ -154,14 +154,14 @@
 | 124 | 数据服务与市场 | DS-数据服务 | 鉴权 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 缺失 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 127 | 数据服务与市场 | MKT-数据市场 | 数据产品 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 128 | 数据服务与市场 | MKT-数据市场 | 产品上架 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 129 | 数据服务与市场 | MKT-数据市场 | 产品目录 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 130 | 数据服务与市场 | MKT-数据市场 | 订阅 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 131 | 数据服务与市场 | MKT-数据市场 | 审批 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 132 | 数据服务与市场 | MKT-数据市场 | 计量 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 133 | 数据服务与市场 | MKT-数据市场 | 计费 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 134 | 数据服务与市场 | MKT-数据市场 | 评价 | 骨架 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 127 | 数据服务与市场 | MKT-数据市场 | 数据产品 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 128 | 数据服务与市场 | MKT-数据市场 | 产品上架 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 129 | 数据服务与市场 | MKT-数据市场 | 产品目录 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 130 | 数据服务与市场 | MKT-数据市场 | 订阅 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 131 | 数据服务与市场 | MKT-数据市场 | 审批 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 132 | 数据服务与市场 | MKT-数据市场 | 计量 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 133 | 数据服务与市场 | MKT-数据市场 | 计费 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 134 | 数据服务与市场 | MKT-数据市场 | 评价 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 135 | AI与知识 | KNO-知识中心 | 知识分类 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 136 | AI与知识 | KNO-知识中心 | 业务术语 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 137 | AI与知识 | KNO-知识中心 | 指标解释 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |

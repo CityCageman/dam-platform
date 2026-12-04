@@ -99,6 +99,7 @@ services:
       - ../db/v46_token_revocation.sql:/docker-entrypoint-initdb.d/47_v46_token_revocation.sql:ro
       - ../db/v47_sto_obs.sql:/docker-entrypoint-initdb.d/48_v47_sto_obs.sql:ro
       - ../db/v48_mdm.sql:/docker-entrypoint-initdb.d/49_v48_mdm.sql:ro
+      - ../db/v49_app_market.sql:/docker-entrypoint-initdb.d/50_v49_app_market.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dam -d damplatform"]
       interval: 5s

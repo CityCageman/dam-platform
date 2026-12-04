@@ -30,6 +30,13 @@ CREATE SCHEMA dam_dapp;
 CREATE SCHEMA dam_dpm;
 
 
+--
+-- Name: dam_mkt; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA dam_mkt;
+
+
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -1304,10 +1311,7 @@ CREATE TABLE dam_dpm.sys_role (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone,
-    data_scope character varying(16) DEFAULT 'SELF'::character varying NOT NULL,
-    default_cockpit character varying(32) DEFAULT 'business'::character varying NOT NULL,
-    CONSTRAINT ck_sys_role_data_scope CHECK (((data_scope)::text = ANY ((ARRAY['ALL'::character varying, 'DEPARTMENT'::character varying, 'SELF'::character varying])::text[])))
+    deleted_at timestamp without time zone
 );
 
 
@@ -1379,20 +1383,6 @@ COMMENT ON COLUMN dam_dpm.sys_role.updated_by IS '更新人';
 --
 
 COMMENT ON COLUMN dam_dpm.sys_role.deleted_at IS '删除时间';
-
-
---
--- Name: COLUMN sys_role.data_scope; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.data_scope IS '数据范围：ALL-全部，DEPARTMENT-本部门，SELF-仅本人';
-
-
---
--- Name: COLUMN sys_role.default_cockpit; Type: COMMENT; Schema: dam_dpm; Owner: -
---
-
-COMMENT ON COLUMN dam_dpm.sys_role.default_cockpit IS '默认驾驶舱编码：super/executive/department/ops/developer/governance/business/security';
 
 
 --
@@ -1652,17 +1642,6 @@ CREATE SEQUENCE dam_dpm.sys_role_subject_domain_id_seq
 --
 
 ALTER SEQUENCE dam_dpm.sys_role_subject_domain_id_seq OWNED BY dam_dpm.sys_role_subject_domain.id;
-
-
---
--- Name: sys_token_revocation; Type: TABLE; Schema: dam_dpm; Owner: -
---
-
-CREATE TABLE dam_dpm.sys_token_revocation (
-    token_hash character varying(64) NOT NULL,
-    expires_at timestamp without time zone NOT NULL,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
 
 
 --
@@ -2393,6 +2372,145 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: mkt_metering; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_metering (
+    id bigint NOT NULL,
+    product_id bigint NOT NULL,
+    subscription_id bigint,
+    usage_count bigint DEFAULT 0,
+    amount numeric(18,2) DEFAULT 0,
+    period character varying(32),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_metering_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_metering_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_metering_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_metering_id_seq OWNED BY dam_mkt.mkt_metering.id;
+
+
+--
+-- Name: mkt_product; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_product (
+    id bigint NOT NULL,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(1024),
+    category character varying(64),
+    owner_name character varying(128),
+    status character varying(16) DEFAULT 'DRAFT'::character varying,
+    price numeric(18,2) DEFAULT 0,
+    billing_unit character varying(32),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    published_at timestamp without time zone
+);
+
+
+--
+-- Name: mkt_product_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_product_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_product_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_product_id_seq OWNED BY dam_mkt.mkt_product.id;
+
+
+--
+-- Name: mkt_rating; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_rating (
+    id bigint NOT NULL,
+    product_id bigint NOT NULL,
+    user_name character varying(128),
+    score integer DEFAULT 5,
+    comment character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_rating_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_rating_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_rating_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_rating_id_seq OWNED BY dam_mkt.mkt_rating.id;
+
+
+--
+-- Name: mkt_subscription; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_subscription (
+    id bigint NOT NULL,
+    product_id bigint NOT NULL,
+    subscriber character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    approved_at timestamp without time zone,
+    remark character varying(512)
+);
+
+
+--
+-- Name: mkt_subscription_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_subscription_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_subscription_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_subscription_id_seq OWNED BY dam_mkt.mkt_subscription.id;
+
+
+--
 -- Name: sched_job id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -2512,6 +2630,34 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: mkt_metering id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_metering ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_metering_id_seq'::regclass);
+
+
+--
+-- Name: mkt_product id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_product ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_product_id_seq'::regclass);
+
+
+--
+-- Name: mkt_rating id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_rating ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_rating_id_seq'::regclass);
+
+
+--
+-- Name: mkt_subscription id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_subscription ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_subscription_id_seq'::regclass);
+
+
+--
 -- Name: sched_job_log sched_job_log_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2608,14 +2754,6 @@ ALTER TABLE ONLY dam_dpm.sys_role_subject_domain
 
 
 --
--- Name: sys_token_revocation sys_token_revocation_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
---
-
-ALTER TABLE ONLY dam_dpm.sys_token_revocation
-    ADD CONSTRAINT sys_token_revocation_pkey PRIMARY KEY (token_hash);
-
-
---
 -- Name: sys_user sys_user_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
 --
 
@@ -2661,6 +2799,46 @@ ALTER TABLE ONLY dam_dpm.ticket_order
 
 ALTER TABLE ONLY dam_dpm.sched_job
     ADD CONSTRAINT uq_sched_job_job_code UNIQUE (job_code);
+
+
+--
+-- Name: mkt_metering mkt_metering_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_metering
+    ADD CONSTRAINT mkt_metering_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_product mkt_product_code_key; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_product
+    ADD CONSTRAINT mkt_product_code_key UNIQUE (code);
+
+
+--
+-- Name: mkt_product mkt_product_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_product
+    ADD CONSTRAINT mkt_product_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_rating mkt_rating_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_rating
+    ADD CONSTRAINT mkt_rating_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_subscription mkt_subscription_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_subscription
+    ADD CONSTRAINT mkt_subscription_pkey PRIMARY KEY (id);
 
 
 --
@@ -2720,17 +2898,24 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 
 
 --
--- Name: idx_token_revocation_expires; Type: INDEX; Schema: dam_dpm; Owner: -
---
-
-CREATE INDEX idx_token_revocation_expires ON dam_dpm.sys_token_revocation USING btree (expires_at);
-
-
---
 -- Name: uk_role_subject_domain; Type: INDEX; Schema: dam_dpm; Owner: -
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_mkt_product_status; Type: INDEX; Schema: dam_mkt; Owner: -
+--
+
+CREATE INDEX idx_mkt_product_status ON dam_mkt.mkt_product USING btree (status);
+
+
+--
+-- Name: idx_mkt_sub_product; Type: INDEX; Schema: dam_mkt; Owner: -
+--
+
+CREATE INDEX idx_mkt_sub_product ON dam_mkt.mkt_subscription USING btree (product_id);
 
 
 --

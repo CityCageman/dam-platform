@@ -983,3 +983,14 @@ export const mdmApi = {
   distributions() { return request.get('/mdm/distributions') },
   merge(data: any) { return request.post('/mdm/golden-records/merge', data) }
 }
+
+export const marketApi = {
+  overview() { return request.get('/app-market/overview') },
+  products(status?: string) { return request.get('/app-market/products', { params: { status } }) },
+  subscriptions(productId?: number) { return request.get('/app-market/subscriptions', { params: { productId } }) },
+  metering() { return request.get('/app-market/metering') },
+  ratings(productId?: number) { return request.get('/app-market/ratings', { params: { productId } }) },
+  approve(id: number) { return request.post(`/app-market/subscriptions/${id}/approve`) },
+  reject(id: number) { return request.post(`/app-market/subscriptions/${id}/reject`, {}) },
+  publish(id: number) { return request.post(`/app-market/products/${id}/publish`) }
+}
