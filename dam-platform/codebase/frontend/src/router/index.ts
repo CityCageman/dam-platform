@@ -152,6 +152,7 @@ const routes = [
         component: () => import('@/views/system/SystemConfig.vue'),
         meta: { title: '系统配置', icon: 'Setting', roles: SYSTEM_CONFIG_ROLES }
       },
+      { path: 'system-config/governance', component: () => import('@/views/system/SystemGovernance.vue'), meta: { title: '系统治理', icon: 'SetUp' } },
       {
         path: 'system-config/SYS',
         component: () => import('@/views/system/SystemConfig.vue'),

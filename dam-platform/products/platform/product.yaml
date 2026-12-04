@@ -19,6 +19,7 @@ routes:
 - /api/scheduler/**
 - /api/operations/**
 - /api/observability/**
+- /api/system/**
 frontend:
   remote: platform-ui
   entry: /products/platform/remoteEntry.js

@@ -1,0 +1,49 @@
+package com.dam.platform.system.controller;
+
+import com.dam.platform.common.vo.Result;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
+
+@RestController
+@RequestMapping("/api/system")
+public class SystemGovernanceController {
+
+    private final JdbcTemplate jdbc;
+
+    public SystemGovernanceController(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @GetMapping("/tenants")
+    public Result<List<Map<String, Object>>> tenants() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_tenant ORDER BY id DESC"));
+    }
+
+    @PostMapping("/tenants")
+    public Result<Void> createTenant(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dpm.sys_tenant(code,name,contact_name,contact_phone,status) VALUES(?,?,?,?,?)",
+                b.get("code"), b.get("name"), b.get("contactName"), b.get("contactPhone"), b.getOrDefault("status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @GetMapping("/notifications")
+    public Result<List<Map<String, Object>>> notifications(@RequestParam(required = false) String status) {
+        if (status == null || status.isBlank()) return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification ORDER BY id DESC LIMIT 500"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification WHERE status=? ORDER BY id DESC LIMIT 500", status));
+    }
+
+    @PostMapping("/notifications")
+    public Result<Void> createNotification(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status,target_user) VALUES(?,?,?,?,?)",
+                b.get("title"), b.get("content"), b.getOrDefault("level", "INFO"), b.getOrDefault("status", "UNREAD"), b.get("targetUser"));
+        return Result.success();
+    }
+
+    @PostMapping("/notifications/{id}/read")
+    public Result<Void> read(@PathVariable long id) {
+        jdbc.update("UPDATE dam_dpm.sys_notification SET status='READ',read_at=CURRENT_TIMESTAMP WHERE id=?", id);
+        return Result.success();
+    }
+}

@@ -175,12 +175,12 @@
 174,平台与运维,OPS,运维中心,成本,部分实现,DPM,platform-operations,/api/operations/**,P2,已有基础记录/查询接口，告警通知、值班排班和成本分摊待补,OPS-174
 175,平台与运维,SYS,系统管理,用户,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-175
 176,平台与运维,SYS,系统管理,角色,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-176
-177,平台与运维,SYS,系统管理,租户,缺失,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,无租户,SYS-177
+177,平台与运维,SYS,系统管理,租户,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有租户配置接口，数据隔离和租户上下文待补,SYS-177
 178,平台与运维,SYS,系统管理,组织,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,部门字段,SYS-178
 179,平台与运维,SYS,系统管理,菜单,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-system,SYS-179
 180,平台与运维,SYS,系统管理,字典,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,dict,SYS-180
 181,平台与运维,SYS,系统管理,参数,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,配置,SYS-181
-182,平台与运维,SYS,系统管理,通知,缺失,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,无通知,SYS-182
+182,平台与运维,SYS,系统管理,通知,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有通知记录/已读接口，推送渠道待补,SYS-182
 183,平台与运维,SYS,系统管理,审计,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,安全审计，非系统审计,SYS-183
 184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，采集/执行能力待补,OBS-184
 185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有基础 CRUD/查询接口和页面，采集/执行能力待补,OBS-185

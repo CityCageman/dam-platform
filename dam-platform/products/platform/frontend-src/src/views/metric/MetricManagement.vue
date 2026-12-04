@@ -6,6 +6,7 @@
         <p class="page-desc">维护指标定义与计算公式，区分手工填报和系统计算。</p>
       </div>
       <div class="head-actions">
+        <el-button @click="router.push('/metrics/semantics')">指标语义</el-button>
         <el-button @click="loadAll"><el-icon><Refresh /></el-icon>刷新</el-button>
         <el-button type="primary" @click="openCreate"><el-icon><Plus /></el-icon>新建指标</el-button>
       </div>

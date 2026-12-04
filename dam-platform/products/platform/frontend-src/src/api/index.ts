@@ -1125,3 +1125,20 @@ export const schedulerResourceApi = {
   update(id: number, data: any) { return request.put(`/scheduler/resource-groups/${id}`, data) },
   remove(id: number) { return request.delete(`/scheduler/resource-groups/${id}`) }
 }
+
+export const metricSemanticApi = {
+  grains() { return request.get('/metrics/time-grains') },
+  createGrain(data: any) { return request.post('/metrics/time-grains', data) },
+  removeGrain(id: number) { return request.delete(`/metrics/time-grains/${id}`) },
+  models() { return request.get('/metrics/semantic-models') },
+  createModel(data: any) { return request.post('/metrics/semantic-models', data) },
+  removeModel(id: number) { return request.delete(`/metrics/semantic-models/${id}`) }
+}
+
+export const systemGovernanceApi = {
+  tenants() { return request.get('/system/tenants') },
+  createTenant(data: any) { return request.post('/system/tenants', data) },
+  notifications(status?: string) { return request.get('/system/notifications', { params: { status } }) },
+  createNotification(data: any) { return request.post('/system/notifications', data) },
+  readNotification(id: number) { return request.post(`/system/notifications/${id}/read`) }
+}

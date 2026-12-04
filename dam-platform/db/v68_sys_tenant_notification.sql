@@ -1,0 +1,13 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dpm.sys_tenant (
+ id BIGSERIAL PRIMARY KEY, code VARCHAR(64) NOT NULL UNIQUE, name VARCHAR(128) NOT NULL,
+ contact_name VARCHAR(128), contact_phone VARCHAR(64), status VARCHAR(16) DEFAULT 'ACTIVE',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS dam_dpm.sys_notification (
+ id BIGSERIAL PRIMARY KEY, title VARCHAR(255) NOT NULL, content TEXT, level VARCHAR(16) DEFAULT 'INFO',
+ status VARCHAR(16) DEFAULT 'UNREAD', target_user VARCHAR(128), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ read_at TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_notification_status ON dam_dpm.sys_notification(status);
+COMMIT;
