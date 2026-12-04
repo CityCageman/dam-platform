@@ -37,6 +37,27 @@ public class LakehouseController {
         return Result.success();
     }
 
+    @GetMapping("/tables/{id}/partitions")
+    public Result<List<Map<String, Object>>> partitions(@PathVariable long id) throws Exception {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "湖仓表不存在");
+        String location = rows.get(0).get("location") == null ? null : String.valueOf(rows.get(0).get("location"));
+        if (location == null || location.isBlank()) return Result.success(List.of());
+        java.nio.file.Path path = java.nio.file.Path.of(location);
+        if (!java.nio.file.Files.isDirectory(path)) return Result.success(List.of());
+        List<Map<String, Object>> partitions = new ArrayList<>();
+        try (java.util.stream.Stream<java.nio.file.Path> stream = java.nio.file.Files.list(path)) {
+            stream.filter(java.nio.file.Files::isDirectory).forEach(dir -> {
+                String name = dir.getFileName().toString();
+                if (name.contains("=")) {
+                    String[] kv = name.split("=", 2);
+                    partitions.add(Map.of("name", name, "key", kv[0], "value", kv[1]));
+                }
+            });
+        }
+        return Result.success(partitions);
+    }
+
     @PostMapping("/tables/{id}/scan")
     public Result<Map<String, Object>> scan(@PathVariable long id) throws Exception {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);
