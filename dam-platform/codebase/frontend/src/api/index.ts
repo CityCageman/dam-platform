@@ -971,7 +971,8 @@ export const observabilityApi = {
   traces(limit = 100) { return request.get('/observability/traces', { params: { limit } }) },
   metrics(limit = 200) { return request.get('/observability/metrics', { params: { limit } }) },
   alerts() { return request.get('/observability/alerts') },
-  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) }
+  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) },
+  collect() { return request.post('/observability/collect/run') }
 }
 
 export const mdmApi = {

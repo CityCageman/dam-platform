@@ -20,3 +20,8 @@ spring:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+
+dam:
+  observability:
+    targets: ${DAM_OBSERVABILITY_TARGETS:}
+    interval-ms: ${DAM_OBSERVABILITY_INTERVAL_MS:60000}

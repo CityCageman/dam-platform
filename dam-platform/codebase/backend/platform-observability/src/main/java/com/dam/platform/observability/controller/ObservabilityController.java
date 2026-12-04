@@ -12,9 +12,12 @@ import java.util.*;
 public class ObservabilityController {
 
     private final JdbcTemplate jdbc;
+    private final com.dam.platform.observability.service.ObservabilityCollector collector;
 
-    public ObservabilityController(JdbcTemplate jdbc) {
+    public ObservabilityController(JdbcTemplate jdbc,
+                                   com.dam.platform.observability.service.ObservabilityCollector collector) {
         this.jdbc = jdbc;
+        this.collector = collector;
     }
 
     @GetMapping("/status")
@@ -34,6 +37,11 @@ public class ObservabilityController {
         data.put("serviceDown", jdbc.queryForObject("SELECT COUNT(*) FROM dam_obs.obs_service WHERE status='DOWN'", Long.class));
         data.put("avgLatencyMs", jdbc.queryForObject("SELECT COALESCE(AVG(latency_ms),0) FROM dam_obs.obs_service", BigDecimal.class));
         return Result.success(data);
+    }
+
+    @PostMapping("/collect/run")
+    public Result<Map<String, Object>> collect() {
+        return Result.success(Map.of("collected", collector.run()));
     }
 
     @GetMapping("/services")

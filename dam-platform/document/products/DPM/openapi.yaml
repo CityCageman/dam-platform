@@ -99,6 +99,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/observability/collect/run:
+    post:
+      tags:
+      - platform-observability
+      summary: POST /api/observability/collect/run
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/observability/logs:
     get:
       tags:
