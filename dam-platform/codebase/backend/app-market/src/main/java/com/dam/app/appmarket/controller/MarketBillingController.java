@@ -38,6 +38,24 @@ public class MarketBillingController {
         return Result.success(Map.of("period", period, "bills", inserted, "totalAmount", total));
     }
 
+    @GetMapping("/invoices")
+    public Result<List<Map<String, Object>>> invoices() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_invoice ORDER BY id DESC LIMIT 500"));
+    }
+
+    @PostMapping("/bills/{id}/invoice")
+    public Result<Map<String, Object>> invoice(@PathVariable long id) {
+        List<Map<String, Object>> bills = jdbc.queryForList("SELECT * FROM dam_mkt.mkt_bill WHERE id=?", id);
+        if (bills.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "账单不存在");
+        String invoiceNo = "INV-" + id + "-" + System.currentTimeMillis();
+        jdbc.update("""
+                INSERT INTO dam_mkt.mkt_invoice(bill_id,invoice_no,amount,status)
+                VALUES(?,?,?, 'ISSUED')
+                ON CONFLICT (bill_id) DO NOTHING
+                """, id, invoiceNo, bills.get(0).get("amount"));
+        return Result.success(Map.of("billId", id, "invoiceNo", invoiceNo));
+    }
+
     @PostMapping("/bills/{id}/pay")
     public Result<Void> pay(@PathVariable long id) {
         jdbc.update("UPDATE dam_mkt.mkt_bill SET status='PAID' WHERE id=?", id);

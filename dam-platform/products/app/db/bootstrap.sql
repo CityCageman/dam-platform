@@ -2477,6 +2477,39 @@ ALTER SEQUENCE dam_mkt.mkt_bill_id_seq OWNED BY dam_mkt.mkt_bill.id;
 
 
 --
+-- Name: mkt_invoice; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_invoice (
+    id bigint NOT NULL,
+    bill_id bigint NOT NULL,
+    invoice_no character varying(64) NOT NULL,
+    amount numeric(18,2) DEFAULT 0,
+    status character varying(16) DEFAULT 'ISSUED'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_invoice_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_invoice_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_invoice_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_invoice_id_seq OWNED BY dam_mkt.mkt_invoice.id;
+
+
+--
 -- Name: mkt_metering; Type: TABLE; Schema: dam_mkt; Owner: -
 --
 
@@ -2756,6 +2789,13 @@ ALTER TABLE ONLY dam_mkt.mkt_bill ALTER COLUMN id SET DEFAULT nextval('dam_mkt.m
 
 
 --
+-- Name: mkt_invoice id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_invoice ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_invoice_id_seq'::regclass);
+
+
+--
 -- Name: mkt_metering id; Type: DEFAULT; Schema: dam_mkt; Owner: -
 --
 
@@ -2957,6 +2997,30 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 ALTER TABLE ONLY dam_mkt.mkt_bill
     ADD CONSTRAINT mkt_bill_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_invoice mkt_invoice_bill_id_key; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_invoice
+    ADD CONSTRAINT mkt_invoice_bill_id_key UNIQUE (bill_id);
+
+
+--
+-- Name: mkt_invoice mkt_invoice_invoice_no_key; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_invoice
+    ADD CONSTRAINT mkt_invoice_invoice_no_key UNIQUE (invoice_no);
+
+
+--
+-- Name: mkt_invoice mkt_invoice_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_invoice
+    ADD CONSTRAINT mkt_invoice_pkey PRIMARY KEY (id);
 
 
 --

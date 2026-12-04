@@ -131,7 +131,7 @@
 130,数据服务与市场,MKT,数据市场,订阅,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-130
 131,数据服务与市场,MKT,数据市场,审批,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-131
 132,数据服务与市场,MKT,数据市场,计量,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-132
-133,数据服务与市场,MKT,数据市场,计费,部分实现,DAPP,app-market,/api/app-market/**,P1,已有计量汇总/账单生成/支付状态接口，支付渠道和发票待补,MKT-133
+133,数据服务与市场,MKT,数据市场,计费,部分实现,DAPP,app-market,/api/app-market/**,P1,已有计量汇总/账单生成/支付状态/发票记录，支付渠道和对账待补,MKT-133
 134,数据服务与市场,MKT,数据市场,评价,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-134
 135,AI与知识,KNO,知识中心,知识分类,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-135
 136,AI与知识,KNO,知识中心,业务术语,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-136

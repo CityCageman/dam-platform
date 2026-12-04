@@ -954,6 +954,7 @@ export const storageApi = {
   overview() { return request.get('/storage/overview') },
   resources() { return request.get('/storage/resources') },
   createResource(data: any) { return request.post('/storage/resources', data) },
+  scanResource(id: number) { return request.post(`/storage/resources/${id}/scan`) },
   compute() { return request.get('/storage/compute') },
   tables() { return request.get('/storage/tables') },
   createTable(data: any) { return request.post('/storage/tables', data) },
@@ -970,7 +971,12 @@ export const observabilityApi = {
   traces(limit = 100) { return request.get('/observability/traces', { params: { limit } }) },
   metrics(limit = 200) { return request.get('/observability/metrics', { params: { limit } }) },
   alerts() { return request.get('/observability/alerts') },
-  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) }
+  resolveAlert(id: number) { return request.put(`/observability/alerts/${id}/resolve`) },
+  collect() { return request.post('/observability/collect/run') },
+  alertRules() { return request.get('/observability/alert-rules') },
+  createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
+  evaluateAlerts() { return request.post('/observability/alerts/evaluate') },
+  collectLogs() { return request.post('/observability/logs/collect/run') }
 }
 
 export const mdmApi = {
@@ -1010,7 +1016,8 @@ export const qualityClosureApi = {
   createAlert(data: any) { return request.post('/quality/alerts', data) },
   resolveAlert(id: number) { return request.post(`/quality/alerts/${id}/resolve`) },
   createIssue(data: any) { return request.post('/quality/issues', data) },
-  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) }
+  closeIssue(id: number) { return request.post(`/quality/issues/${id}/close`) },
+  exportReport() { return request.get('/quality/closure-report/export', { responseType: 'blob' }) }
 }
 
 export const metricGovernanceApi = {
@@ -1062,7 +1069,9 @@ export const reportDeliveryApi = {
   allSubscriptions() { return request.get('/catalog/reports/subscriptions') },
   subscribe(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/subscriptions`, data) },
   updateStatus(id: number, status: string) { return request.post(`/catalog/reports/subscriptions/${id}/status`, { status }) },
-  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` }
+  exportUrl(reportId: number) { return `/api/catalog/reports/${reportId}/export` },
+  runSubscriptions() { return request.post('/catalog/reports/subscriptions/run') },
+  deliveryLogs(subscriptionId?: number) { return request.get('/catalog/reports/delivery-logs', { params: { subscriptionId } }) }
 }
 
 export const aiGovernanceApi = {
@@ -1166,5 +1175,20 @@ export const dataMapApi = {
 export const marketBillingApi = {
   bills(period?: string) { return request.get('/app-market/bills', { params: { period } }) },
   generate(period: string) { return request.post('/app-market/bills/generate', { period }) },
-  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) }
+  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) },
+  invoice(id: number) { return request.post(`/app-market/bills/${id}/invoice`) },
+  invoices() { return request.get('/app-market/invoices') }
+}
+
+export const dataPolicyApi = {
+  list() { return request.get('/security/data-policies') },
+  create(data: any) { return request.post('/security/data-policies', data) },
+  update(id: number, data: any) { return request.put(`/security/data-policies/${id}`, data) },
+  remove(id: number) { return request.delete(`/security/data-policies/${id}`) }
+}
+
+export const standardVersionApi = {
+  versions(standardId: number) { return request.get(`/standard/${standardId}/versions`) },
+  snapshot(standardId: number) { return request.post(`/standard/${standardId}/versions`) },
+  publish(standardId: number, versionId: number) { return request.post(`/standard/${standardId}/versions/${versionId}/publish`) }
 }

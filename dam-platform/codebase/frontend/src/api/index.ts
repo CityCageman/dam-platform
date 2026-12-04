@@ -1175,7 +1175,9 @@ export const dataMapApi = {
 export const marketBillingApi = {
   bills(period?: string) { return request.get('/app-market/bills', { params: { period } }) },
   generate(period: string) { return request.post('/app-market/bills/generate', { period }) },
-  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) }
+  pay(id: number) { return request.post(`/app-market/bills/${id}/pay`) },
+  invoice(id: number) { return request.post(`/app-market/bills/${id}/invoice`) },
+  invoices() { return request.get('/app-market/invoices') }
 }
 
 export const dataPolicyApi = {
