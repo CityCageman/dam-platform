@@ -3,6 +3,7 @@ package com.dam.service.api;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * 数据服务（数据 API 管理）启动类
@@ -15,6 +16,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * @author DAM Platform
  */
+@EnableScheduling
 @SpringBootApplication(scanBasePackages = {"com.dam.service.api", "com.dam.platform.common"})
 @MapperScan("com.dam.service.api.repository")
 public class ServiceApiApplication {

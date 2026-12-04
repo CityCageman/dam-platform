@@ -118,13 +118,13 @@
 117,指标与分析,RPT,报表分析,报表血缘,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有血缘登记/查询接口，SQL 自动解析待补,RPT-117
 118,数据服务与市场,DS,数据服务,数据API定义,已实现,DSP,service-api,/api/data-service/**,P2,apis,DS-118
 119,数据服务与市场,DS,数据服务,API发布,已实现,DSP,service-api,/api/data-service/**,P2,publish/offline,DS-119
-120,数据服务与市场,DS,数据服务,API版本,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额运行时扣减/SDK元数据，完整SDK与配额重置待补,DS-120
+120,数据服务与市场,DS,数据服务,API版本,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额原子扣减/每日每月重置/SDK元数据，完整SDK待补,DS-120
 121,数据服务与市场,DS,数据服务,订阅申请,已实现,DSP,service-api,/api/data-service/**,P2,subscriptions,DS-121
-122,数据服务与市场,DS,数据服务,配额,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额运行时扣减/SDK元数据，完整SDK与配额重置待补,DS-122
+122,数据服务与市场,DS,数据服务,配额,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额原子扣减/每日每月重置/SDK元数据，完整SDK待补,DS-122
 123,数据服务与市场,DS,数据服务,限流,部分实现,DSP,service-api,/api/data-service/**,P2,已有单实例60次/分钟限流，多实例需Redis/网关,DS-123
 124,数据服务与市场,DS,数据服务,鉴权,已实现,DSP,service-api,/api/data-service/**,P2,API Key,DS-124
 125,数据服务与市场,DS,数据服务,调用审计,部分实现,DSP,service-api,/api/data-service/**,P2,调用日志,DS-125
-126,数据服务与市场,DS,数据服务,SDK/文档,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额运行时扣减/SDK元数据，完整SDK与配额重置待补,DS-126
+126,数据服务与市场,DS,数据服务,SDK/文档,部分实现,DSP,service-api,/api/data-service/**,P2,已有版本/配额原子扣减/每日每月重置/SDK元数据，完整SDK待补,DS-126
 127,数据服务与市场,MKT,数据市场,数据产品,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-127
 128,数据服务与市场,MKT,数据市场,产品上架,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-128
 129,数据服务与市场,MKT,数据市场,产品目录,部分实现,DAPP,app-market,/api/app-market/**,P1,已有产品/上架/订阅/审批/计量/评价基础接口，计费与市场运营待补,MKT-129

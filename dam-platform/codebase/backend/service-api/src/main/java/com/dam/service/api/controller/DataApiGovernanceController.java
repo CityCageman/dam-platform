@@ -60,18 +60,20 @@ public class DataApiGovernanceController {
         if (count <= 0) throw new com.dam.platform.common.exception.BusinessException(400, "count 必须大于 0");
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_quota WHERE api_id=?", apiId);
         if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "API 未配置配额");
-        Map<String, Object> q = rows.get(0);
+        int updated = jdbc.update("""
+                UPDATE dam_dsp.data_api_quota
+                SET used_today=used_today+?, used_month=used_month+?, updated_at=CURRENT_TIMESTAMP
+                WHERE api_id=? AND (daily_limit=0 OR used_today+?<=daily_limit)
+                  AND (monthly_limit=0 OR used_month+?<=monthly_limit)
+                """, count, count, apiId, count, count);
+        if (updated == 0) throw new com.dam.platform.common.exception.BusinessException(429, "API 配额已用尽");
+        Map<String, Object> q = jdbc.queryForMap("SELECT * FROM dam_dsp.data_api_quota WHERE api_id=?", apiId);
         long daily = q.get("daily_limit") == null ? 0 : ((Number) q.get("daily_limit")).longValue();
         long monthly = q.get("monthly_limit") == null ? 0 : ((Number) q.get("monthly_limit")).longValue();
         long usedToday = q.get("used_today") == null ? 0 : ((Number) q.get("used_today")).longValue();
         long usedMonth = q.get("used_month") == null ? 0 : ((Number) q.get("used_month")).longValue();
-        if ((daily > 0 && usedToday + count > daily) || (monthly > 0 && usedMonth + count > monthly)) {
-            throw new com.dam.platform.common.exception.BusinessException(429, "API 配额已用尽");
-        }
-        jdbc.update("UPDATE dam_dsp.data_api_quota SET used_today=used_today+?,used_month=used_month+?,updated_at=CURRENT_TIMESTAMP WHERE api_id=?",
-                count, count, apiId);
-        long remainDaily = daily <= 0 ? -1 : daily - usedToday - count;
-        long remainMonthly = monthly <= 0 ? -1 : monthly - usedMonth - count;
+        long remainDaily = daily <= 0 ? -1 : daily - usedToday;
+        long remainMonthly = monthly <= 0 ? -1 : monthly - usedMonth;
         return Result.success(Map.of("apiId", apiId, "consumed", count, "remainingDaily", remainDaily, "remainingMonthly", remainMonthly));
     }
 
