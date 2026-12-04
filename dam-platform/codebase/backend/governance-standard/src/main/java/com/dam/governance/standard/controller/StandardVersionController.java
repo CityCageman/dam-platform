@@ -93,8 +93,18 @@ public class StandardVersionController {
         return Result.success(Map.of("versionId", id, "version", next, "status", "ROLLED_BACK"));
     }
 
+    private static void requireApprover() {
+        cn.dev33.satoken.stp.StpUtil.checkLogin();
+        Object roles = cn.dev33.satoken.stp.StpUtil.getExtra("roles");
+        String value = roles == null ? "" : String.valueOf(roles);
+        if (!(value.contains("super_admin") || value.contains("admin") || value.contains("governor"))) {
+            throw new com.dam.platform.common.exception.BusinessException(403, "仅管理员/治理角色可审批标准版本");
+        }
+    }
+
     @PostMapping("/{standardId}/versions/{versionId}/approve")
     public Result<Void> approve(@PathVariable long standardId, @PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        requireApprover();
         jdbc.update("""
                 INSERT INTO dam_dgp.standard_approval(version_id,status,approver,comment,decided_at)
                 VALUES(?, 'APPROVED', ?, ?, CURRENT_TIMESTAMP)
@@ -111,6 +121,7 @@ public class StandardVersionController {
 
     @PostMapping("/{standardId}/versions/{versionId}/reject")
     public Result<Void> reject(@PathVariable long standardId, @PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        requireApprover();
         jdbc.update("""
                 INSERT INTO dam_dgp.standard_approval(version_id,status,approver,comment,decided_at)
                 VALUES(?, 'REJECTED', ?, ?, CURRENT_TIMESTAMP)
