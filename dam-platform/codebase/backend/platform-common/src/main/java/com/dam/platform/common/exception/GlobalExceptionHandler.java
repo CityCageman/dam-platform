@@ -1,5 +1,8 @@
 package com.dam.platform.common.exception;
 
+import cn.dev33.satoken.exception.NotLoginException;
+import cn.dev33.satoken.exception.NotPermissionException;
+import cn.dev33.satoken.exception.NotRoleException;
 import com.dam.platform.common.vo.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -38,6 +41,18 @@ public class GlobalExceptionHandler {
         return m.contains("sql") || m.contains("jdbc") || m.contains("postgres")
                 || m.contains("mysql") || m.contains("ora-") || m.contains("table")
                 || m.contains("column") || m.contains("schema");
+    }
+
+    @ExceptionHandler(NotLoginException.class)
+    public Result<Void> handleNotLogin(NotLoginException e) {
+        log.warn("未登录访问: {}", e.getMessage());
+        return Result.error(401, "未登录或登录已过期");
+    }
+
+    @ExceptionHandler({NotPermissionException.class, NotRoleException.class})
+    public Result<Void> handleNoPermission(Exception e) {
+        log.warn("无权限访问: {}", e.getMessage());
+        return Result.error(403, "没有权限执行该操作");
     }
 
     /**

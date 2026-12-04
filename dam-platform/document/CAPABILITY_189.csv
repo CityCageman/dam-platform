@@ -25,7 +25,7 @@
 24,标准与模型,STD,数据标准,命名规范,部分实现,DGP,governance-standard,/api/standard/**,P2,已有命名规则维护/校验接口，自动落标和稽核待补,STD-024
 25,标准与模型,STD,数据标准,标准映射,已实现,DGP,governance-standard,/api/standard/**,P2,mappings,STD-025
 26,标准与模型,STD,数据标准,标准稽核,已实现,DGP,governance-standard,/api/standard/**,P2,auto-validate/deviations,STD-026
-27,标准与模型,STD,数据标准,标准版本,部分实现,DGP,governance-standard,/api/standard/**,P2,已有标准版本快照/差异对比/回滚/审批，发布前强制通过，审批校验管理员角色，通知 best-effort,STD-027
+27,标准与模型,STD,数据标准,标准版本,部分实现,DGP,governance-standard,/api/standard/**,P2,已有标准版本快照/差异对比/回滚/审批，发布前强制通过，审批校验角色，401/403标准化,STD-027
 28,标准与模型,STD,数据标准,标准发布,已实现,DGP,governance-standard,/api/standard/**,P2,publish/approve,STD-028
 29,标准与模型,MDL,数据建模,主题域,部分实现,DPP,processing-model,/api/catalog/models/**,P2,已有主题域/分层/DDL自动生成/保存接口，模型审批和DDL执行待补,MDL-029
 30,标准与模型,MDL,数据建模,逻辑模型,部分实现,DPP,processing-model,/api/catalog/models/**,P2,通用模型/字段,MDL-030
