@@ -25,6 +25,19 @@ public class DevTaskDependencyService {
                 taskId, dependsOnTaskId);
     }
 
+    public Long startGraphRun(long taskId) {
+        return jdbc.queryForObject("INSERT INTO dam_dpp.dev_task_graph_run(task_id,status) VALUES(?,'RUNNING') RETURNING id", Long.class, taskId);
+    }
+
+    public void finishGraphRun(long runId, String status, String resultJson) {
+        jdbc.update("UPDATE dam_dpp.dev_task_graph_run SET status=?,result_json=?,finished_at=CURRENT_TIMESTAMP WHERE id=?",
+                status, resultJson, runId);
+    }
+
+    public List<Map<String, Object>> graphRuns(long taskId) {
+        return jdbc.queryForList("SELECT * FROM dam_dpp.dev_task_graph_run WHERE task_id=? ORDER BY id DESC LIMIT 100", taskId);
+    }
+
     /** 返回从根依赖到任务自身的拓扑顺序。 */
     public List<Long> order(long taskId) {
         java.util.LinkedHashSet<Long> visited = new java.util.LinkedHashSet<>();

@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（47 个）
+## 端点清单（48 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -65,6 +65,7 @@ token: <JWT>
 | processing-develop | POST | `/api/dev/tasks/{id}/execute-graph` |
 | processing-develop | POST | `/api/dev/tasks/{id}/execute-sql` |
 | processing-develop | GET | `/api/dev/tasks/{id}/execute/schema` |
+| processing-develop | GET | `/api/dev/tasks/{id}/graph-runs` |
 | processing-develop | POST | `/api/dev/tasks/{id}/offline` |
 | processing-develop | POST | `/api/dev/tasks/{id}/publish` |
 | processing-develop | GET | `/api/dev/tasks/{id}/versions` |

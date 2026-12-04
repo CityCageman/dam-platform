@@ -155,6 +155,7 @@ public class DevTaskController {
     @PostMapping("/tasks/{id}/execute-graph")
     public Result<List<Map<String, Object>>> executeGraph(@PathVariable Long id) {
         requireLogin();
+        Long runId = dependencies.startGraphRun(id);
         List<Map<String, Object>> results = new ArrayList<>();
         for (Long taskId : dependencies.order(id)) {
             try {
@@ -174,7 +175,18 @@ public class DevTaskController {
                 break;
             }
         }
+        boolean failed = results.stream().anyMatch(r -> "FAILED".equals(r.get("status")));
+        try {
+            dependencies.finishGraphRun(runId, failed ? "FAILED" : "SUCCESS",
+                    new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(results));
+        } catch (Exception ignored) { }
         return Result.success(results);
+    }
+
+    @GetMapping("/tasks/{id}/graph-runs")
+    public Result<List<Map<String, Object>>> graphRuns(@PathVariable Long id) {
+        requireLogin();
+        return Result.success(dependencies.graphRuns(id));
     }
 
     @GetMapping("/tasks/{id}/dependency-order")

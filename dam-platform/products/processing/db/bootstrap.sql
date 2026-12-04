@@ -2430,6 +2430,39 @@ ALTER SEQUENCE dam_dpp.dev_task_dependency_id_seq OWNED BY dam_dpp.dev_task_depe
 
 
 --
+-- Name: dev_task_graph_run; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.dev_task_graph_run (
+    id bigint NOT NULL,
+    task_id bigint NOT NULL,
+    status character varying(16) DEFAULT 'RUNNING'::character varying,
+    result_json text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    finished_at timestamp without time zone
+);
+
+
+--
+-- Name: dev_task_graph_run_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.dev_task_graph_run_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: dev_task_graph_run_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.dev_task_graph_run_id_seq OWNED BY dam_dpp.dev_task_graph_run.id;
+
+
+--
 -- Name: dev_udf; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -3286,6 +3319,13 @@ ALTER TABLE ONLY dam_dpp.dev_task_dependency ALTER COLUMN id SET DEFAULT nextval
 
 
 --
+-- Name: dev_task_graph_run id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_task_graph_run ALTER COLUMN id SET DEFAULT nextval('dam_dpp.dev_task_graph_run_id_seq'::regclass);
+
+
+--
 -- Name: dev_udf id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3517,6 +3557,14 @@ ALTER TABLE ONLY dam_dpp.dev_task_dependency
 
 
 --
+-- Name: dev_task_graph_run dev_task_graph_run_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.dev_task_graph_run
+    ADD CONSTRAINT dev_task_graph_run_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: dev_udf dev_udf_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
 --
 
@@ -3681,6 +3729,13 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_dev_graph_task; Type: INDEX; Schema: dam_dpp; Owner: -
+--
+
+CREATE INDEX idx_dev_graph_task ON dam_dpp.dev_task_graph_run USING btree (task_id);
 
 
 --
