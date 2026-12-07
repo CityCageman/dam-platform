@@ -2691,6 +2691,40 @@ ALTER SEQUENCE dam_dpm.task_calendar_id_seq OWNED BY dam_dpm.task_calendar.id;
 
 
 --
+-- Name: task_sla; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.task_sla (
+    id bigint NOT NULL,
+    task_name character varying(128),
+    priority character varying(16) DEFAULT 'NORMAL'::character varying,
+    expected_minutes integer DEFAULT 60,
+    alert_channel character varying(64),
+    enabled boolean DEFAULT true,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: task_sla_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.task_sla_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: task_sla_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.task_sla_id_seq OWNED BY dam_dpm.task_sla.id;
+
+
+--
 -- Name: ticket_comment; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -3635,6 +3669,13 @@ ALTER TABLE ONLY dam_dpm.task_calendar ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: task_sla id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_sla ALTER COLUMN id SET DEFAULT nextval('dam_dpm.task_sla_id_seq'::regclass);
+
+
+--
 -- Name: ticket_comment id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -4054,6 +4095,14 @@ ALTER TABLE ONLY dam_dpm.task_calendar
 
 ALTER TABLE ONLY dam_dpm.task_calendar
     ADD CONSTRAINT task_calendar_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: task_sla task_sla_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_sla
+    ADD CONSTRAINT task_sla_pkey PRIMARY KEY (id);
 
 
 --

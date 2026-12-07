@@ -25,7 +25,7 @@ token: <JWT>
 - `/api/operations/**`
 - `/api/observability/**`
 
-## 端点清单（125 个）
+## 端点清单（128 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -153,6 +153,9 @@ token: <JWT>
 | platform-task-center | POST | `/api/task-center/instances/{id}/status` |
 | platform-task-center | POST | `/api/task-center/recovery/run` |
 | platform-task-center | GET | `/api/task-center/recovery/status` |
+| platform-task-center | GET | `/api/task-center/slas` |
+| platform-task-center | POST | `/api/task-center/slas` |
+| platform-task-center | DELETE | `/api/task-center/slas/{id}` |
 | platform-task-center | GET | `/api/task-center/status` |
 
 ## 跨产品调用

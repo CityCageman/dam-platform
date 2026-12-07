@@ -34,6 +34,25 @@ public class TaskOpsController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_alert WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
+    @GetMapping("/slas")
+    public Result<List<Map<String, Object>>> slas() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_sla ORDER BY id DESC"));
+    }
+
+    @PostMapping("/slas")
+    public Result<Void> saveSla(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dpm.task_sla(task_name,priority,expected_minutes,alert_channel,enabled) VALUES(?,?,?,?,?)",
+                b.get("taskName"), b.getOrDefault("priority", "NORMAL"), b.getOrDefault("expectedMinutes", 60),
+                b.get("alertChannel"), b.getOrDefault("enabled", true));
+        return Result.success();
+    }
+
+    @DeleteMapping("/slas/{id}")
+    public Result<Void> deleteSla(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_dpm.task_sla WHERE id=?", id);
+        return Result.success();
+    }
+
     @PostMapping("/alerts")
     public Result<Void> createAlert(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_dpm.task_alert(task_instance_id,task_name,severity,status,message) VALUES(?,?,?,?,?)",
