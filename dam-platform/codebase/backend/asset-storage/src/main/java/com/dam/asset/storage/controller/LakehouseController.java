@@ -43,6 +43,7 @@ public class LakehouseController {
         if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "湖仓表不存在");
         String location = rows.get(0).get("location") == null ? null : String.valueOf(rows.get(0).get("location"));
         if (location == null || location.isBlank()) return Result.success(List.of());
+        if (location.startsWith("webhdfs://")) return Result.success(webHdfsPartitions(location));
         java.nio.file.Path path = java.nio.file.Path.of(location);
         if (!java.nio.file.Files.isDirectory(path)) return Result.success(List.of());
         List<Map<String, Object>> partitions = new ArrayList<>();
@@ -77,6 +78,32 @@ public class LakehouseController {
             });
         }
         return Result.success(partitions);
+    }
+
+    private List<Map<String, Object>> webHdfsPartitions(String location) throws Exception {
+        String withoutScheme = location.substring("webhdfs://".length());
+        int slash = withoutScheme.indexOf('/');
+        String authority = slash < 0 ? withoutScheme : withoutScheme.substring(0, slash);
+        String path = slash < 0 ? "/" : withoutScheme.substring(slash);
+        String url = "http://" + authority + "/webhdfs/v1" + path + "?op=LISTSTATUS";
+        java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build();
+        java.net.http.HttpResponse<String> response = client.send(
+                java.net.http.HttpRequest.newBuilder(java.net.URI.create(url)).timeout(java.time.Duration.ofSeconds(10)).GET().build(),
+                java.net.http.HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() >= 400) throw new com.dam.platform.common.exception.BusinessException(400, "WebHDFS 返回 " + response.statusCode());
+        com.fasterxml.jackson.databind.JsonNode statuses = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body())
+                .path("FileStatuses").path("FileStatus");
+        List<Map<String, Object>> partitions = new ArrayList<>();
+        for (com.fasterxml.jackson.databind.JsonNode item : statuses) {
+            if (!"DIRECTORY".equals(item.path("type").asText())) continue;
+            String name = item.path("pathSuffix").asText();
+            if (!name.contains("=")) continue;
+            String[] kv = name.split("=", 2);
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("name", name); row.put("key", kv[0]); row.put("value", kv[1]);
+            partitions.add(row);
+        }
+        return partitions;
     }
 
     @PostMapping("/tables/{id}/scan")
