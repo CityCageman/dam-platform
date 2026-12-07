@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_ai.model_provider ADD COLUMN IF NOT EXISTS weight INT DEFAULT 100;
+COMMIT;

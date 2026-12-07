@@ -236,7 +236,8 @@ CREATE TABLE dam_ai.model_provider (
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     api_key_cipher text,
-    health_status character varying(16)
+    health_status character varying(16),
+    weight integer DEFAULT 100
 );
 
 

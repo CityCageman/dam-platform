@@ -29,7 +29,7 @@ public class ModelProviderRegistry {
             List<Map<String, Object>> rows = jdbc.queryForList("""
                     SELECT p.base_url,p.default_model,p.api_key_cipher,r.model
                     FROM dam_ai.model_route r JOIN dam_ai.model_provider p ON p.id=r.provider_id
-                    WHERE r.agent_type=? AND r.status='ACTIVE' AND p.status='ACTIVE' AND (p.health_status IS NULL OR p.health_status='UP') LIMIT 1
+                    WHERE r.agent_type=? AND r.status='ACTIVE' AND p.status='ACTIVE' AND (p.health_status IS NULL OR p.health_status='UP') ORDER BY p.weight DESC LIMIT 1
                     """, agentType == null ? "chat" : agentType);
             if (rows.isEmpty()) return null;
             Map<String, Object> row = rows.get(0);

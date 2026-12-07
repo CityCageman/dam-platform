@@ -24,7 +24,7 @@ public class ModelProviderController {
     public Result<List<Map<String, Object>>> providers() {
         JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
         if (jdbc == null) return Result.success(List.of());
-        return Result.success(jdbc.queryForList("SELECT id,name,base_url,default_model,api_key_masked,status,health_status,created_at FROM dam_ai.model_provider ORDER BY id"));
+        return Result.success(jdbc.queryForList("SELECT id,name,base_url,default_model,api_key_masked,status,health_status,weight,created_at FROM dam_ai.model_provider ORDER BY id"));
     }
 
     @PostMapping("/providers")
@@ -37,8 +37,8 @@ public class ModelProviderController {
             var cipherBean = cipherProvider.getIfAvailable();
             cipher = cipherBean == null ? key : cipherBean.encrypt(key);
         }
-        jdbc.update("INSERT INTO dam_ai.model_provider(name,base_url,default_model,api_key_masked,api_key_cipher,status) VALUES(?,?,?,?,?,?)",
-                b.get("name"), b.get("baseUrl"), b.get("defaultModel"), masked, cipher, b.getOrDefault("status", "ACTIVE"));
+        jdbc.update("INSERT INTO dam_ai.model_provider(name,base_url,default_model,api_key_masked,api_key_cipher,status,weight) VALUES(?,?,?,?,?,?,?)",
+                b.get("name"), b.get("baseUrl"), b.get("defaultModel"), masked, cipher, b.getOrDefault("status", "ACTIVE"), b.getOrDefault("weight", 100));
         return Result.success();
     }
 
