@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 143 |
-| 部分实现 | 46 |
+| 已实现 | 145 |
+| 部分实现 | 44 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -152,7 +152,7 @@
 | 122 | 数据服务与市场 | DS-数据服务 | 配额 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 123 | 数据服务与市场 | DS-数据服务 | 限流 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 124 | 数据服务与市场 | DS-数据服务 | 鉴权 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 127 | 数据服务与市场 | MKT-数据市场 | 数据产品 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 128 | 数据服务与市场 | MKT-数据市场 | 产品上架 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
@@ -200,7 +200,7 @@
 | 170 | 平台与运维 | OPS-运维中心 | 工单 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 171 | 平台与运维 | OPS-运维中心 | SLA | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 172 | 平台与运维 | OPS-运维中心 | 值班 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
-| 173 | 平台与运维 | OPS-运维中心 | 运营分析 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
+| 173 | 平台与运维 | OPS-运维中心 | 运营分析 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 174 | 平台与运维 | OPS-运维中心 | 成本 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 175 | 平台与运维 | SYS-系统管理 | 用户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 176 | 平台与运维 | SYS-系统管理 | 角色 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
