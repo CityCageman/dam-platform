@@ -48,6 +48,20 @@ public class QualityClosureController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_issue WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
+    @GetMapping("/sla-config")
+    public Result<List<Map<String, Object>>> slaConfig() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_sla_config ORDER BY days"));
+    }
+
+    @PutMapping("/sla-config/{severity}")
+    public Result<Void> saveSlaConfig(@PathVariable String severity, @RequestBody Map<String, Object> b) {
+        jdbc.update("""
+                INSERT INTO dam_dgp.quality_sla_config(severity,days,updated_at) VALUES(?,?,CURRENT_TIMESTAMP)
+                ON CONFLICT (severity) DO UPDATE SET days=EXCLUDED.days,updated_at=CURRENT_TIMESTAMP
+                """, severity, b.getOrDefault("days", 3));
+        return Result.success();
+    }
+
     @GetMapping("/issues/overdue")
     public Result<List<Map<String, Object>>> overdueIssues() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_issue WHERE status='OPEN' AND due_at < CURRENT_TIMESTAMP ORDER BY due_at"));
@@ -57,8 +71,14 @@ public class QualityClosureController {
     public Result<Void> createIssue(@RequestBody Map<String, Object> b) {
         String assignee = text(b, "assignee");
         if (assignee == null || assignee.isBlank()) assignee = "data_ops";
-        jdbc.update("INSERT INTO dam_dgp.quality_issue(alert_id,title,assignee,status,ticket_id,due_at) VALUES(?,?,?,?,?,CURRENT_TIMESTAMP + INTERVAL '3 days')",
-                lng(b, "alertId"), text(b, "title"), assignee, textOr(b, "status", "OPEN"), text(b, "ticketId"));
+        String severity = textOr(b, "severity", "WARNING");
+        Integer days = 3;
+        try {
+            List<Map<String, Object>> cfg = jdbc.queryForList("SELECT days FROM dam_dgp.quality_sla_config WHERE severity=?", severity.toUpperCase());
+            if (!cfg.isEmpty() && cfg.get(0).get("days") instanceof Number n) days = n.intValue();
+        } catch (Exception ignored) { }
+        jdbc.update("INSERT INTO dam_dgp.quality_issue(alert_id,title,assignee,status,ticket_id,due_at) VALUES(?,?,?,?,?,CURRENT_TIMESTAMP + (? || ' days')::interval)",
+                lng(b, "alertId"), text(b, "title"), assignee, textOr(b, "status", "OPEN"), text(b, "ticketId"), days);
         try {
             jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",
                     "质量整改派单", textOr(b, "title", "质量问题") + " -> " + assignee);

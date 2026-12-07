@@ -1160,6 +1160,44 @@ paths:
           application/json:
             schema:
               type: object
+  /api/quality/sla-config:
+    get:
+      tags:
+      - governance-quality
+      summary: GET /api/quality/sla-config
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+  /api/quality/sla-config/{severity}:
+    put:
+      tags:
+      - governance-quality
+      summary: PUT /api/quality/sla-config/{severity}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/quality/trend:
     get:
       tags:

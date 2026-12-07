@@ -465,6 +465,17 @@ ALTER SEQUENCE dam_dgp.quality_rule_template_id_seq OWNED BY dam_dgp.quality_rul
 
 
 --
+-- Name: quality_sla_config; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.quality_sla_config (
+    severity character varying(32) NOT NULL,
+    days integer DEFAULT 3 NOT NULL,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
 -- Name: security_access_application; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -5025,6 +5036,14 @@ ALTER TABLE ONLY dam_dgp.quality_issue
 
 ALTER TABLE ONLY dam_dgp.quality_rule_template
     ADD CONSTRAINT quality_rule_template_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: quality_sla_config quality_sla_config_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.quality_sla_config
+    ADD CONSTRAINT quality_sla_config_pkey PRIMARY KEY (severity);
 
 
 --
