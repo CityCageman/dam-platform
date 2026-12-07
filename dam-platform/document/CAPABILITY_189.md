@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 94 |
-| 部分实现 | 95 |
+| 已实现 | 95 |
+| 部分实现 | 94 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -182,7 +182,7 @@
 | 152 | AI与知识 | MGW-模型网关 | 模型供应商 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 153 | AI与知识 | MGW-模型网关 | 模型路由 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 154 | AI与知识 | MGW-模型网关 | API Key | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
-| 155 | AI与知识 | MGW-模型网关 | 流式输出 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
+| 155 | AI与知识 | MGW-模型网关 | 流式输出 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 156 | AI与知识 | MGW-模型网关 | 限流 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 157 | AI与知识 | MGW-模型网关 | 重试 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 158 | AI与知识 | MGW-模型网关 | Token 用量 | 已实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
