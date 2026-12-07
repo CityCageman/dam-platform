@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（59 个）
+## 端点清单（60 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -73,6 +73,7 @@ token: <JWT>
 | analytics-metric | POST | `/api/metrics/time-grains` |
 | analytics-metric | DELETE | `/api/metrics/time-grains/{id}` |
 | analytics-metric | POST | `/api/metrics/versions/{versionId}/approve` |
+| analytics-metric | POST | `/api/metrics/versions/{versionId}/publish` |
 | analytics-metric | POST | `/api/metrics/versions/{versionId}/reject` |
 | analytics-metric | DELETE | `/api/metrics/{id:\}` |
 | analytics-metric | GET | `/api/metrics/{id:\}` |

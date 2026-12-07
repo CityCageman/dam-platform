@@ -253,7 +253,8 @@ CREATE TABLE dam_dan.metric_version (
     definition_json text,
     status character varying(16) DEFAULT 'DRAFT'::character varying,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
-    approved_at timestamp without time zone
+    approved_at timestamp without time zone,
+    published_at timestamp without time zone
 );
 
 

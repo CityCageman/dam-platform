@@ -58,6 +58,17 @@ public class MetricGovernanceController {
         return Result.success();
     }
 
+    @PostMapping("/versions/{versionId}/publish")
+    public Result<Void> publish(@PathVariable long versionId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT status FROM dam_dan.metric_version WHERE id=?", versionId);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "指标版本不存在");
+        if (!"APPROVED".equals(String.valueOf(rows.get(0).get("status")))) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "指标版本未审批通过，不能发布");
+        }
+        jdbc.update("UPDATE dam_dan.metric_version SET status='PUBLISHED',published_at=CURRENT_TIMESTAMP WHERE id=?", versionId);
+        return Result.success();
+    }
+
     @GetMapping("/{id}/lineage")
     public Result<List<Map<String, Object>>> lineage(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.metric_lineage WHERE metric_id=? ORDER BY id DESC", id));

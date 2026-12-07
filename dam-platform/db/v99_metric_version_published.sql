@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_dan.metric_version ADD COLUMN IF NOT EXISTS published_at TIMESTAMP;
+COMMIT;
