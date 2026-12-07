@@ -37,6 +37,14 @@ public class LakehouseController {
         return Result.success();
     }
 
+    @PutMapping("/tables/{id}/tier")
+    public Result<Void> setTier(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        String tier = b.get("tier") == null ? "HOT" : String.valueOf(b.get("tier")).toUpperCase();
+        if (!java.util.Set.of("HOT", "WARM", "COLD").contains(tier)) throw new com.dam.platform.common.exception.BusinessException(400, "tier 仅支持 HOT/WARM/COLD");
+        jdbc.update("UPDATE dam_sto.sto_lakehouse_table SET storage_tier=? WHERE id=?", tier, id);
+        return Result.success();
+    }
+
     @GetMapping("/tables/{id}/partitions")
     public Result<List<Map<String, Object>>> partitions(@PathVariable long id) throws Exception {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);

@@ -3120,6 +3120,28 @@ paths:
           application/json:
             schema:
               type: object
+  /api/storage/lakehouse/tables/{id}/tier:
+    put:
+      tags:
+      - asset-storage
+      summary: PUT /api/storage/lakehouse/tables/{id}/tier
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/storage/overview:
     get:
       tags:

@@ -6830,7 +6830,8 @@ CREATE TABLE dam_sto.sto_lakehouse_table (
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     file_count integer DEFAULT 0,
-    small_file_count integer DEFAULT 0
+    small_file_count integer DEFAULT 0,
+    storage_tier character varying(16) DEFAULT 'HOT'::character varying
 );
 
 
