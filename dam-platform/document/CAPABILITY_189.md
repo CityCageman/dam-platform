@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 159 |
-| 部分实现 | 30 |
+| 已实现 | 160 |
+| 部分实现 | 29 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -112,7 +112,7 @@
 | 82 | 数据治理 | LIN-数据血缘 | 链路查询 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 83 | 数据治理 | LIN-数据血缘 | 手工补录 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 84 | 数据治理 | LIN-数据血缘 | 血缘版本 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 85 | 数据治理 | SEC-数据安全 | 分类分级 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
+| 85 | 数据治理 | SEC-数据安全 | 分类分级 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 86 | 数据治理 | SEC-数据安全 | 敏感识别 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 87 | 数据治理 | SEC-数据安全 | 脱敏规则 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 88 | 数据治理 | SEC-数据安全 | 行级权限 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |

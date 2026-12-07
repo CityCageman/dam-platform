@@ -83,7 +83,7 @@
 82,数据治理,LIN,数据血缘,链路查询,已实现,DGP,governance-lineage,/api/lineage/**,P2,按资产/节点查询上下游链路,LIN-082
 83,数据治理,LIN,数据血缘,手工补录,已实现,DGP,governance-lineage,/api/lineage/**,P2,血缘手工录入/来源补录,LIN-083
 84,数据治理,LIN,数据血缘,血缘版本,已实现,DGP,governance-lineage,/api/lineage/**,P2,血缘版本快照/差异对比/恢复,LIN-084
-85,数据治理,SEC,数据安全,分类分级,部分实现,DGP,governance-security,/api/security/**,P2,classify,SEC-085
+85,数据治理,SEC,数据安全,分类分级,已实现,DGP,governance-security,/api/security/**,P2,敏感规则/自动分类分级/敏感数据扫描,SEC-085
 86,数据治理,SEC,数据安全,敏感识别,已实现,DGP,governance-security,/api/security/**,P2,scan-data,SEC-086
 87,数据治理,SEC,数据安全,脱敏规则,已实现,DGP,governance-security,/api/security/**,P2,masking,SEC-087
 88,数据治理,SEC,数据安全,行级权限,已实现,DGP,governance-security,/api/security/**,P2,策略配置、优先级、冲突校验、SQL 行过滤、默认关闭可配置、报表执行端到端验证,SEC-088
