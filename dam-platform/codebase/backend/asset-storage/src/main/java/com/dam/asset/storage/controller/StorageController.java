@@ -71,8 +71,11 @@ public class StorageController {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_storage_resource WHERE id=?", id);
         if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "存储资源不存在");
         String endpoint = String.valueOf(rows.get(0).get("endpoint"));
+        if (endpoint != null && endpoint.startsWith("webhdfs://")) {
+            return scanWebHdfs(id, endpoint);
+        }
         if (endpoint == null || !endpoint.startsWith("file:")) {
-            throw new com.dam.platform.common.exception.BusinessException(400, "当前仅支持 file: 本地存储扫描");
+            throw new com.dam.platform.common.exception.BusinessException(400, "当前仅支持 file: 本地存储和 webhdfs:// 扫描");
         }
         String raw = endpoint.substring("file:".length());
         Path root = Path.of(fileRoot).toAbsolutePath().normalize();
@@ -112,6 +115,24 @@ public class StorageController {
         java.math.BigDecimal used = new java.math.BigDecimal(String.valueOf(rows.get(0).get("used_gb")));
         boolean allowed = limit.signum() <= 0 || used.add(add).compareTo(limit) <= 0;
         return Result.success(Map.of("allowed", allowed, "quotaGb", limit, "usedGb", used, "remainingGb", limit.signum() <= 0 ? -1 : limit.subtract(used)));
+    }
+
+    private Result<Map<String, Object>> scanWebHdfs(long id, String endpoint) throws Exception {
+        String withoutScheme = endpoint.substring("webhdfs://".length());
+        int slash = withoutScheme.indexOf('/');
+        String authority = slash < 0 ? withoutScheme : withoutScheme.substring(0, slash);
+        String path = slash < 0 ? "/" : withoutScheme.substring(slash);
+        String url = "http://" + authority + "/webhdfs/v1" + path + "?op=GETCONTENTSUMMARY";
+        java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(5)).build();
+        java.net.http.HttpResponse<String> response = client.send(
+                java.net.http.HttpRequest.newBuilder(java.net.URI.create(url)).timeout(java.time.Duration.ofSeconds(10)).GET().build(),
+                java.net.http.HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() >= 400) throw new com.dam.platform.common.exception.BusinessException(400, "WebHDFS 返回 " + response.statusCode());
+        com.fasterxml.jackson.databind.JsonNode node = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body()).path("ContentSummary");
+        java.math.BigDecimal bytes = java.math.BigDecimal.valueOf(node.path("length").asLong(0));
+        java.math.BigDecimal used = bytes.divide(java.math.BigDecimal.valueOf(1024L * 1024 * 1024), 2, java.math.RoundingMode.HALF_UP);
+        jdbc.update("UPDATE dam_sto.sto_storage_resource SET used_gb=? WHERE id=?", used, id);
+        return Result.success(Map.of("id", id, "usedGb", used, "source", "webhdfs"));
     }
 
     @GetMapping("/compute")
