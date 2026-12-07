@@ -29,6 +29,7 @@ public class ModelGatewayService {
 
     private final ModelGatewayClient agentClient;
     private final ModelGatewayProperties properties;
+    private final ModelProviderRegistry providerRegistry;
     private final ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /** 流式转发线程池（阻塞式 HTTP 调用在独立线程执行，避免占用 Servlet 线程） */
@@ -44,7 +45,8 @@ public class ModelGatewayService {
      * </ul>
      */
     public SseEmitter streamChat(ChatRequest request) {
-        ModelConfigProperties config = properties.of(request.getAgentType());
+        ModelConfigProperties resolved = providerRegistry.resolve(request.getAgentType());
+        final ModelConfigProperties config = resolved == null ? properties.of(request.getAgentType()) : resolved;
         long timeoutMs = config.getTimeoutSeconds() * 1000L + 10_000L;
         SseEmitter emitter = new SseEmitter(timeoutMs);
 
@@ -74,7 +76,8 @@ public class ModelGatewayService {
      * 一次性完成（业务嵌入：生成资产描述、工单摘要等）
      */
     public ChatCompletionResponse complete(ChatRequest request) {
-        ModelConfigProperties config = properties.of(request.getAgentType());
+        ModelConfigProperties resolved = providerRegistry.resolve(request.getAgentType());
+        final ModelConfigProperties config = resolved == null ? properties.of(request.getAgentType()) : resolved;
         try {
             ChatCompletionResponse response = agentClient.complete(config, request.getMessages(), request.getModel(), request.getTemperature(), request.getMaxTokens());
             try {

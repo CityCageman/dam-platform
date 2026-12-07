@@ -12,9 +12,12 @@ import java.util.*;
 public class ModelProviderController {
 
     private final ObjectProvider<JdbcTemplate> jdbcProvider;
+    private final ObjectProvider<com.dam.platform.common.security.CredentialCipher> cipherProvider;
 
-    public ModelProviderController(ObjectProvider<JdbcTemplate> jdbcProvider) {
+    public ModelProviderController(ObjectProvider<JdbcTemplate> jdbcProvider,
+                                   ObjectProvider<com.dam.platform.common.security.CredentialCipher> cipherProvider) {
         this.jdbcProvider = jdbcProvider;
+        this.cipherProvider = cipherProvider;
     }
 
     @GetMapping("/providers")
@@ -29,8 +32,13 @@ public class ModelProviderController {
         JdbcTemplate jdbc = requireJdbc();
         String key = b.get("apiKey") == null ? null : String.valueOf(b.get("apiKey"));
         String masked = key == null || key.isBlank() ? null : key.substring(0, Math.min(4, key.length())) + "****";
-        jdbc.update("INSERT INTO dam_ai.model_provider(name,base_url,default_model,api_key_masked,status) VALUES(?,?,?,?,?)",
-                b.get("name"), b.get("baseUrl"), b.get("defaultModel"), masked, b.getOrDefault("status", "ACTIVE"));
+        String cipher = null;
+        if (key != null && !key.isBlank()) {
+            var cipherBean = cipherProvider.getIfAvailable();
+            cipher = cipherBean == null ? key : cipherBean.encrypt(key);
+        }
+        jdbc.update("INSERT INTO dam_ai.model_provider(name,base_url,default_model,api_key_masked,api_key_cipher,status) VALUES(?,?,?,?,?,?)",
+                b.get("name"), b.get("baseUrl"), b.get("defaultModel"), masked, cipher, b.getOrDefault("status", "ACTIVE"));
         return Result.success();
     }
 
