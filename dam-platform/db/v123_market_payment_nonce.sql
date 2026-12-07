@@ -1,0 +1,5 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_mkt.mkt_payment_nonce (
+ nonce VARCHAR(128) PRIMARY KEY, bill_id BIGINT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

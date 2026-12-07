@@ -2584,6 +2584,17 @@ ALTER SEQUENCE dam_mkt.mkt_payment_callback_id_seq OWNED BY dam_mkt.mkt_payment_
 
 
 --
+-- Name: mkt_payment_nonce; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_payment_nonce (
+    nonce character varying(128) NOT NULL,
+    bill_id bigint,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
 -- Name: mkt_product; Type: TABLE; Schema: dam_mkt; Owner: -
 --
 
@@ -3132,6 +3143,14 @@ ALTER TABLE ONLY dam_mkt.mkt_payment_callback
 
 ALTER TABLE ONLY dam_mkt.mkt_payment_callback
     ADD CONSTRAINT mkt_payment_callback_transaction_no_key UNIQUE (transaction_no);
+
+
+--
+-- Name: mkt_payment_nonce mkt_payment_nonce_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_payment_nonce
+    ADD CONSTRAINT mkt_payment_nonce_pkey PRIMARY KEY (nonce);
 
 
 --

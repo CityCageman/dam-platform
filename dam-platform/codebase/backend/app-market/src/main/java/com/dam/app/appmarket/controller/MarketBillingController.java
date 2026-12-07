@@ -91,9 +91,16 @@ public class MarketBillingController {
             if (!(tsObj instanceof Number n) || Math.abs(System.currentTimeMillis() / 1000 - n.longValue()) > 300) {
                 throw new com.dam.platform.common.exception.BusinessException(401, "支付回调时间戳无效");
             }
-            String expected = hmac(billId + "|" + transactionNo + "|" + status, callbackSecret);
+            String nonce = b.get("nonce") == null ? null : String.valueOf(b.get("nonce"));
+            if (nonce == null || nonce.isBlank()) throw new com.dam.platform.common.exception.BusinessException(401, "支付回调 nonce 不能为空");
+            String expected = hmac(billId + "|" + transactionNo + "|" + status + "|" + tsObj + "|" + nonce, callbackSecret);
             if (signature == null || !java.security.MessageDigest.isEqual(expected.getBytes(java.nio.charset.StandardCharsets.UTF_8), signature.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
                 throw new com.dam.platform.common.exception.BusinessException(401, "支付回调签名无效");
+            }
+            try {
+                jdbc.update("INSERT INTO dam_mkt.mkt_payment_nonce(nonce,bill_id) VALUES(?,?)", nonce, billId);
+            } catch (Exception e) {
+                return Result.success(Map.of("billId", billId, "status", status, "duplicated", true));
             }
         }
         if (transactionNo != null) {
