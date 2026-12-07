@@ -38,6 +38,12 @@ public class DataApiGovernanceController {
         return Result.success();
     }
 
+    @PostMapping("/apis/{apiId}/versions/{versionId}/deprecate")
+    public Result<Void> deprecateVersion(@PathVariable long apiId, @PathVariable long versionId) {
+        jdbc.update("UPDATE dam_dsp.data_api_version SET status='DEPRECATED' WHERE id=? AND api_id=?", versionId, apiId);
+        return Result.success();
+    }
+
     @GetMapping("/apis/{apiId}/quota")
     public Result<Map<String, Object>> quota(@PathVariable long apiId) {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_quota WHERE api_id=?", apiId);
