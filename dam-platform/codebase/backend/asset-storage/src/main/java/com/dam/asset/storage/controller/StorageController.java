@@ -23,6 +23,9 @@ public class StorageController {
     @Value("${dam.storage.s3-endpoint:}")
     private String s3Endpoint;
 
+    @Value("${dam.storage.oss-endpoint:}")
+    private String ossEndpoint;
+
     public StorageController(JdbcTemplate jdbc, com.dam.platform.common.security.CredentialCipher credentialCipher) {
         this.jdbc = jdbc;
         this.credentialCipher = credentialCipher;
@@ -85,7 +88,10 @@ public class StorageController {
             return scanWebHdfs(id, endpoint);
         }
         if (endpoint != null && endpoint.startsWith("s3://")) {
-            return scanS3(id, endpoint, rows.get(0));
+            return scanS3(id, endpoint, rows.get(0), s3Endpoint);
+        }
+        if (endpoint != null && endpoint.startsWith("oss://")) {
+            return scanS3(id, "s3://" + endpoint.substring("oss://".length()), rows.get(0), ossEndpoint);
         }
         if (endpoint == null || !endpoint.startsWith("file:")) {
             throw new com.dam.platform.common.exception.BusinessException(400, "当前仅支持 file: 本地存储和 webhdfs:// 扫描");
@@ -130,7 +136,7 @@ public class StorageController {
         return Result.success(Map.of("allowed", allowed, "quotaGb", limit, "usedGb", used, "remainingGb", limit.signum() <= 0 ? -1 : limit.subtract(used)));
     }
 
-    private Result<Map<String, Object>> scanS3(long id, String endpoint, Map<String, Object> resource) {
+    private Result<Map<String, Object>> scanS3(long id, String endpoint, Map<String, Object> resource, String endpointUrl) {
         String without = endpoint.substring("s3://".length());
         int slash = without.indexOf('/');
         String bucket = slash < 0 ? without : without.substring(0, slash);
@@ -141,8 +147,8 @@ public class StorageController {
         try {
             var builder = software.amazon.awssdk.services.s3.S3Client.builder()
                     .region(software.amazon.awssdk.regions.Region.of(region));
-            if (s3Endpoint != null && !s3Endpoint.isBlank()) {
-                builder.endpointOverride(java.net.URI.create(s3Endpoint)).forcePathStyle(true);
+            if (endpointUrl != null && !endpointUrl.isBlank()) {
+                builder.endpointOverride(java.net.URI.create(endpointUrl)).forcePathStyle(true);
             }
             if (accessKey != null && !accessKey.isBlank()) {
                 builder.credentialsProvider(software.amazon.awssdk.auth.credentials.StaticCredentialsProvider.create(
