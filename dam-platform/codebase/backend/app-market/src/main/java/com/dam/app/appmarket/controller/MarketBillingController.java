@@ -16,6 +16,9 @@ public class MarketBillingController {
     @org.springframework.beans.factory.annotation.Value("${dam.market.callback-secret:}")
     private String callbackSecret;
 
+    @org.springframework.beans.factory.annotation.Value("${dam.market.payment-gateway-url:}")
+    private String paymentGatewayUrl;
+
     public MarketBillingController(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
@@ -149,6 +152,24 @@ public class MarketBillingController {
         data.put("byPaymentMethod", jdbc.queryForList("SELECT COALESCE(payment_method,'UNPAID') AS method, COUNT(*) AS count, COALESCE(SUM(amount),0) AS amount FROM dam_mkt.mkt_bill" + where + " GROUP BY payment_method", args));
         data.put("total", jdbc.queryForObject("SELECT COALESCE(SUM(amount),0) FROM dam_mkt.mkt_bill" + where, java.math.BigDecimal.class, args));
         return Result.success(data);
+    }
+
+    @PostMapping("/bills/{id}/pay-intent")
+    public Result<Map<String, Object>> payIntent(@PathVariable long id) {
+        if (paymentGatewayUrl == null || paymentGatewayUrl.isBlank()) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "未配置支付渠道");
+        }
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_mkt.mkt_bill WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "账单不存在");
+        if (!"PENDING".equals(String.valueOf(rows.get(0).get("status")))) throw new com.dam.platform.common.exception.BusinessException(409, "账单不是待支付状态");
+        try {
+            Map<?, ?> response = org.springframework.web.client.RestClient.create(paymentGatewayUrl).post()
+                    .body(Map.of("billId", id, "amount", rows.get(0).get("amount"), "subject", "DAM账单-" + id))
+                    .retrieve().body(Map.class);
+            return Result.success(response == null ? Map.of() : (Map<String, Object>) response);
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "支付渠道调用失败: " + e.getMessage());
+        }
     }
 
     @PostMapping("/bills/{id}/pay")

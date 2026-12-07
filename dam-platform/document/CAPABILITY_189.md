@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 164 |
-| 部分实现 | 25 |
+| 已实现 | 165 |
+| 部分实现 | 24 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -160,7 +160,7 @@
 | 130 | 数据服务与市场 | MKT-数据市场 | 订阅 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 131 | 数据服务与市场 | MKT-数据市场 | 审批 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 132 | 数据服务与市场 | MKT-数据市场 | 计量 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
-| 133 | 数据服务与市场 | MKT-数据市场 | 计费 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
+| 133 | 数据服务与市场 | MKT-数据市场 | 计费 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 134 | 数据服务与市场 | MKT-数据市场 | 评价 | 已实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 135 | AI与知识 | KNO-知识中心 | 知识分类 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 136 | AI与知识 | KNO-知识中心 | 业务术语 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
