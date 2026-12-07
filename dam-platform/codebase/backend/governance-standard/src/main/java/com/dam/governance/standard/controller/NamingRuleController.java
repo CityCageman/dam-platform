@@ -45,6 +45,29 @@ public class NamingRuleController {
         return Result.success(Map.of("valid", valid, "value", value == null ? "" : value, "pattern", pattern));
     }
 
+    @PostMapping("/audit")
+    public Result<Map<String, Object>> audit(@RequestBody(required = false) Map<String, Object> b) {
+        String targetType = b == null || b.get("targetType") == null ? null : String.valueOf(b.get("targetType"));
+        List<Map<String, Object>> rules = jdbc.queryForList("SELECT * FROM dam_dgp.standard_naming_rule WHERE status='ACTIVE'");
+        List<Map<String, Object>> standards = jdbc.queryForList("SELECT id,code_table_code,code_table_name FROM dam_dgp.standard_code_table WHERE status=1");
+        List<Map<String, Object>> violations = new ArrayList<>();
+        for (Map<String, Object> rule : rules) {
+            String ruleType = String.valueOf(rule.get("target_type"));
+            if (targetType != null && !targetType.isBlank() && !"ALL".equals(ruleType) && !targetType.equals(ruleType)) continue;
+            Pattern pattern;
+            try { pattern = Pattern.compile(String.valueOf(rule.get("pattern"))); } catch (Exception e) { continue; }
+            for (Map<String, Object> std : standards) {
+                String code = std.get("code_table_code") == null ? "" : String.valueOf(std.get("code_table_code"));
+                String name = std.get("code_table_name") == null ? "" : String.valueOf(std.get("code_table_name"));
+                if (!pattern.matcher(code).matches()) {
+                    violations.add(Map.of("standardId", std.get("id"), "code", code, "name", name,
+                            "ruleId", rule.get("id"), "ruleName", rule.get("name")));
+                }
+            }
+        }
+        return Result.success(Map.of("checked", standards.size(), "violations", violations));
+    }
+
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_dgp.standard_naming_rule WHERE id=?", id);

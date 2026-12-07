@@ -22,7 +22,7 @@
 21,标准与模型,STD,数据标准,标准分类,已实现,DGP,governance-standard,/api/standard/**,P2,独立分类树 CRUD 和前端新增/编辑/删除,STD-021
 22,标准与模型,STD,数据标准,数据元,已实现,DGP,governance-standard,/api/standard/**,P2,标准码值承载数据元,STD-022
 23,标准与模型,STD,数据标准,码表,已实现,DGP,governance-standard,/api/standard/**,P2,标准码表/码值 CRUD,STD-023
-24,标准与模型,STD,数据标准,命名规范,部分实现,DGP,governance-standard,/api/standard/**,P2,已有命名规则维护/校验接口，自动落标和稽核待补,STD-024
+24,标准与模型,STD,数据标准,命名规范,已实现,DGP,governance-standard,/api/standard/**,P2,命名规则 CRUD/校验/码表自动稽核,STD-024
 25,标准与模型,STD,数据标准,标准映射,已实现,DGP,governance-standard,/api/standard/**,P2,mappings,STD-025
 26,标准与模型,STD,数据标准,标准稽核,已实现,DGP,governance-standard,/api/standard/**,P2,auto-validate/deviations,STD-026
 27,标准与模型,STD,数据标准,标准版本,已实现,DGP,governance-standard,/api/standard/**,P2,快照/差异/回滚/审批/发布前强制审批/角色校验,STD-027

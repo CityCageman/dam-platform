@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 151 |
-| 部分实现 | 38 |
+| 已实现 | 152 |
+| 部分实现 | 37 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -51,7 +51,7 @@
 | 21 | 标准与模型 | STD-数据标准 | 标准分类 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 22 | 标准与模型 | STD-数据标准 | 数据元 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 23 | 标准与模型 | STD-数据标准 | 码表 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
-| 24 | 标准与模型 | STD-数据标准 | 命名规范 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
+| 24 | 标准与模型 | STD-数据标准 | 命名规范 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 25 | 标准与模型 | STD-数据标准 | 标准映射 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 26 | 标准与模型 | STD-数据标准 | 标准稽核 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 27 | 标准与模型 | STD-数据标准 | 标准版本 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
