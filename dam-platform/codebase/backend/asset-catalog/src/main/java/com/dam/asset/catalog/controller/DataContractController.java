@@ -81,6 +81,14 @@ public class DataContractController {
                     String type = String.valueOf(field.get("type")).toLowerCase();
                     if (type.contains("int") && !(value instanceof Number)) errors.add(name + " 应为整数");
                     if (type.contains("bool") && !(value instanceof Boolean)) errors.add(name + " 应为布尔值");
+                    if (type.contains("string") || type.contains("text") || type.contains("varchar")) {
+                        String text = String.valueOf(value);
+                        if (field.get("maxLength") instanceof Number n && text.length() > n.intValue()) errors.add(name + " 长度超过 " + n.intValue());
+                        if (field.get("pattern") != null && !text.matches(String.valueOf(field.get("pattern")))) errors.add(name + " 格式不匹配");
+                    }
+                }
+                if (value != null && field.get("enum") instanceof List<?> values && !values.contains(value)) {
+                    errors.add(name + " 不在枚举范围");
                 }
             }
         } catch (Exception e) {
