@@ -2143,6 +2143,59 @@ paths:
           application/json:
             schema:
               type: object
+  /api/task-center/dependencies:
+    get:
+      tags:
+      - platform-task-center
+      summary: GET /api/task-center/dependencies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - platform-task-center
+      summary: POST /api/task-center/dependencies
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/task-center/dependencies/{id}:
+    delete:
+      tags:
+      - platform-task-center
+      summary: DELETE /api/task-center/dependencies/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/task-center/instances:
     get:
       tags:

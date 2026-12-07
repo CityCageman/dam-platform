@@ -34,6 +34,30 @@ public class TaskOpsController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_alert WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
+    @GetMapping("/dependencies")
+    public Result<List<Map<String, Object>>> dependencies(@RequestParam(required = false) Long taskId) {
+        if (taskId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_dependency ORDER BY id DESC"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_dependency WHERE task_id=?", taskId));
+    }
+
+    @PostMapping("/dependencies")
+    public Result<Void> addDependency(@RequestBody Map<String, Object> b) {
+        Long taskId = b.get("taskId") == null ? null : ((Number) b.get("taskId")).longValue();
+        Long dependsOn = b.get("dependsOnTaskId") == null ? null : ((Number) b.get("dependsOnTaskId")).longValue();
+        if (taskId == null || dependsOn == null || taskId.equals(dependsOn)) throw new com.dam.platform.common.exception.BusinessException(400, "任务依赖不合法");
+        if (jdbc.queryForObject("SELECT COUNT(*) FROM dam_dpm.task_dependency WHERE task_id=? AND depends_on_task_id=?", Integer.class, dependsOn, taskId) > 0) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "依赖成环");
+        }
+        jdbc.update("INSERT INTO dam_dpm.task_dependency(task_id,depends_on_task_id) VALUES(?,?) ON CONFLICT DO NOTHING", taskId, dependsOn);
+        return Result.success();
+    }
+
+    @DeleteMapping("/dependencies/{id}")
+    public Result<Void> deleteDependency(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_dpm.task_dependency WHERE id=?", id);
+        return Result.success();
+    }
+
     @GetMapping("/slas")
     public Result<List<Map<String, Object>>> slas() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.task_sla ORDER BY id DESC"));

@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 185 |
-| 部分实现 | 4 |
+| 已实现 | 186 |
+| 部分实现 | 3 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -191,7 +191,7 @@
 | 161 | 平台与运维 | TC-任务中心 | 任务日志 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 162 | 平台与运维 | TC-任务中心 | 重试 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 163 | 平台与运维 | TC-任务中心 | 取消 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
-| 164 | 平台与运维 | TC-任务中心 | 任务依赖 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
+| 164 | 平台与运维 | TC-任务中心 | 任务依赖 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 165 | 平台与运维 | TC-任务中心 | 任务日历 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 166 | 平台与运维 | TC-任务中心 | 告警 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 167 | 平台与运维 | TC-任务中心 | SLA | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |

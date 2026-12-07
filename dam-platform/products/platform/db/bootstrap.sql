@@ -2691,6 +2691,37 @@ ALTER SEQUENCE dam_dpm.task_calendar_id_seq OWNED BY dam_dpm.task_calendar.id;
 
 
 --
+-- Name: task_dependency; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.task_dependency (
+    id bigint NOT NULL,
+    task_id bigint NOT NULL,
+    depends_on_task_id bigint NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: task_dependency_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.task_dependency_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: task_dependency_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.task_dependency_id_seq OWNED BY dam_dpm.task_dependency.id;
+
+
+--
 -- Name: task_sla; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -3669,6 +3700,13 @@ ALTER TABLE ONLY dam_dpm.task_calendar ALTER COLUMN id SET DEFAULT nextval('dam_
 
 
 --
+-- Name: task_dependency id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_dependency ALTER COLUMN id SET DEFAULT nextval('dam_dpm.task_dependency_id_seq'::regclass);
+
+
+--
 -- Name: task_sla id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -4095,6 +4133,22 @@ ALTER TABLE ONLY dam_dpm.task_calendar
 
 ALTER TABLE ONLY dam_dpm.task_calendar
     ADD CONSTRAINT task_calendar_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: task_dependency task_dependency_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_dependency
+    ADD CONSTRAINT task_dependency_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: task_dependency task_dependency_task_id_depends_on_task_id_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_dependency
+    ADD CONSTRAINT task_dependency_task_id_depends_on_task_id_key UNIQUE (task_id, depends_on_task_id);
 
 
 --
