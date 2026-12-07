@@ -90,6 +90,53 @@ public class ReportDeliveryController {
         }
     }
 
+    @PostMapping("/{id}/export/async")
+    public Result<Map<String, Object>> exportAsync(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        Long taskId = jdbc.queryForObject("INSERT INTO dam_dan.report_export_task(report_id,format,status) VALUES(?, 'CSV', 'RUNNING') RETURNING id", Long.class, id);
+        java.util.concurrent.CompletableFuture.runAsync(() -> {
+            try {
+                Map<String, Object> result = reportService.run(id, Map.of(), null);
+                Object columnsRaw = result.get("columns");
+                Object rowsRaw = result.get("rows");
+                List<String> columns = new ArrayList<>();
+                if (columnsRaw instanceof List<?> list) for (Object c : list) columns.add(String.valueOf(c));
+                StringBuilder csv = new StringBuilder();
+                csv.append(String.join(",", columns.stream().map(this::escape).toList())).append("\n");
+                if (rowsRaw instanceof List<?> rows) for (Object rowObj : rows) {
+                    if (!(rowObj instanceof Map<?, ?> row)) continue;
+                    for (int i = 0; i < columns.size(); i++) {
+                        if (i > 0) csv.append(',');
+                        csv.append(escape(row.get(columns.get(i))));
+                    }
+                    csv.append('\n');
+                }
+                java.nio.file.Path dir = java.nio.file.Path.of(System.getProperty("java.io.tmpdir"), "dam-exports");
+                java.nio.file.Files.createDirectories(dir);
+                java.nio.file.Path file = dir.resolve("report-" + id + "-" + taskId + ".csv");
+                java.nio.file.Files.writeString(file, csv.toString(), java.nio.charset.StandardCharsets.UTF_8);
+                jdbc.update("UPDATE dam_dan.report_export_task SET status='SUCCESS',file_path=?,finished_at=CURRENT_TIMESTAMP WHERE id=?", file.toString(), taskId);
+            } catch (Exception e) {
+                jdbc.update("UPDATE dam_dan.report_export_task SET status='FAILED',error=?,finished_at=CURRENT_TIMESTAMP WHERE id=?", e.getMessage(), taskId);
+            }
+        });
+        return Result.success(Map.of("taskId", taskId, "status", "RUNNING"));
+    }
+
+    @GetMapping("/exports/{taskId}")
+    public Result<Map<String, Object>> exportTask(@PathVariable long taskId) {
+        return Result.success(jdbc.queryForMap("SELECT * FROM dam_dan.report_export_task WHERE id=?", taskId));
+    }
+
+    @GetMapping("/exports/{taskId}/download")
+    public ResponseEntity<byte[]> downloadExport(@PathVariable long taskId) throws Exception {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dan.report_export_task WHERE id=?", taskId);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "导出任务不存在");
+        if (!"SUCCESS".equals(String.valueOf(rows.get(0).get("status")))) throw new com.dam.platform.common.exception.BusinessException(409, "导出任务未完成");
+        byte[] bytes = java.nio.file.Files.readAllBytes(java.nio.file.Path.of(String.valueOf(rows.get(0).get("file_path"))));
+        return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report-export-" + taskId + ".csv")
+                .contentType(MediaType.parseMediaType("text/csv;charset=UTF-8")).body(bytes);
+    }
+
     @GetMapping("/{id}/subscriptions")
     public Result<List<Map<String, Object>>> subscriptions(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_subscription WHERE report_id=? ORDER BY id DESC", id));

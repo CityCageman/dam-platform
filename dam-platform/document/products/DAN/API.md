@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（65 个）
+## 端点清单（68 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -41,6 +41,8 @@ token: <JWT>
 | analytics-report | GET | `/api/catalog/reports/cards` |
 | analytics-report | GET | `/api/catalog/reports/delivery-logs` |
 | analytics-report | GET | `/api/catalog/reports/dimensions` |
+| analytics-report | GET | `/api/catalog/reports/exports/{taskId}` |
+| analytics-report | GET | `/api/catalog/reports/exports/{taskId}/download` |
 | analytics-report | GET | `/api/catalog/reports/lineage/all` |
 | analytics-report | POST | `/api/catalog/reports/self-service/query` |
 | analytics-report | GET | `/api/catalog/reports/subscriptions` |
@@ -51,6 +53,7 @@ token: <JWT>
 | analytics-report | PUT | `/api/catalog/reports/{id}` |
 | analytics-report | POST | `/api/catalog/reports/{id}/drill` |
 | analytics-report | POST | `/api/catalog/reports/{id}/export` |
+| analytics-report | POST | `/api/catalog/reports/{id}/export/async` |
 | analytics-report | POST | `/api/catalog/reports/{id}/export/excel` |
 | analytics-report | GET | `/api/catalog/reports/{id}/layout` |
 | analytics-report | PUT | `/api/catalog/reports/{id}/layout` |
