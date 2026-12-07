@@ -76,6 +76,18 @@ public class MarketBillingController {
         return Result.success();
     }
 
+    @PostMapping("/payments/callback")
+    public Result<Map<String, Object>> paymentCallback(@RequestBody Map<String, Object> b) {
+        Long billId = b.get("billId") instanceof Number n ? n.longValue() : null;
+        String status = b.get("status") == null ? "SUCCESS" : String.valueOf(b.get("status"));
+        if (billId == null) throw new com.dam.platform.common.exception.BusinessException(400, "billId 必填");
+        if ("SUCCESS".equals(status)) {
+            jdbc.update("UPDATE dam_mkt.mkt_bill SET status='PAID',payment_method=?,transaction_no=?,paid_at=CURRENT_TIMESTAMP WHERE id=? AND status='PENDING'",
+                    b.getOrDefault("paymentMethod", "CHANNEL"), b.get("transactionNo"), billId);
+        }
+        return Result.success(Map.of("billId", billId, "status", status));
+    }
+
     @GetMapping("/refunds")
     public Result<List<Map<String, Object>>> refunds(@RequestParam(required = false) Long billId) {
         if (billId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_refund ORDER BY id DESC LIMIT 500"));
