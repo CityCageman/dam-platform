@@ -42,6 +42,26 @@ public class ModelProviderController {
         return Result.success();
     }
 
+    @PostMapping("/providers/{id}/check")
+    public Result<Map<String, Object>> checkProvider(@PathVariable long id) throws Exception {
+        JdbcTemplate jdbc = requireJdbc();
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_ai.model_provider WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "供应商不存在");
+        String baseUrl = String.valueOf(rows.get(0).get("base_url"));
+        long start = System.currentTimeMillis();
+        String status = "DOWN";
+        try {
+            java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(3)).build();
+            java.net.http.HttpResponse<Void> response = client.send(
+                    java.net.http.HttpRequest.newBuilder(java.net.URI.create(baseUrl)).timeout(java.time.Duration.ofSeconds(5)).GET().build(),
+                    java.net.http.HttpResponse.BodyHandlers.discarding());
+            if (response.statusCode() < 500) status = "UP";
+        } catch (Exception ignored) { }
+        long latency = System.currentTimeMillis() - start;
+        jdbc.update("UPDATE dam_ai.model_provider SET status=? WHERE id=?", status, id);
+        return Result.success(Map.of("id", id, "status", status, "latencyMs", latency));
+    }
+
     @GetMapping("/routes")
     public Result<List<Map<String, Object>>> routes() {
         JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
