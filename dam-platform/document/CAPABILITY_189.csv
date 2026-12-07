@@ -185,6 +185,6 @@
 184,平台与运维,OBS,可观测与告警,服务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有服务记录、HTTP 健康采集和告警规则,OBS-184
 185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有任务运行记录和查询接口，自动采集待补,OBS-185
 186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有日志查询/本地文件增量采集/偏移持久化,OBS-186
-187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有链路记录/按traceId查询、网关采集、透传和下游异步上报,OBS-187
+187,平台与运维,OBS,可观测与告警,链路,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有链路记录/按traceId查询、父子span、网关采集、透传和下游异步上报,OBS-187
 188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有指标记录/查询和 HTTP 健康指标写入,OBS-188
 189,平台与运维,OBS,可观测与告警,告警,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有告警规则/阈值评估/告警记录/系统通知，邮件短信渠道待补,OBS-189

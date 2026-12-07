@@ -42,6 +42,7 @@ public class TraceContextFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String traceId = request.getHeader("X-Trace-Id");
         if (traceId == null || traceId.isBlank()) traceId = UUID.randomUUID().toString().replace("-", "");
+        String parentSpanId = request.getHeader("X-Parent-Span-Id");
         MDC.put("traceId", traceId);
         response.setHeader("X-Trace-Id", traceId);
         long start = System.currentTimeMillis();
@@ -55,11 +56,13 @@ public class TraceContextFilter extends OncePerRequestFilter {
                 String status = String.valueOf(response.getStatus());
                 long durationMs = duration;
                 String finalTraceId = traceId;
+                String finalParent = parentSpanId;
                 reporter.submit(() -> {
                     try {
                         RestClient.create(observabilityUrl).post().uri("/api/observability/traces")
                                 .body(Map.of("traceId", finalTraceId, "serviceName", serviceName,
-                                        "spanName", method + " " + uri, "status", status, "durationMs", durationMs))
+                                        "spanName", method + " " + uri, "status", status, "durationMs", durationMs,
+                                        "parentSpanId", finalParent == null ? "" : finalParent))
                                 .retrieve().toBodilessEntity();
                     } catch (Exception e) {
                         log.warn("trace 上报失败: {}", e.getMessage());

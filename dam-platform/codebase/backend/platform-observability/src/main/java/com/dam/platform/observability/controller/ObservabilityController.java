@@ -130,8 +130,8 @@ public class ObservabilityController {
 
     @PostMapping("/traces")
     public Result<Void> createTrace(@RequestBody Map<String, Object> b) {
-        jdbc.update("INSERT INTO dam_obs.obs_trace(trace_id,service_name,span_name,status,duration_ms) VALUES(?,?,?,?,?)",
-                text(b, "traceId"), text(b, "serviceName"), text(b, "spanName"), textOr(b, "status", "UNKNOWN"), integer(b, "durationMs"));
+        jdbc.update("INSERT INTO dam_obs.obs_trace(trace_id,service_name,span_name,status,duration_ms,parent_span_id) VALUES(?,?,?,?,?,?)",
+                text(b, "traceId"), text(b, "serviceName"), text(b, "spanName"), textOr(b, "status", "UNKNOWN"), integer(b, "durationMs"), text(b, "parentSpanId"));
         return Result.success();
     }
 

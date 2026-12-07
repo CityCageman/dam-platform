@@ -34,7 +34,7 @@ public class TraceCollectorFilter implements GlobalFilter, Ordered {
         String path = exchange.getRequest().getURI().getPath();
         String method = exchange.getRequest().getMethod().name();
         ServerWebExchange mutated = exchange.mutate()
-                .request(r -> r.header("X-Trace-Id", traceId)).build();
+                .request(r -> r.header("X-Trace-Id", traceId).header("X-Parent-Span-Id", traceId)).build();
         return chain.filter(mutated).doFinally(signal -> {
             if (observabilityUrl == null || observabilityUrl.isBlank()) return;
             long duration = System.currentTimeMillis() - start;

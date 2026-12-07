@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_obs.obs_trace ADD COLUMN IF NOT EXISTS parent_span_id VARCHAR(128);
+COMMIT;
