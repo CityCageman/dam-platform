@@ -87,6 +87,10 @@ public class MarketBillingController {
         if (billId == null) throw new com.dam.platform.common.exception.BusinessException(400, "billId 必填");
         String transactionNo = b.get("transactionNo") == null ? null : String.valueOf(b.get("transactionNo"));
         if (callbackSecret != null && !callbackSecret.isBlank()) {
+            Object tsObj = b.get("timestamp");
+            if (!(tsObj instanceof Number n) || Math.abs(System.currentTimeMillis() / 1000 - n.longValue()) > 300) {
+                throw new com.dam.platform.common.exception.BusinessException(401, "支付回调时间戳无效");
+            }
             String expected = hmac(billId + "|" + transactionNo + "|" + status, callbackSecret);
             if (signature == null || !java.security.MessageDigest.isEqual(expected.getBytes(java.nio.charset.StandardCharsets.UTF_8), signature.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
                 throw new com.dam.platform.common.exception.BusinessException(401, "支付回调签名无效");
