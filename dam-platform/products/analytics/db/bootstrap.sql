@@ -76,6 +76,40 @@ ALTER SEQUENCE dam_dan.metric_approval_id_seq OWNED BY dam_dan.metric_approval.i
 
 
 --
+-- Name: metric_category; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_category (
+    id bigint NOT NULL,
+    parent_id bigint,
+    code character varying(64) NOT NULL,
+    name character varying(128) NOT NULL,
+    sort_order integer DEFAULT 0,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: metric_category_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_category_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_category_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_category_id_seq OWNED BY dam_dan.metric_category.id;
+
+
+--
 -- Name: metric_lineage; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2855,6 +2889,13 @@ ALTER TABLE ONLY dam_dan.metric_approval ALTER COLUMN id SET DEFAULT nextval('da
 
 
 --
+-- Name: metric_category id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_category ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_category_id_seq'::regclass);
+
+
+--
 -- Name: metric_lineage id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3056,6 +3097,22 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 ALTER TABLE ONLY dam_dan.metric_approval
     ADD CONSTRAINT metric_approval_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_category metric_category_code_key; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_category
+    ADD CONSTRAINT metric_category_code_key UNIQUE (code);
+
+
+--
+-- Name: metric_category metric_category_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_category
+    ADD CONSTRAINT metric_category_pkey PRIMARY KEY (id);
 
 
 --
