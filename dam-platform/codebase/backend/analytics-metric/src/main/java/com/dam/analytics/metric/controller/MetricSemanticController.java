@@ -65,10 +65,17 @@ public class MetricSemanticController {
             if (!column.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new com.dam.platform.common.exception.BusinessException(400, "维度不合法");
             select.add(column + " AS " + dim); group.add(column);
         }
+        if (b != null && b.get("timeGrain") != null) {
+            List<Map<String, Object>> grains = jdbc.queryForList("SELECT * FROM dam_dan.metric_time_grain WHERE code=?", String.valueOf(b.get("timeGrain")));
+            if (grains.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(400, "时间粒度不存在");
+            String expr = String.valueOf(grains.get(0).get("expression"));
+            if (expr.contains(";") || expr.contains("--")) throw new com.dam.platform.common.exception.BusinessException(400, "时间粒度表达式不合法");
+            select.add(expr + " AS time_grain"); group.add(expr);
+        }
         var metrics = model.path("metrics");
         metrics.fieldNames().forEachRemaining(name -> {
             String expr = metrics.path(name).asText();
-            if (!expr.matches("[A-Za-z0-9_(),.* +\\-]+")) throw new com.dam.platform.common.exception.BusinessException(400, "指标表达式不合法");
+            if (expr.contains(";") || expr.contains("--")) throw new com.dam.platform.common.exception.BusinessException(400, "时间粒度表达式不合法");
             select.add(expr + " AS " + name);
         });
         if (select.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(400, "模型没有指标");
