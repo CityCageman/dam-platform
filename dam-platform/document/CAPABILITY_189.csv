@@ -99,7 +99,7 @@
 98,数据治理,LIF,数据生命周期,成本分析,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,已有成本录入/汇总接口，成本分摊和预测待补,LIF-098
 99,指标与分析,MET,指标中心,指标分类,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标分类 CRUD/树,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
-101,指标与分析,MET,指标中心,计算公式,部分实现,DAN,analytics-metric,/api/metrics/**,P3,有定义，无完整公式模型,MET-101
+101,指标与分析,MET,指标中心,计算公式,已实现,DAN,analytics-metric,/api/metrics/**,P3,公式 CRUD + 变量表达式求值,MET-101
 102,指标与分析,MET,指标中心,取数规则,部分实现,DAN,analytics-metric,/api/metrics/**,P3,AI SQL/执行,MET-102
 103,指标与分析,MET,指标中心,统计维度,部分实现,DAN,analytics-metric,/api/metrics/**,P3,报表维度,MET-103
 104,指标与分析,MET,指标中心,时间粒度,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有时间粒度配置接口，指标计算引擎接入待补,MET-104

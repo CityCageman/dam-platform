@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 130 |
-| 部分实现 | 59 |
+| 已实现 | 131 |
+| 部分实现 | 58 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -128,7 +128,7 @@
 | 98 | 数据治理 | LIF-数据生命周期 | 成本分析 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 99 | 指标与分析 | MET-指标中心 | 指标分类 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 100 | 指标与分析 | MET-指标中心 | 指标定义 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 101 | 指标与分析 | MET-指标中心 | 计算公式 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 101 | 指标与分析 | MET-指标中心 | 计算公式 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 102 | 指标与分析 | MET-指标中心 | 取数规则 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 103 | 指标与分析 | MET-指标中心 | 统计维度 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 104 | 指标与分析 | MET-指标中心 | 时间粒度 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
