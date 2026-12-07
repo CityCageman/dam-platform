@@ -100,7 +100,7 @@
 99,指标与分析,MET,指标中心,指标分类,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标分类 CRUD/树,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
 101,指标与分析,MET,指标中心,计算公式,已实现,DAN,analytics-metric,/api/metrics/**,P3,公式 CRUD + 变量表达式求值,MET-101
-102,指标与分析,MET,指标中心,取数规则,部分实现,DAN,analytics-metric,/api/metrics/**,P3,AI SQL/执行,MET-102
+102,指标与分析,MET,指标中心,取数规则,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标 SQL/reportSpec/维度/时间粒度,MET-102
 103,指标与分析,MET,指标中心,统计维度,已实现,DAN,analytics-metric,/api/metrics/**,P3,模型维度映射/聚合查询,MET-103
 104,指标与分析,MET,指标中心,时间粒度,已实现,DAN,analytics-metric,/api/metrics/**,P3,时间粒度配置/查询聚合,MET-104
 105,指标与分析,MET,指标中心,指标版本,已实现,DAN,analytics-metric,/api/metrics/**,P3,版本创建/审批/发布校验/审批角色/通知,MET-105
