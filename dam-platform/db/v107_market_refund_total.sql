@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS refunded_total NUMERIC(18,2) DEFAULT 0;
+COMMIT;

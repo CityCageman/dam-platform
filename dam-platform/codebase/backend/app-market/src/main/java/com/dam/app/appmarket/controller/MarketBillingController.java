@@ -60,15 +60,18 @@ public class MarketBillingController {
     public Result<Void> refund(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
         List<Map<String, Object>> bills = jdbc.queryForList("SELECT status FROM dam_mkt.mkt_bill WHERE id=?", id);
         if (bills.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "账单不存在");
-        if (!"PAID".equals(String.valueOf(bills.get(0).get("status")))) throw new com.dam.platform.common.exception.BusinessException(400, "仅已支付账单可退款");
+        String current = String.valueOf(bills.get(0).get("status"));
+        if (!"PAID".equals(current) && !"PARTIAL_REFUND".equals(current)) throw new com.dam.platform.common.exception.BusinessException(400, "仅已支付/部分退款账单可退款");
         java.math.BigDecimal amount = b != null && b.get("amount") instanceof Number n
                 ? java.math.BigDecimal.valueOf(n.doubleValue())
                 : jdbc.queryForObject("SELECT amount FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
         String reason = b == null || b.get("reason") == null ? null : String.valueOf(b.get("reason"));
         java.math.BigDecimal total = jdbc.queryForObject("SELECT amount FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
-        String status = amount.compareTo(total) < 0 ? "PARTIAL_REFUND" : "REFUNDED";
-        jdbc.update("UPDATE dam_mkt.mkt_bill SET status=?,refund_amount=?,refund_reason=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
-                status, amount, reason, id);
+        java.math.BigDecimal previous = jdbc.queryForObject("SELECT COALESCE(refunded_total,0) FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
+        java.math.BigDecimal refunded = previous.add(amount);
+        String status = refunded.compareTo(total) < 0 ? "PARTIAL_REFUND" : "REFUNDED";
+        jdbc.update("UPDATE dam_mkt.mkt_bill SET status=?,refund_amount=?,refund_reason=?,refunded_total=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
+                status, amount, reason, refunded, id);
         return Result.success();
     }
 
