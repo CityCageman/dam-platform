@@ -31,10 +31,11 @@ public class TraceCollectorFilter implements GlobalFilter, Ordered {
     public Mono<Void> filter(org.springframework.web.server.ServerWebExchange exchange, GatewayFilterChain chain) {
         long start = System.currentTimeMillis();
         String traceId = UUID.randomUUID().toString().replace("-", "");
+        String spanId = UUID.randomUUID().toString().replace("-", "");
         String path = exchange.getRequest().getURI().getPath();
         String method = exchange.getRequest().getMethod().name();
         ServerWebExchange mutated = exchange.mutate()
-                .request(r -> r.header("X-Trace-Id", traceId).header("X-Parent-Span-Id", traceId)).build();
+                .request(r -> r.header("X-Trace-Id", traceId).header("X-Span-Id", spanId)).build();
         return chain.filter(mutated).doFinally(signal -> {
             if (observabilityUrl == null || observabilityUrl.isBlank()) return;
             long duration = System.currentTimeMillis() - start;
@@ -43,7 +44,8 @@ public class TraceCollectorFilter implements GlobalFilter, Ordered {
             Mono.fromRunnable(() -> client.post()
                     .uri(observabilityUrl + "/api/observability/traces")
                     .bodyValue(Map.of("traceId", traceId, "serviceName", "gateway",
-                            "spanName", method + " " + path, "status", status, "durationMs", duration))
+                            "spanName", method + " " + path, "status", status, "durationMs", duration,
+                            "spanId", spanId))
                     .retrieve().toBodilessEntity().block())
                     .subscribeOn(Schedulers.boundedElastic()).subscribe();
         });

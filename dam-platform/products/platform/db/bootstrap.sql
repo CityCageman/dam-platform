@@ -3144,7 +3144,8 @@ CREATE TABLE dam_obs.obs_trace (
     status character varying(16) DEFAULT 'UNKNOWN'::character varying,
     duration_ms bigint DEFAULT 0,
     started_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
-    parent_span_id character varying(128)
+    parent_span_id character varying(128),
+    span_id character varying(128)
 );
 
 

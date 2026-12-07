@@ -42,9 +42,12 @@ public class TraceContextFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String traceId = request.getHeader("X-Trace-Id");
         if (traceId == null || traceId.isBlank()) traceId = UUID.randomUUID().toString().replace("-", "");
-        String parentSpanId = request.getHeader("X-Parent-Span-Id");
+        String parentSpanId = request.getHeader("X-Span-Id");
+        if (parentSpanId == null || parentSpanId.isBlank()) parentSpanId = request.getHeader("X-Parent-Span-Id");
+        String spanId = UUID.randomUUID().toString().replace("-", "");
         MDC.put("traceId", traceId);
         response.setHeader("X-Trace-Id", traceId);
+        response.setHeader("X-Span-Id", spanId);
         long start = System.currentTimeMillis();
         try {
             chain.doFilter(request, response);
@@ -57,12 +60,14 @@ public class TraceContextFilter extends OncePerRequestFilter {
                 long durationMs = duration;
                 String finalTraceId = traceId;
                 String finalParent = parentSpanId;
+                String finalSpanId = spanId;
                 reporter.submit(() -> {
                     try {
                         RestClient.create(observabilityUrl).post().uri("/api/observability/traces")
                                 .body(Map.of("traceId", finalTraceId, "serviceName", serviceName,
                                         "spanName", method + " " + uri, "status", status, "durationMs", durationMs,
-                                        "parentSpanId", finalParent == null ? "" : finalParent))
+                                        "parentSpanId", finalParent == null ? "" : finalParent,
+                                        "spanId", finalSpanId))
                                 .retrieve().toBodilessEntity();
                     } catch (Exception e) {
                         log.warn("trace 上报失败: {}", e.getMessage());
