@@ -30,6 +30,9 @@ public class ModelGatewayService {
     private final ModelGatewayClient agentClient;
     private final ModelGatewayProperties properties;
     private final ModelProviderRegistry providerRegistry;
+
+    @org.springframework.beans.factory.annotation.Value("${dam.ai.max-retries:1}")
+    private int maxRetries;
     private final ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /** 流式转发线程池（阻塞式 HTTP 调用在独立线程执行，避免占用 Servlet 线程） */
@@ -78,6 +81,8 @@ public class ModelGatewayService {
     public ChatCompletionResponse complete(ChatRequest request) {
         ModelConfigProperties resolved = providerRegistry.resolve(request.getAgentType());
         final ModelConfigProperties config = resolved == null ? properties.of(request.getAgentType()) : resolved;
+        Exception last = null;
+        for (int attempt = 0; attempt <= Math.max(0, maxRetries); attempt++) {
         try {
             ChatCompletionResponse response = agentClient.complete(config, request.getMessages(), request.getModel(), request.getTemperature(), request.getMaxTokens());
             try {
@@ -87,9 +92,12 @@ public class ModelGatewayService {
             } catch (Exception ignored) { }
             return response;
         } catch (Exception e) {
-            log.error("智能体一次性调用失败", e);
-            throw new BusinessException("智能体调用失败: " + e.getMessage());
+            last = e;
+            if (attempt < maxRetries) log.warn("智能体调用失败，准备重试: attempt={}, error={}", attempt + 1, e.getMessage());
         }
+        }
+        log.error("智能体一次性调用失败", last);
+        throw new BusinessException("智能体调用失败: " + (last == null ? "未知错误" : last.getMessage()));
     }
 
     /** 发送一个 SSE 事件，失败（客户端断开）时抛异常以终止上游读取 */
