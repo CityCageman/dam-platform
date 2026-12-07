@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_dgp.quality_issue ADD COLUMN IF NOT EXISTS due_at TIMESTAMP;
+COMMIT;

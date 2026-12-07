@@ -48,11 +48,16 @@ public class QualityClosureController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_issue WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
+    @GetMapping("/issues/overdue")
+    public Result<List<Map<String, Object>>> overdueIssues() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.quality_issue WHERE status='OPEN' AND due_at < CURRENT_TIMESTAMP ORDER BY due_at"));
+    }
+
     @PostMapping("/issues")
     public Result<Void> createIssue(@RequestBody Map<String, Object> b) {
         String assignee = text(b, "assignee");
         if (assignee == null || assignee.isBlank()) assignee = "data_ops";
-        jdbc.update("INSERT INTO dam_dgp.quality_issue(alert_id,title,assignee,status,ticket_id) VALUES(?,?,?,?,?)",
+        jdbc.update("INSERT INTO dam_dgp.quality_issue(alert_id,title,assignee,status,ticket_id,due_at) VALUES(?,?,?,?,?,CURRENT_TIMESTAMP + INTERVAL '3 days')",
                 lng(b, "alertId"), text(b, "title"), assignee, textOr(b, "status", "OPEN"), text(b, "ticketId"));
         try {
             jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",

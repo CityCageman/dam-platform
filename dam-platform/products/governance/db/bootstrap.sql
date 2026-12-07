@@ -406,7 +406,8 @@ CREATE TABLE dam_dgp.quality_issue (
     status character varying(16) DEFAULT 'OPEN'::character varying,
     ticket_id character varying(128),
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
-    closed_at timestamp without time zone
+    closed_at timestamp without time zone,
+    due_at timestamp without time zone
 );
 
 
