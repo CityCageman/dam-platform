@@ -44,6 +44,25 @@ public class ReportSelfServiceController {
         return Result.success();
     }
 
+    @PostMapping("/{id}/lineage/parse")
+    public Result<Map<String, Object>> parseLineage(@PathVariable long id) {
+        List<Map<String, Object>> reports = jdbc.queryForList("SELECT sql_content FROM dam_dan.report_catalog WHERE id=? AND deleted_at IS NULL", id);
+        if (reports.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "报表不存在");
+        String sql = reports.get(0).get("sql_content") == null ? "" : String.valueOf(reports.get(0).get("sql_content"));
+        java.util.Set<String> tables = new java.util.LinkedHashSet<>();
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("(?i)\\b(?:from|join)\\s+([a-zA-Z_][a-zA-Z0-9_.]*)").matcher(sql);
+        while (matcher.find()) {
+            String table = matcher.group(1);
+            if (table.contains(".")) table = table.substring(table.lastIndexOf('.') + 1);
+            tables.add(table);
+        }
+        jdbc.update("DELETE FROM dam_dan.report_lineage WHERE report_id=? AND source_type='TABLE_AUTO'", id);
+        for (String table : tables) {
+            jdbc.update("INSERT INTO dam_dan.report_lineage(report_id,source_type,source_name) VALUES(?, 'TABLE_AUTO', ?)", id, table);
+        }
+        return Result.success(Map.of("reportId", id, "tables", tables));
+    }
+
     @GetMapping("/{id}/lineage")
     public Result<List<Map<String, Object>>> lineage(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_lineage WHERE report_id=? ORDER BY id DESC", id));
