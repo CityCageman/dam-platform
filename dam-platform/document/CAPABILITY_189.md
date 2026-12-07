@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 188 |
-| 部分实现 | 1 |
+| 已实现 | 189 |
+| 部分实现 | 0 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -65,7 +65,7 @@
 | 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 37 | 数据工程 | INT-数据集成 | 批量同步 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 39 | 数据工程 | INT-数据集成 | 文件接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 40 | 数据工程 | INT-数据集成 | API接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 41 | 数据工程 | INT-数据集成 | 消息接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |

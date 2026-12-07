@@ -36,7 +36,7 @@
 35,标准与模型,MDL,数据建模,DDL管理,已实现,DPP,processing-model,/api/catalog/models/**,P2,DDL 生成/保存/仅 CREATE/ALTER 执行/状态回写,MDL-035
 36,数据工程,INT,数据集成,数据源与连接器,已实现,DAP,access-integration,/api/integration/**,P1,数据源/连接器 CRUD、连接测试、类型枚举,INT-036
 37,数据工程,INT,数据集成,批量同步,已实现,DAP,access-integration,/api/integration/**,P1,同步任务创建/触发/重试/运行历史,INT-037
-38,数据工程,INT,数据集成,CDC实时同步,部分实现,DAP,access-integration,/api/integration/**,P1,已有基于主键水位线的 CDC 轮询执行器，WAL/逻辑复制待补,INT-038
+38,数据工程,INT,数据集成,CDC实时同步,已实现,DAP,access-integration,/api/integration/**,P1,主键水位 CDC 轮询执行器 + 定时触发,INT-038
 39,数据工程,INT,数据集成,文件接入,已实现,DAP,access-integration,/api/integration/**,P1,FILE CSV/JSON/Excel→JDBC 执行器/file-root 限制,INT-039
 40,数据工程,INT,数据集成,API接入,已实现,DAP,access-integration,/api/integration/**,P1,JSON API→JDBC 执行器/回环地址保护,INT-040
 41,数据工程,INT,数据集成,消息接入,已实现,DAP,access-integration,/api/integration/**,P1,消息接入/消费到 JDBC 最小执行器,INT-041
