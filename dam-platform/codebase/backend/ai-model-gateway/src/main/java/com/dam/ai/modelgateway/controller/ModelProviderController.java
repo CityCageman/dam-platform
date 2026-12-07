@@ -24,7 +24,7 @@ public class ModelProviderController {
     public Result<List<Map<String, Object>>> providers() {
         JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
         if (jdbc == null) return Result.success(List.of());
-        return Result.success(jdbc.queryForList("SELECT id,name,base_url,default_model,api_key_masked,status,created_at FROM dam_ai.model_provider ORDER BY id"));
+        return Result.success(jdbc.queryForList("SELECT id,name,base_url,default_model,api_key_masked,status,health_status,created_at FROM dam_ai.model_provider ORDER BY id"));
     }
 
     @PostMapping("/providers")
@@ -58,7 +58,7 @@ public class ModelProviderController {
             if (response.statusCode() < 500) status = "UP";
         } catch (Exception ignored) { }
         long latency = System.currentTimeMillis() - start;
-        jdbc.update("UPDATE dam_ai.model_provider SET status=? WHERE id=?", status, id);
+        jdbc.update("UPDATE dam_ai.model_provider SET health_status=? WHERE id=?", status, id);
         return Result.success(Map.of("id", id, "status", status, "latencyMs", latency));
     }
 

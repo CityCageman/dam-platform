@@ -42,7 +42,7 @@ public class ProviderHealthScheduler {
                         HttpResponse.BodyHandlers.discarding());
                 if (response.statusCode() < 500) status = "UP";
             } catch (Exception ignored) { }
-            jdbc.update("UPDATE dam_ai.model_provider SET status=? WHERE id=?", status, p.get("id"));
+            jdbc.update("UPDATE dam_ai.model_provider SET health_status=? WHERE id=?", status, p.get("id"));
             count++;
         }
         return count;
