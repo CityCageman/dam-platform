@@ -29,6 +29,18 @@ public class DevAssetsController {
         return Result.success();
     }
 
+    @PostMapping("/udfs/{id}/execute")
+    public Result<Map<String, Object>> executeUdf(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpp.dev_udf WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "UDF 不存在");
+        String language = String.valueOf(rows.get(0).get("language"));
+        if (!"SQL".equalsIgnoreCase(language)) throw new com.dam.platform.common.exception.BusinessException(400, "当前只支持 SQL UDF 执行");
+        String code = String.valueOf(rows.get(0).get("code"));
+        if (!code.trim().toUpperCase().startsWith("SELECT")) throw new com.dam.platform.common.exception.BusinessException(400, "SQL UDF 只允许 SELECT");
+        List<Map<String, Object>> result = jdbc.queryForList(code);
+        return Result.success(Map.of("udfId", id, "rows", result, "rowCount", result.size()));
+    }
+
     @DeleteMapping("/udfs/{id}")
     public Result<Void> deleteUdf(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_dpp.dev_udf WHERE id=?", id);

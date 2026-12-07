@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（53 个）
+## 端点清单（54 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -78,6 +78,7 @@ token: <JWT>
 | processing-develop | GET | `/api/dev/udfs` |
 | processing-develop | POST | `/api/dev/udfs` |
 | processing-develop | DELETE | `/api/dev/udfs/{id}` |
+| processing-develop | POST | `/api/dev/udfs/{id}/execute` |
 
 ## 跨产品调用
 
