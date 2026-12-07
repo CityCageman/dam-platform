@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 123 |
-| 部分实现 | 66 |
+| 已实现 | 128 |
+| 部分实现 | 61 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -120,11 +120,11 @@
 | 90 | 数据治理 | SEC-数据安全 | 访问申请 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 91 | 数据治理 | SEC-数据安全 | 审批 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 92 | 数据治理 | SEC-数据安全 | 审计 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
-| 93 | 数据治理 | LIF-数据生命周期 | 保留策略 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 94 | 数据治理 | LIF-数据生命周期 | 冷热分层 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 95 | 数据治理 | LIF-数据生命周期 | 归档 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 96 | 数据治理 | LIF-数据生命周期 | 销毁 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 97 | 数据治理 | LIF-数据生命周期 | 执行记录 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 93 | 数据治理 | LIF-数据生命周期 | 保留策略 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 94 | 数据治理 | LIF-数据生命周期 | 冷热分层 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 95 | 数据治理 | LIF-数据生命周期 | 归档 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 96 | 数据治理 | LIF-数据生命周期 | 销毁 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
+| 97 | 数据治理 | LIF-数据生命周期 | 执行记录 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 98 | 数据治理 | LIF-数据生命周期 | 成本分析 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 99 | 指标与分析 | MET-指标中心 | 指标分类 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 100 | 指标与分析 | MET-指标中心 | 指标定义 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |

@@ -91,11 +91,11 @@
 90,数据治理,SEC,数据安全,访问申请,已实现,DGP,governance-security,/api/security/**,P2,access-requests,SEC-090
 91,数据治理,SEC,数据安全,审批,已实现,DGP,governance-security,/api/security/**,P2,approve,SEC-091
 92,数据治理,SEC,数据安全,审计,已实现,DGP,governance-security,/api/security/**,P2,audit-logs,SEC-092
-93,数据治理,LIF,数据生命周期,保留策略,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-093
-94,数据治理,LIF,数据生命周期,冷热分层,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-094
-95,数据治理,LIF,数据生命周期,归档,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,执行记录，归档细节有限,LIF-095
-96,数据治理,LIF,数据生命周期,销毁,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-096
-97,数据治理,LIF,数据生命周期,执行记录,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,,LIF-097
+93,数据治理,LIF,数据生命周期,保留策略,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,策略 CRUD/执行记录,LIF-093
+94,数据治理,LIF,数据生命周期,冷热分层,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,分层执行/分布查询,LIF-094
+95,数据治理,LIF,数据生命周期,归档,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,归档执行记录,LIF-095
+96,数据治理,LIF,数据生命周期,销毁,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,销毁申请/审批/记录,LIF-096
+97,数据治理,LIF,数据生命周期,执行记录,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,策略执行明细查询,LIF-097
 98,数据治理,LIF,数据生命周期,成本分析,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,已有成本录入/汇总接口，成本分摊和预测待补,LIF-098
 99,指标与分析,MET,指标中心,指标分类,部分实现,DAN,analytics-metric,/api/metrics/**,P3,通用分类,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
