@@ -96,7 +96,7 @@
 95,数据治理,LIF,数据生命周期,归档,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,归档执行记录,LIF-095
 96,数据治理,LIF,数据生命周期,销毁,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,销毁申请/审批/记录,LIF-096
 97,数据治理,LIF,数据生命周期,执行记录,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,策略执行明细查询,LIF-097
-98,数据治理,LIF,数据生命周期,成本分析,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,已有成本录入/汇总接口，成本分摊和预测待补,LIF-098
+98,数据治理,LIF,数据生命周期,成本分析,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,成本录入/汇总/期间预测,LIF-098
 99,指标与分析,MET,指标中心,指标分类,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标分类 CRUD/树,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
 101,指标与分析,MET,指标中心,计算公式,已实现,DAN,analytics-metric,/api/metrics/**,P3,公式 CRUD + 变量表达式求值,MET-101

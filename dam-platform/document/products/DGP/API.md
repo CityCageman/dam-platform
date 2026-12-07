@@ -24,10 +24,11 @@ token: <JWT>
 - `/api/lifecycle/**`
 - `/api/lineage/**`
 
-## 端点清单（128 个）
+## 端点清单（129 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
+| governance-lifecycle | GET | `/api/lifecycle/cost-forecast` |
 | governance-lifecycle | GET | `/api/lifecycle/cost-summary` |
 | governance-lifecycle | GET | `/api/lifecycle/costs` |
 | governance-lifecycle | POST | `/api/lifecycle/costs` |

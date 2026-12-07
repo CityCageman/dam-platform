@@ -27,6 +27,26 @@ public class LifecycleCostController {
         return Result.success();
     }
 
+    @GetMapping("/cost-forecast")
+    public Result<java.util.Map<String, Object>> forecast(@RequestParam(defaultValue = "3") int months) {
+        int n = Math.max(1, Math.min(months, 12));
+        List<java.util.Map<String, Object>> periods = jdbc.queryForList(
+                "SELECT period,SUM(total_cost) AS total FROM dam_dgp.lifecycle_cost GROUP BY period ORDER BY period DESC LIMIT 6");
+        java.math.BigDecimal avg = java.math.BigDecimal.ZERO;
+        if (!periods.isEmpty()) {
+            java.math.BigDecimal sum = java.math.BigDecimal.ZERO;
+            for (java.util.Map<String, Object> row : periods) sum = sum.add((java.math.BigDecimal) row.get("total"));
+            avg = sum.divide(java.math.BigDecimal.valueOf(periods.size()), 2, java.math.RoundingMode.HALF_UP);
+        }
+        java.util.List<java.util.Map<String, Object>> forecast = new java.util.ArrayList<>();
+        java.time.YearMonth cursor = java.time.YearMonth.now();
+        for (int i = 1; i <= n; i++) {
+            cursor = cursor.plusMonths(1);
+            forecast.add(java.util.Map.of("period", cursor.toString(), "forecastCost", avg));
+        }
+        return Result.success(java.util.Map.of("averagePeriodCost", avg, "forecast", forecast));
+    }
+
     @GetMapping("/cost-summary")
     public Result<Map<String, Object>> summary() {
         Map<String, Object> data = new LinkedHashMap<>();
