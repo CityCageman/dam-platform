@@ -150,13 +150,13 @@
 149,AI与知识,AI,AI工作台,审核,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,反馈/审核/评测接口、平均分汇总和低分通知,AI-149
 150,AI与知识,AI,AI工作台,反馈,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,用户反馈写入/查询,AI-150
 151,AI与知识,AI,AI工作台,AI评测,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,评测记录、平均分汇总、低分通知,AI-151
-152,AI与知识,MGW,模型网关,模型供应商,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-152
-153,AI与知识,MGW,模型网关,模型路由,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-153
+152,AI与知识,MGW,模型网关,模型供应商,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,供应商 CRUD、加密 Key、健康检查、权重,MGW-152
+153,AI与知识,MGW,模型网关,模型路由,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,路由配置、健康过滤、权重排序、供应商回退,MGW-153
 154,AI与知识,MGW,模型网关,API Key,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-154
 155,AI与知识,MGW,模型网关,流式输出,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-155
-156,AI与知识,MGW,模型网关,限流,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-156
-157,AI与知识,MGW,模型网关,重试,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-157
-158,AI与知识,MGW,模型网关,Token 用量,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-158
+156,AI与知识,MGW,模型网关,限流,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,每分钟内存限流，超限 429,MGW-156
+157,AI与知识,MGW,模型网关,重试,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,maxRetries 重试一次性调用,MGW-157
+158,AI与知识,MGW,模型网关,Token 用量,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,调用后记录模型/供应商/Token 用量,MGW-158
 159,平台与运维,TC,任务中心,任务实例,已实现,DPM,platform-task-center,/api/task-center/**,P2,instances,TC-159
 160,平台与运维,TC,任务中心,任务状态,已实现,DPM,platform-task-center,/api/task-center/**,P2,status,TC-160
 161,平台与运维,TC,任务中心,任务日志,已实现,DPM,platform-task-center,/api/task-center/**,P2,logs,TC-161

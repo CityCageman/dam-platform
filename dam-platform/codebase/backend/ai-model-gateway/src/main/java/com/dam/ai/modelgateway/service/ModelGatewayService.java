@@ -33,6 +33,12 @@ public class ModelGatewayService {
 
     @org.springframework.beans.factory.annotation.Value("${dam.ai.max-retries:1}")
     private int maxRetries;
+
+    @org.springframework.beans.factory.annotation.Value("${dam.ai.rate-limit-per-minute:0}")
+    private int rateLimitPerMinute;
+
+    private final java.util.concurrent.atomic.AtomicInteger windowCount = new java.util.concurrent.atomic.AtomicInteger();
+    private volatile long windowStart = System.currentTimeMillis();
     private final ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /** 流式转发线程池（阻塞式 HTTP 调用在独立线程执行，避免占用 Servlet 线程） */
@@ -75,10 +81,24 @@ public class ModelGatewayService {
         return emitter;
     }
 
+    private void checkRateLimit() {
+        if (rateLimitPerMinute <= 0) return;
+        long now = System.currentTimeMillis();
+        if (now - windowStart >= 60_000) {
+            synchronized (this) {
+                if (now - windowStart >= 60_000) { windowStart = now; windowCount.set(0); }
+            }
+        }
+        if (windowCount.incrementAndGet() > rateLimitPerMinute) {
+            throw new BusinessException(429, "AI 调用超过每分钟限额");
+        }
+    }
+
     /**
      * 一次性完成（业务嵌入：生成资产描述、工单摘要等）
      */
     public ChatCompletionResponse complete(ChatRequest request) {
+        checkRateLimit();
         ModelConfigProperties resolved = providerRegistry.resolve(request.getAgentType());
         final ModelConfigProperties config = resolved == null ? properties.of(request.getAgentType()) : resolved;
         Exception last = null;
