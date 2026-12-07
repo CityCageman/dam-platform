@@ -20,3 +20,11 @@ spring:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
       discovery:
         server-addr: ${NACOS_SERVER_ADDR:127.0.0.1:8848}
+
+sa-token:
+  token-name: token
+  timeout: 900
+  is-concurrent: true
+  is-share: false
+  token-style: jwt
+  jwt-secret-key: ${SA_TOKEN_JWT_SECRET_KEY}

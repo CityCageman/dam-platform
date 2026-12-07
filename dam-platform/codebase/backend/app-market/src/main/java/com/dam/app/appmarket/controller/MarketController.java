@@ -1,6 +1,7 @@
 package com.dam.app.appmarket.controller;
 
 import com.dam.platform.common.vo.Result;
+import cn.dev33.satoken.stp.StpUtil;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -91,6 +92,7 @@ public class MarketController {
 
     @PostMapping("/subscriptions/{id}/approve")
     public Result<Void> approve(@PathVariable long id) {
+        requireApprover();
         jdbc.update("UPDATE dam_mkt.mkt_subscription SET status='APPROVED',approved_at=CURRENT_TIMESTAMP WHERE id=?", id);
         try {
             jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'INFO', 'UNREAD')",
@@ -101,6 +103,7 @@ public class MarketController {
 
     @PostMapping("/subscriptions/{id}/reject")
     public Result<Void> reject(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        requireApprover();
         jdbc.update("UPDATE dam_mkt.mkt_subscription SET status='REJECTED',remark=? WHERE id=?",
                 b == null ? null : text(b, "remark"), id);
         try {
@@ -108,6 +111,15 @@ public class MarketController {
                     "数据产品订阅被驳回", "订阅 " + id + " 被驳回");
         } catch (Exception ignored) { }
         return Result.success();
+    }
+
+    private static void requireApprover() {
+        try { StpUtil.checkLogin(); } catch (Exception e) { throw new com.dam.platform.common.exception.BusinessException(401, "未登录"); }
+        Object roles = StpUtil.getExtra("roles");
+        String value = roles == null ? "" : String.valueOf(roles);
+        if (!(value.contains("super_admin") || value.contains("admin") || value.contains("market_admin"))) {
+            throw new com.dam.platform.common.exception.BusinessException(403, "仅管理员/市场管理员可审批订阅");
+        }
     }
 
     @GetMapping("/metering")
