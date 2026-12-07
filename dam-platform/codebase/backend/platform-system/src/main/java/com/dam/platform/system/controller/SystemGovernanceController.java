@@ -45,6 +45,28 @@ public class SystemGovernanceController {
         return Result.success();
     }
 
+    @GetMapping("/configs")
+    public Result<List<Map<String, Object>>> configs() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_config WHERE status=1 ORDER BY config_code"));
+    }
+
+    @PostMapping("/configs")
+    public Result<Void> saveConfig(@RequestBody Map<String, Object> b) {
+        int updated = jdbc.update("UPDATE dam_dpm.sys_config SET config_name=?,config_value=?,description=?,updated_at=CURRENT_TIMESTAMP WHERE config_code=?",
+                b.getOrDefault("configName", b.get("configKey")), b.get("configValue"), b.get("description"), b.get("configKey"));
+        if (updated == 0) {
+            jdbc.update("INSERT INTO dam_dpm.sys_config(config_type,config_code,config_name,config_value,description,status) VALUES('SYSTEM',?,?,?,?,1)",
+                    b.get("configKey"), b.getOrDefault("configName", b.get("configKey")), b.get("configValue"), b.get("description"));
+        }
+        return Result.success();
+    }
+
+    @DeleteMapping("/configs/{key}")
+    public Result<Void> deleteConfig(@PathVariable String key) {
+        jdbc.update("UPDATE dam_dpm.sys_config SET status=0 WHERE config_code=?", key);
+        return Result.success();
+    }
+
     @GetMapping("/notifications")
     public Result<List<Map<String, Object>>> notifications(@RequestParam(required = false) String status) {
         Long tenantId = com.dam.platform.system.tenant.TenantContext.get();

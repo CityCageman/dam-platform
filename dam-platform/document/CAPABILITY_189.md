@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 135 |
-| 部分实现 | 54 |
+| 已实现 | 136 |
+| 部分实现 | 53 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -208,7 +208,7 @@
 | 178 | 平台与运维 | SYS-系统管理 | 组织 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 179 | 平台与运维 | SYS-系统管理 | 菜单 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 180 | 平台与运维 | SYS-系统管理 | 字典 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
-| 181 | 平台与运维 | SYS-系统管理 | 参数 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
+| 181 | 平台与运维 | SYS-系统管理 | 参数 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 182 | 平台与运维 | SYS-系统管理 | 通知 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 183 | 平台与运维 | SYS-系统管理 | 审计 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 184 | 平台与运维 | OBS-可观测与告警 | 服务监控 | 已实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
