@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 128 |
-| 部分实现 | 61 |
+| 已实现 | 130 |
+| 部分实现 | 59 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -126,7 +126,7 @@
 | 96 | 数据治理 | LIF-数据生命周期 | 销毁 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 97 | 数据治理 | LIF-数据生命周期 | 执行记录 | 已实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
 | 98 | 数据治理 | LIF-数据生命周期 | 成本分析 | 部分实现 | DGP | `governance-lifecycle` | `/api/lifecycle/**` | P2 |
-| 99 | 指标与分析 | MET-指标中心 | 指标分类 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 99 | 指标与分析 | MET-指标中心 | 指标分类 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 100 | 指标与分析 | MET-指标中心 | 指标定义 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 101 | 指标与分析 | MET-指标中心 | 计算公式 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 102 | 指标与分析 | MET-指标中心 | 取数规则 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
@@ -136,7 +136,7 @@
 | 106 | 指标与分析 | MET-指标中心 | 指标审批 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 107 | 指标与分析 | MET-指标中心 | 指标值 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 108 | 指标与分析 | MET-指标中心 | 语义模型 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 110 | 指标与分析 | RPT-报表分析 | 报表目录 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |

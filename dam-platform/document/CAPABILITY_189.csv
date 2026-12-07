@@ -97,7 +97,7 @@
 96,数据治理,LIF,数据生命周期,销毁,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,销毁申请/审批/记录,LIF-096
 97,数据治理,LIF,数据生命周期,执行记录,已实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,策略执行明细查询,LIF-097
 98,数据治理,LIF,数据生命周期,成本分析,部分实现,DGP,governance-lifecycle,/api/lifecycle/**,P2,已有成本录入/汇总接口，成本分摊和预测待补,LIF-098
-99,指标与分析,MET,指标中心,指标分类,部分实现,DAN,analytics-metric,/api/metrics/**,P3,通用分类,MET-099
+99,指标与分析,MET,指标中心,指标分类,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标分类 CRUD/树,MET-099
 100,指标与分析,MET,指标中心,指标定义,已实现,DAN,analytics-metric,/api/metrics/**,P3,metrics,MET-100
 101,指标与分析,MET,指标中心,计算公式,部分实现,DAN,analytics-metric,/api/metrics/**,P3,有定义，无完整公式模型,MET-101
 102,指标与分析,MET,指标中心,取数规则,部分实现,DAN,analytics-metric,/api/metrics/**,P3,AI SQL/执行,MET-102
@@ -107,7 +107,7 @@
 106,指标与分析,MET,指标中心,指标审批,已实现,DAN,analytics-metric,/api/metrics/**,P3,审批通过/驳回、管理员角色校验、系统通知,MET-106
 107,指标与分析,MET,指标中心,指标值,已实现,DAN,analytics-metric,/api/metrics/**,P3,values,MET-107
 108,指标与分析,MET,指标中心,语义模型,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有语义模型记录接口，查询改写/语义层执行待补,MET-108
-109,指标与分析,MET,指标中心,指标血缘,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有版本/审批/血缘、审批角色校验和系统通知,MET-109
+109,指标与分析,MET,指标中心,指标血缘,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标版本/审批/血缘链路,MET-109
 110,指标与分析,RPT,报表分析,报表目录,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,reports,RPT-110
 111,指标与分析,RPT,报表分析,报表设计,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有布局 JSON 保存/读取和前端报表设计页面（JSON编辑/预览）,RPT-111
 112,指标与分析,RPT,报表分析,自助分析,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 SQL 自助查询、保存查询和页面，可视化建模待补,RPT-112
