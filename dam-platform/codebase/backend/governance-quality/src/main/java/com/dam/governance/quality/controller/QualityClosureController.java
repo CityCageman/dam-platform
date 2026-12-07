@@ -50,8 +50,14 @@ public class QualityClosureController {
 
     @PostMapping("/issues")
     public Result<Void> createIssue(@RequestBody Map<String, Object> b) {
+        String assignee = text(b, "assignee");
+        if (assignee == null || assignee.isBlank()) assignee = "data_ops";
         jdbc.update("INSERT INTO dam_dgp.quality_issue(alert_id,title,assignee,status,ticket_id) VALUES(?,?,?,?,?)",
-                lng(b, "alertId"), text(b, "title"), text(b, "assignee"), textOr(b, "status", "OPEN"), text(b, "ticketId"));
+                lng(b, "alertId"), text(b, "title"), assignee, textOr(b, "status", "OPEN"), text(b, "ticketId"));
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",
+                    "质量整改派单", textOr(b, "title", "质量问题") + " -> " + assignee);
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
