@@ -180,7 +180,7 @@
 179,平台与运维,SYS,系统管理,菜单,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-system,SYS-179
 180,平台与运维,SYS,系统管理,字典,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,dict,SYS-180
 181,平台与运维,SYS,系统管理,参数,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,sys_config 参数 CRUD/唯一编码,SYS-181
-182,平台与运维,SYS,系统管理,通知,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有通知记录/已读接口，推送渠道待补,SYS-182
+182,平台与运维,SYS,系统管理,通知,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,通知记录/已读/webhook 推送,SYS-182
 183,平台与运维,SYS,系统管理,审计,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,参数/组织变更审计日志,SYS-183
 184,平台与运维,OBS,可观测与告警,服务监控,已实现,DPM（建议）,platform-observability（新增）,无,P1,服务 CRUD、HTTP 健康采集、状态/延迟入库,OBS-184
 185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有任务运行记录和查询接口，自动采集待补,OBS-185

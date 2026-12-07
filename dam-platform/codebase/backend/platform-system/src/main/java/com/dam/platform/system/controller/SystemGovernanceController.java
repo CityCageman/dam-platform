@@ -12,6 +12,9 @@ public class SystemGovernanceController {
 
     private final JdbcTemplate jdbc;
 
+    @org.springframework.beans.factory.annotation.Value("${dam.system.notification-webhook:}")
+    private String notificationWebhook;
+
     public SystemGovernanceController(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
@@ -123,6 +126,22 @@ public class SystemGovernanceController {
                 b.get("title"), b.get("content"), b.getOrDefault("level", "INFO"), b.getOrDefault("status", "UNREAD"), b.get("targetUser"),
                 com.dam.platform.system.tenant.TenantContext.get());
         return Result.success();
+    }
+
+    @PostMapping("/notifications/{id}/push")
+    public Result<Map<String, Object>> pushNotification(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "通知不存在");
+        if (notificationWebhook == null || notificationWebhook.isBlank()) {
+            return Result.success(Map.of("status", "SKIPPED", "reason", "未配置 webhook"));
+        }
+        try {
+            org.springframework.web.client.RestClient.create(notificationWebhook).post()
+                    .body(rows.get(0)).retrieve().toBodilessEntity();
+            return Result.success(Map.of("status", "SENT"));
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "通知推送失败: " + e.getMessage());
+        }
     }
 
     @PostMapping("/notifications/{id}/read")
