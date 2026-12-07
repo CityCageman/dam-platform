@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 139 |
-| 部分实现 | 50 |
+| 已实现 | 141 |
+| 部分实现 | 48 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -192,7 +192,7 @@
 | 162 | 平台与运维 | TC-任务中心 | 重试 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 163 | 平台与运维 | TC-任务中心 | 取消 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 164 | 平台与运维 | TC-任务中心 | 任务依赖 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
-| 165 | 平台与运维 | TC-任务中心 | 任务日历 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
+| 165 | 平台与运维 | TC-任务中心 | 任务日历 | 已实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 166 | 平台与运维 | TC-任务中心 | 告警 | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 167 | 平台与运维 | TC-任务中心 | SLA | 部分实现 | DPM | `platform-task-center` | `/api/task-center/**` | P2 |
 | 168 | 平台与运维 | OPS-运维中心 | 运维总览 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
@@ -204,7 +204,7 @@
 | 174 | 平台与运维 | OPS-运维中心 | 成本 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 175 | 平台与运维 | SYS-系统管理 | 用户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 176 | 平台与运维 | SYS-系统管理 | 角色 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
-| 177 | 平台与运维 | SYS-系统管理 | 租户 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
+| 177 | 平台与运维 | SYS-系统管理 | 租户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 178 | 平台与运维 | SYS-系统管理 | 组织 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 179 | 平台与运维 | SYS-系统管理 | 菜单 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 180 | 平台与运维 | SYS-系统管理 | 字典 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
