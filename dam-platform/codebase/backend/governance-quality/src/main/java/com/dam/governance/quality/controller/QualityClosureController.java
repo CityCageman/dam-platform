@@ -28,6 +28,11 @@ public class QualityClosureController {
     public Result<Void> createAlert(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_dgp.quality_alert(rule_id,rule_name,score,severity,status,message) VALUES(?,?,?,?,?,?)",
                 lng(b, "ruleId"), text(b, "ruleName"), dec(b, "score"), textOr(b, "severity", "WARNING"), textOr(b, "status", "OPEN"), text(b, "message"));
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?,?, 'UNREAD')",
+                    "质量告警: " + textOr(b, "ruleName", "未知规则"), text(b, "message"),
+                    "ERROR".equalsIgnoreCase(String.valueOf(b.getOrDefault("severity", "WARNING"))) ? "ERROR" : "WARNING");
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
