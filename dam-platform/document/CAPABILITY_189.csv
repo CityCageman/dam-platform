@@ -28,8 +28,8 @@
 27,标准与模型,STD,数据标准,标准版本,已实现,DGP,governance-standard,/api/standard/**,P2,快照/差异/回滚/审批/发布前强制审批/角色校验,STD-027
 28,标准与模型,STD,数据标准,标准发布,已实现,DGP,governance-standard,/api/standard/**,P2,publish/approve,STD-028
 29,标准与模型,MDL,数据建模,主题域,已实现,DPP,processing-model,/api/catalog/models/**,P2,主题域 CRUD/分层关联,MDL-029
-30,标准与模型,MDL,数据建模,逻辑模型,部分实现,DPP,processing-model,/api/catalog/models/**,P2,通用模型/字段,MDL-030
-31,标准与模型,MDL,数据建模,物理模型,部分实现,DPP,processing-model,/api/catalog/models/**,P2,通用模型,MDL-031
+30,标准与模型,MDL,数据建模,逻辑模型,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型/字段 CRUD,MDL-030
+31,标准与模型,MDL,数据建模,物理模型,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型/字段 CRUD/DDL,MDL-031
 32,标准与模型,MDL,数据建模,数仓分层,已实现,DPP,processing-model,/api/catalog/models/**,P2,分层 CRUD/DDL 生成,MDL-032
 33,标准与模型,MDL,数据建模,模型变更,部分实现,DPP,processing-model,/api/catalog/models/**,P2,有更新，无变更单,MDL-033
 34,标准与模型,MDL,数据建模,模型审批,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型审批/驳回接口,MDL-034
@@ -172,7 +172,7 @@
 171,平台与运维,OPS,运维中心,SLA,已实现,DPM,platform-operations,/api/operations/**,P2,tickets/sla,OPS-171
 172,平台与运维,OPS,运维中心,值班,已实现,DPM,platform-operations,/api/operations/**,P2,值班表配置/查询,OPS-172
 173,平台与运维,OPS,运维中心,运营分析,已实现,DPM,platform-operations,/api/operations/**,P2,使用统计/资产估值/用户行为,OPS-173
-174,平台与运维,OPS,运维中心,成本,部分实现,DPM,platform-operations,/api/operations/**,P2,已有基础记录/查询、告警/值班和成本团队项目分摊,OPS-174
+174,平台与运维,OPS,运维中心,成本,已实现,DPM,platform-operations,/api/operations/**,P2,成本记录/汇总/团队项目分摊,OPS-174
 175,平台与运维,SYS,系统管理,用户,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-175
 176,平台与运维,SYS,系统管理,角色,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-176
 177,平台与运维,SYS,系统管理,租户,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,租户 CRUD/成员绑定/上下文校验/通知隔离,SYS-177

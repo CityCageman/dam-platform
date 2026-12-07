@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 145 |
-| 部分实现 | 44 |
+| 已实现 | 148 |
+| 部分实现 | 41 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -57,8 +57,8 @@
 | 27 | 标准与模型 | STD-数据标准 | 标准版本 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 28 | 标准与模型 | STD-数据标准 | 标准发布 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 29 | 标准与模型 | MDL-数据建模 | 主题域 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 30 | 标准与模型 | MDL-数据建模 | 逻辑模型 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 31 | 标准与模型 | MDL-数据建模 | 物理模型 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 30 | 标准与模型 | MDL-数据建模 | 逻辑模型 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 31 | 标准与模型 | MDL-数据建模 | 物理模型 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 32 | 标准与模型 | MDL-数据建模 | 数仓分层 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 33 | 标准与模型 | MDL-数据建模 | 模型变更 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 34 | 标准与模型 | MDL-数据建模 | 模型审批 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
@@ -201,7 +201,7 @@
 | 171 | 平台与运维 | OPS-运维中心 | SLA | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 172 | 平台与运维 | OPS-运维中心 | 值班 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 173 | 平台与运维 | OPS-运维中心 | 运营分析 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
-| 174 | 平台与运维 | OPS-运维中心 | 成本 | 部分实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
+| 174 | 平台与运维 | OPS-运维中心 | 成本 | 已实现 | DPM | `platform-operations` | `/api/operations/**` | P2 |
 | 175 | 平台与运维 | SYS-系统管理 | 用户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 176 | 平台与运维 | SYS-系统管理 | 角色 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 177 | 平台与运维 | SYS-系统管理 | 租户 | 已实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
