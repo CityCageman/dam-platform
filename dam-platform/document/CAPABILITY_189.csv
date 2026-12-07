@@ -145,8 +145,8 @@
 144,AI与知识,AI,AI工作台,AI任务,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,tasks,AI-144
 145,AI与知识,AI,AI工作台,Prompt 模板,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已提供 Prompt 模板 CRUD、变量渲染接口和前端管理页面,AI-145
 146,AI与知识,AI,AI工作台,RAG,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,本地知识关键字/RAG 上下文检索,AI-146
-147,AI与知识,AI,AI工作台,报表生成,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-147
-148,AI与知识,AI,AI工作台,报表下钻,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-148
+147,AI与知识,AI,AI工作台,报表生成,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,同步/异步报表生成任务、目录工具调用、草稿落库,AI-147
+148,AI与知识,AI,AI工作台,报表下钻,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,drillSql/drillParams 生成与草稿保存,AI-148
 149,AI与知识,AI,AI工作台,审核,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,反馈/审核/评测接口、平均分汇总和低分通知,AI-149
 150,AI与知识,AI,AI工作台,反馈,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,用户反馈写入/查询,AI-150
 151,AI与知识,AI,AI工作台,AI评测,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,评测记录、平均分汇总、低分通知,AI-151
