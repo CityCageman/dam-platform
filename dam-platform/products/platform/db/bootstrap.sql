@@ -1787,6 +1787,42 @@ ALTER SEQUENCE dam_dpm.sys_notification_id_seq OWNED BY dam_dpm.sys_notification
 
 
 --
+-- Name: sys_org; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.sys_org (
+    id bigint NOT NULL,
+    parent_id bigint,
+    org_code character varying(64) NOT NULL,
+    org_name character varying(128) NOT NULL,
+    org_type character varying(32),
+    sort_order integer DEFAULT 0,
+    status integer DEFAULT 1,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sys_org_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.sys_org_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sys_org_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.sys_org_id_seq OWNED BY dam_dpm.sys_org.id;
+
+
+--
 -- Name: sys_permission; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -3521,6 +3557,13 @@ ALTER TABLE ONLY dam_dpm.sys_notification ALTER COLUMN id SET DEFAULT nextval('d
 
 
 --
+-- Name: sys_org id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.sys_org ALTER COLUMN id SET DEFAULT nextval('dam_dpm.sys_org_id_seq'::regclass);
+
+
+--
 -- Name: sys_permission id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -3898,6 +3941,22 @@ ALTER TABLE ONLY dam_dpm.sys_menu
 
 ALTER TABLE ONLY dam_dpm.sys_notification
     ADD CONSTRAINT sys_notification_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sys_org sys_org_org_code_key; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.sys_org
+    ADD CONSTRAINT sys_org_org_code_key UNIQUE (org_code);
+
+
+--
+-- Name: sys_org sys_org_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.sys_org
+    ADD CONSTRAINT sys_org_pkey PRIMARY KEY (id);
 
 
 --

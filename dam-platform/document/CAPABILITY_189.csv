@@ -176,7 +176,7 @@
 175,平台与运维,SYS,系统管理,用户,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-175
 176,平台与运维,SYS,系统管理,角色,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-auth,SYS-176
 177,平台与运维,SYS,系统管理,租户,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,已有租户配置、租户上下文校验和系统通知隔离,SYS-177
-178,平台与运维,SYS,系统管理,组织,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,部门字段,SYS-178
+178,平台与运维,SYS,系统管理,组织,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,sys_org 组织树 CRUD,SYS-178
 179,平台与运维,SYS,系统管理,菜单,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,platform-system,SYS-179
 180,平台与运维,SYS,系统管理,字典,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,dict,SYS-180
 181,平台与运维,SYS,系统管理,参数,已实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,sys_config 参数 CRUD/唯一编码,SYS-181

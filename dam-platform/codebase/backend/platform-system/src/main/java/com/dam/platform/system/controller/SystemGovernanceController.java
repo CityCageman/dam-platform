@@ -45,6 +45,28 @@ public class SystemGovernanceController {
         return Result.success();
     }
 
+    @GetMapping("/orgs")
+    public Result<List<Map<String, Object>>> orgs() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_org WHERE status=1 ORDER BY sort_order,id"));
+    }
+
+    @PostMapping("/orgs")
+    public Result<Void> saveOrg(@RequestBody Map<String, Object> b) {
+        int updated = jdbc.update("UPDATE dam_dpm.sys_org SET parent_id=?,org_name=?,org_type=?,sort_order=?,updated_at=CURRENT_TIMESTAMP WHERE org_code=?",
+                b.get("parentId"), b.get("orgName"), b.get("orgType"), b.getOrDefault("sortOrder", 0), b.get("orgCode"));
+        if (updated == 0) {
+            jdbc.update("INSERT INTO dam_dpm.sys_org(parent_id,org_code,org_name,org_type,sort_order,status) VALUES(?,?,?,?,?,1)",
+                    b.get("parentId"), b.get("orgCode"), b.get("orgName"), b.get("orgType"), b.getOrDefault("sortOrder", 0));
+        }
+        return Result.success();
+    }
+
+    @DeleteMapping("/orgs/{code}")
+    public Result<Void> deleteOrg(@PathVariable String code) {
+        jdbc.update("UPDATE dam_dpm.sys_org SET status=0 WHERE org_code=?", code);
+        return Result.success();
+    }
+
     @GetMapping("/configs")
     public Result<List<Map<String, Object>>> configs() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_config WHERE status=1 ORDER BY config_code"));
