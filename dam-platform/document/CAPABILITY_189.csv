@@ -140,7 +140,7 @@
 139,AI与知识,KNO,知识中心,案例,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-139
 140,AI与知识,KNO,知识中心,变更记录,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-140
 141,AI与知识,KNO,知识中心,同义词,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-141
-142,AI与知识,KNO,知识中心,WeKnora 同步,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,已有客户端,KNO-142
+142,AI与知识,KNO,知识中心,WeKnora 同步,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,已有知识表、分类/条目 CRUD 和关键字检索，WeKnora 同步待补,KNO-142
 143,AI与知识,AI,AI工作台,对话,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,workbench,AI-143
 144,AI与知识,AI,AI工作台,AI任务,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,tasks,AI-144
 145,AI与知识,AI,AI工作台,Prompt 模板,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已提供 Prompt 模板 CRUD、变量渲染接口和前端管理页面,AI-145

@@ -76,6 +76,154 @@ ALTER SEQUENCE dam_ai.ai_evaluation_id_seq OWNED BY dam_ai.ai_evaluation.id;
 
 
 --
+-- Name: knowledge_category; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.knowledge_category (
+    id bigint NOT NULL,
+    category_code character varying(64),
+    category_name character varying(128),
+    parent_id bigint,
+    category_path character varying(512),
+    category_level integer,
+    description character varying(1024),
+    sort_order integer DEFAULT 0,
+    status integer DEFAULT 1,
+    external_tag_id character varying(128),
+    external_tag_name character varying(128),
+    external_tag_color character varying(32),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    created_by character varying(128),
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_by character varying(128),
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: knowledge_category_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.knowledge_category_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: knowledge_category_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.knowledge_category_id_seq OWNED BY dam_ai.knowledge_category.id;
+
+
+--
+-- Name: knowledge_entry; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.knowledge_entry (
+    id bigint NOT NULL,
+    category_id bigint,
+    title character varying(255),
+    metric_id bigint,
+    content text,
+    source_type character varying(32),
+    source_id character varying(128),
+    source_key character varying(255),
+    tags jsonb DEFAULT '[]'::jsonb,
+    vector_id character varying(200),
+    external_kb_id character varying(200),
+    entry_type character varying(32),
+    definition text,
+    usage_note text,
+    aliases jsonb DEFAULT '[]'::jsonb,
+    field_mappings jsonb DEFAULT '[]'::jsonb,
+    related_metrics jsonb DEFAULT '[]'::jsonb,
+    sql_example text,
+    report_spec jsonb DEFAULT '{}'::jsonb,
+    source_system character varying(128),
+    owner character varying(128),
+    publish_status character varying(32) DEFAULT 'DRAFT'::character varying,
+    version integer DEFAULT 1,
+    effective_from timestamp without time zone,
+    effective_to timestamp without time zone,
+    external_doc_id character varying(200),
+    external_summary text,
+    external_metadata jsonb DEFAULT '{}'::jsonb,
+    external_tags jsonb DEFAULT '[]'::jsonb,
+    external_parse_status character varying(32),
+    external_updated_at timestamp without time zone,
+    sync_status character varying(32) DEFAULT 'LOCAL_ONLY'::character varying,
+    last_synced_at timestamp without time zone,
+    last_error character varying(1024),
+    embedding_status character varying(32) DEFAULT 'PENDING'::character varying,
+    enabled integer DEFAULT 1,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    created_by character varying(128),
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_by character varying(128),
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: knowledge_entry_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.knowledge_entry_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: knowledge_entry_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.knowledge_entry_id_seq OWNED BY dam_ai.knowledge_entry.id;
+
+
+--
+-- Name: knowledge_sync_config; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.knowledge_sync_config (
+    id bigint NOT NULL,
+    external_kb_id character varying(200),
+    external_kb_name character varying(255),
+    auto_sync integer DEFAULT 0,
+    status integer DEFAULT 1,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    created_by character varying(128),
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_by character varying(128)
+);
+
+
+--
+-- Name: knowledge_sync_config_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.knowledge_sync_config_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: knowledge_sync_config_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.knowledge_sync_config_id_seq OWNED BY dam_ai.knowledge_sync_config.id;
+
+
+--
 -- Name: model_provider; Type: TABLE; Schema: dam_ai; Owner: -
 --
 
@@ -3178,6 +3326,27 @@ ALTER TABLE ONLY dam_ai.ai_evaluation ALTER COLUMN id SET DEFAULT nextval('dam_a
 
 
 --
+-- Name: knowledge_category id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_category ALTER COLUMN id SET DEFAULT nextval('dam_ai.knowledge_category_id_seq'::regclass);
+
+
+--
+-- Name: knowledge_entry id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_entry ALTER COLUMN id SET DEFAULT nextval('dam_ai.knowledge_entry_id_seq'::regclass);
+
+
+--
+-- Name: knowledge_sync_config id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_sync_config ALTER COLUMN id SET DEFAULT nextval('dam_ai.knowledge_sync_config_id_seq'::regclass);
+
+
+--
 -- Name: model_provider id; Type: DEFAULT; Schema: dam_ai; Owner: -
 --
 
@@ -3456,6 +3625,30 @@ ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.
 
 ALTER TABLE ONLY dam_ai.ai_evaluation
     ADD CONSTRAINT ai_evaluation_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: knowledge_category knowledge_category_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_category
+    ADD CONSTRAINT knowledge_category_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: knowledge_entry knowledge_entry_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_entry
+    ADD CONSTRAINT knowledge_entry_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: knowledge_sync_config knowledge_sync_config_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.knowledge_sync_config
+    ADD CONSTRAINT knowledge_sync_config_pkey PRIMARY KEY (id);
 
 
 --
