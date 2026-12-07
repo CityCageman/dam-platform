@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 56 |
-| 部分实现 | 133 |
+| 已实现 | 59 |
+| 部分实现 | 130 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -211,12 +211,12 @@
 | 181 | 平台与运维 | SYS-系统管理 | 参数 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 182 | 平台与运维 | SYS-系统管理 | 通知 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
 | 183 | 平台与运维 | SYS-系统管理 | 审计 | 部分实现 | DPM | `platform-system/platform-auth` | `/api/auth/**、/api/catalog/menus/**` | P1 |
-| 184 | 平台与运维 | OBS-可观测与告警 | 服务监控 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 184 | 平台与运维 | OBS-可观测与告警 | 服务监控 | 已实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
 | 185 | 平台与运维 | OBS-可观测与告警 | 任务监控 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
 | 186 | 平台与运维 | OBS-可观测与告警 | 日志 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 187 | 平台与运维 | OBS-可观测与告警 | 链路 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 187 | 平台与运维 | OBS-可观测与告警 | 链路 | 已实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
 | 188 | 平台与运维 | OBS-可观测与告警 | 指标 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
-| 189 | 平台与运维 | OBS-可观测与告警 | 告警 | 部分实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
+| 189 | 平台与运维 | OBS-可观测与告警 | 告警 | 已实现 | DPM（建议） | `platform-observability（新增）` | `无` | P1 |
 
 ## 字段说明
 
