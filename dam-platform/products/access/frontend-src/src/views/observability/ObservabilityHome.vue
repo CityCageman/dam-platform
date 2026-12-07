@@ -22,6 +22,16 @@
           <el-table-column prop="error_rate" label="错误率" />
         </el-table>
       </el-tab-pane>
+      <el-tab-pane label="链路" name="traces">
+        <el-form inline><el-form-item label="Trace ID"><el-input v-model="traceId" style="width:360px" /></el-form-item><el-form-item><el-button @click="loadTrace">查询</el-button></el-form-item></el-form>
+        <el-table :data="traceRows" size="small" border row-key="span_id">
+          <el-table-column prop="service_name" label="服务" />
+          <el-table-column label="Span"><template #default="{ row }"><span :style="{ paddingLeft: (row.depth || 0) * 18 + 'px' }">{{ row.span_name }}</span></template></el-table-column>
+          <el-table-column prop="status" label="状态" />
+          <el-table-column label="耗时"><template #default="{ row }"><div class="duration-cell"><el-progress :percentage="pct(row.duration_ms)" :show-text="false" :stroke-width="8" /><span>{{ row.duration_ms }}ms</span></div></template></el-table-column>
+          <el-table-column prop="span_id" label="Span ID" show-overflow-tooltip />
+        </el-table>
+      </el-tab-pane>
       <el-tab-pane label="告警规则" name="rules">
         <el-table :data="rules" size="small" border>
           <el-table-column prop="name" label="名称" />
@@ -65,7 +75,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { observabilityApi } from '@/api'
 import { ElMessage } from 'element-plus'
 const tab = ref('services')
@@ -75,6 +85,11 @@ const tasks = ref<any[]>([])
 const logs = ref<any[]>([])
 const alerts = ref<any[]>([])
 const rules = ref<any[]>([])
+const traceId = ref('')
+const traceTree = ref<any[]>([])
+const traceRows = ref<any[]>([])
+const maxDuration = computed(() => Math.max(1, ...traceRows.value.map((x: any) => Number(x.duration_ms) || 0)))
+const pct = (v: any) => Math.round((Number(v) || 0) / maxDuration.value * 100)
 async function load() {
   const [o, s, t, l, a] = await Promise.all([
     observabilityApi.overview(), observabilityApi.services(), observabilityApi.tasks(), observabilityApi.logs(), observabilityApi.alerts()
@@ -86,6 +101,8 @@ async function load() {
   alerts.value = a.data || []
   const ar = await observabilityApi.alertRules(); rules.value = ar.data || []
 }
+function flatten(nodes: any[], depth = 0): any[] { const out: any[] = []; for (const n of nodes || []) { out.push({ ...n, depth }); out.push(...flatten(n.children || [], depth + 1)) } return out }
+async function loadTrace() { if (!traceId.value) return; const r = await observabilityApi.traceTree(traceId.value); traceTree.value = r.data || []; traceRows.value = flatten(traceTree.value) }
 async function evaluateAlerts() { const r: any = await observabilityApi.evaluateAlerts(); ElMessage.success(`触发 ${r.data?.created || 0} 条告警`); await load() }
 async function collectLogs() { const r: any = await observabilityApi.collectLogs(); ElMessage.success(`采集 ${r.data?.collected || 0} 行日志`); await load() }
 async function collect() { const r: any = await observabilityApi.collect(); ElMessage.success(`采集 ${r.data?.collected || 0} 个目标`); await load() }
@@ -97,6 +114,8 @@ async function resolve(id: number) {
 onMounted(load)
 </script>
 <style scoped>
+.duration-cell { display:flex; align-items:center; gap:8px; }
+.duration-cell .el-progress { flex:1; }
 .obs-page { padding: 4px 0; }
 .stats { margin-bottom: 16px; }
 .stat b { display: block; font-size: 26px; }

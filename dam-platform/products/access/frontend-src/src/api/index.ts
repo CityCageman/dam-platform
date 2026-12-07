@@ -978,7 +978,8 @@ export const observabilityApi = {
   alertRules() { return request.get('/observability/alert-rules') },
   createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
   evaluateAlerts() { return request.post('/observability/alerts/evaluate') },
-  collectLogs() { return request.post('/observability/logs/collect/run') }
+  collectLogs() { return request.post('/observability/logs/collect/run') },
+  traceTree(traceId: string) { return request.get(`/observability/traces/${traceId}/tree`) }
 }
 
 export const mdmApi = {
@@ -1226,4 +1227,23 @@ export const promptTemplateApi = {
   update(id: number, data: any) { return request.put(`/ai-workbench/prompts/${id}`, data) },
   remove(id: number) { return request.delete(`/ai-workbench/prompts/${id}`) },
   render(id: number, variables: any) { return request.post(`/ai-workbench/prompts/${id}/render`, { variables }) }
+}
+
+export const dataApiKeyApi = {
+  list() { return request.get('/data-service/api-keys') },
+  create(name: string) { return request.post('/data-service/api-keys', { name }) },
+  revoke(id: number) { return request.post(`/data-service/api-keys/${id}/revoke`) }
+}
+
+export const reportLayoutApi = {
+  get(reportId: number) { return request.get(`/catalog/reports/${reportId}/layout`) },
+  save(reportId: number, layoutJson: string) { return request.put(`/catalog/reports/${reportId}/layout`, { layoutJson }) }
+}
+
+export const reportDashboardApi = {
+  list() { return request.get('/catalog/dashboards') },
+  create(data: any) { return request.post('/catalog/dashboards', data) },
+  update(id: number, data: any) { return request.put(`/catalog/dashboards/${id}`, data) },
+  remove(id: number) { return request.delete(`/catalog/dashboards/${id}`) },
+  render(id: number) { return request.get(`/catalog/dashboards/${id}/render`) }
 }
