@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 173 |
-| 部分实现 | 16 |
+| 已实现 | 176 |
+| 部分实现 | 13 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -76,8 +76,8 @@
 | 46 | 数据工程 | INT-数据集成 | 同步监控 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 47 | 数据工程 | DEV-数据开发 | SQL开发 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 48 | 数据工程 | DEV-数据开发 | 脚本开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
-| 49 | 数据工程 | DEV-数据开发 | 任务编排 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
-| 50 | 数据工程 | DEV-数据开发 | 开发调试 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
+| 49 | 数据工程 | DEV-数据开发 | 任务编排 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
+| 50 | 数据工程 | DEV-数据开发 | 开发调试 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 51 | 数据工程 | DEV-数据开发 | 版本管理 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 52 | 数据工程 | DEV-数据开发 | 发布管理 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 53 | 数据工程 | DEV-数据开发 | UDF管理 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
@@ -95,7 +95,7 @@
 | 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 70 | 数据治理 | DQ-数据质量 | 规则模版 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 71 | 数据治理 | DQ-数据质量 | 规则配置 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |

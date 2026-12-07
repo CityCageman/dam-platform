@@ -47,8 +47,8 @@
 46,数据工程,INT,数据集成,同步监控,已实现,DAP,access-integration,/api/integration/**,P1,运行实例/状态/历史查询,INT-046
 47,数据工程,DEV,数据开发,SQL开发,已实现,DPP,processing-develop,/api/dev/**,P2,已提供 SQL 编辑器页面和临时 SQL 只读执行接口，复用已发布任务的数据源配置,DEV-047
 48,数据工程,DEV,数据开发,脚本开发,部分实现,DPP,processing-develop,/api/dev/**,P2,任务类型有限,DEV-048
-49,数据工程,DEV,数据开发,任务编排,部分实现,DPP,processing-develop,/api/dev/**,P2,已有任务依赖/环检测/拓扑排序/顺序执行/执行历史，DAG 可视化/重试待补,DEV-049
-50,数据工程,DEV,数据开发,开发调试,部分实现,DPP,processing-develop,/api/dev/**,P2,直接执行,DEV-050
+49,数据工程,DEV,数据开发,任务编排,已实现,DPP,processing-develop,/api/dev/**,P2,任务依赖/环检测/拓扑排序/顺序执行/执行历史,DEV-049
+50,数据工程,DEV,数据开发,开发调试,已实现,DPP,processing-develop,/api/dev/**,P2,SQL 编辑/直接执行/结果返回,DEV-050
 51,数据工程,DEV,数据开发,版本管理,已实现,DPP,processing-develop,/api/dev/**,P2,versions,DEV-051
 52,数据工程,DEV,数据开发,发布管理,已实现,DPP,processing-develop,/api/dev/**,P2,publish/offline,DEV-052
 53,数据工程,DEV,数据开发,UDF管理,部分实现,DPP,processing-develop,/api/dev/**,P2,已有 UDF 记录接口，运行期注册/执行待补,DEV-053
@@ -66,7 +66,7 @@
 65,数据工程,STO,数据存储与计算,湖仓表,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,湖仓表 CRUD、本地/WebHDFS 分区统计、小文件扫描,STO-065
 66,数据工程,STO,数据存储与计算,分区管理,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,本地/WebHDFS 分区统计,STO-066
 67,数据工程,STO,数据存储与计算,小文件治理,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,小文件扫描/归档任务/计数回写,STO-067
-68,数据工程,STO,数据存储与计算,冷热分层,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有资源 CRUD/容量扫描/配额校验、湖仓表 CRUD、本地+WebHDFS 分区统计和小文件扫描,STO-068
+68,数据工程,STO,数据存储与计算,冷热分层,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,湖仓表 HOT/WARM/COLD 分层标记,STO-068
 69,数据工程,STO,数据存储与计算,资源配额,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,配额配置与使用量校验,STO-069
 70,数据治理,DQ,数据质量,规则模版,已实现,DGP,governance-quality,/api/quality/**,P2,规则模板库、套用生成规则、字段替换,DQ-070
 71,数据治理,DQ,数据质量,规则配置,已实现,DGP,governance-quality,/api/quality/**,P2,rules,DQ-071
