@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 110 |
-| 部分实现 | 79 |
+| 已实现 | 116 |
+| 部分实现 | 73 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -63,17 +63,17 @@
 | 33 | 标准与模型 | MDL-数据建模 | 模型变更 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 34 | 标准与模型 | MDL-数据建模 | 模型审批 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 37 | 数据工程 | INT-数据集成 | 批量同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 37 | 数据工程 | INT-数据集成 | 批量同步 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 38 | 数据工程 | INT-数据集成 | CDC实时同步 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 39 | 数据工程 | INT-数据集成 | 文件接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 40 | 数据工程 | INT-数据集成 | API接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 41 | 数据工程 | INT-数据集成 | 消息接入 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 42 | 数据工程 | INT-数据集成 | 字段映射 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 43 | 数据工程 | INT-数据集成 | 同步任务 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 44 | 数据工程 | INT-数据集成 | 增量位点 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 45 | 数据工程 | INT-数据集成 | 数据校验 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 46 | 数据工程 | INT-数据集成 | 同步监控 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 43 | 数据工程 | INT-数据集成 | 同步任务 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 44 | 数据工程 | INT-数据集成 | 增量位点 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 45 | 数据工程 | INT-数据集成 | 数据校验 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 46 | 数据工程 | INT-数据集成 | 同步监控 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 47 | 数据工程 | DEV-数据开发 | SQL开发 | 已实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 48 | 数据工程 | DEV-数据开发 | 脚本开发 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
 | 49 | 数据工程 | DEV-数据开发 | 任务编排 | 部分实现 | DPP | `processing-develop` | `/api/dev/**` | P2 |
