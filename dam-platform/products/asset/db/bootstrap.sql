@@ -2299,7 +2299,8 @@ CREATE TABLE dam_dam.metadata_datasource (
     created_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_by character varying(100) DEFAULT '系统'::character varying NOT NULL,
-    deleted_at timestamp without time zone
+    deleted_at timestamp without time zone,
+    data_layer character varying(32)
 );
 
 
@@ -4032,6 +4033,17 @@ CREATE SEQUENCE dam_dam.metadata_version_id_seq
 --
 
 ALTER SEQUENCE dam_dam.metadata_version_id_seq OWNED BY dam_dam.metadata_version.id;
+
+
+--
+-- Name: patient; Type: TABLE; Schema: dam_dam; Owner: -
+--
+
+CREATE TABLE dam_dam.patient (
+    id integer,
+    phone text,
+    department_id integer
+);
 
 
 --

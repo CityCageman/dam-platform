@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 81 |
-| 部分实现 | 108 |
+| 已实现 | 83 |
+| 部分实现 | 106 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -115,8 +115,8 @@
 | 85 | 数据治理 | SEC-数据安全 | 分类分级 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 86 | 数据治理 | SEC-数据安全 | 敏感识别 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 87 | 数据治理 | SEC-数据安全 | 脱敏规则 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
-| 88 | 数据治理 | SEC-数据安全 | 行级权限 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
-| 89 | 数据治理 | SEC-数据安全 | 列级权限 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
+| 88 | 数据治理 | SEC-数据安全 | 行级权限 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
+| 89 | 数据治理 | SEC-数据安全 | 列级权限 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 90 | 数据治理 | SEC-数据安全 | 访问申请 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 91 | 数据治理 | SEC-数据安全 | 审批 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 92 | 数据治理 | SEC-数据安全 | 审计 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |

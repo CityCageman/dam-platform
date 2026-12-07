@@ -1168,7 +1168,10 @@ export const reportSelfServiceApi = {
   query(data: any) { return request.post('/catalog/reports/self-service/query', data, { timeout: 120000 }) },
   lineage(reportId: number) { return request.get(`/catalog/reports/${reportId}/lineage`) },
   addLineage(reportId: number, data: any) { return request.post(`/catalog/reports/${reportId}/lineage`, data) },
-  allLineage() { return request.get('/catalog/reports/lineage/all') }
+  allLineage() { return request.get('/catalog/reports/lineage/all') },
+  savedQueries() { return request.get('/catalog/reports/self-service/queries') },
+  saveQuery(data: any) { return request.post('/catalog/reports/self-service/queries', data) },
+  removeQuery(id: number) { return request.delete(`/catalog/reports/self-service/queries/${id}`) }
 }
 
 export const integrationStreamApi = {

@@ -42,11 +42,16 @@ public class SecurityPolicyClient {
         }
         if (tables.isEmpty()) return sql;
         try {
-            Object roles = StpUtil.getExtra("roles");
-            String role = roles == null ? "" : String.valueOf(roles);
+            String role = "";
+            try {
+                Object roles = StpUtil.getExtra("roles");
+                role = roles == null ? "" : String.valueOf(roles);
+            } catch (Exception ignored) { }
             for (String table : tables) {
-                Map<?, ?> response = client.post().uri("/api/security/data-policies/apply")
-                        .header("token", StpUtil.getTokenValue())
+                String token = "";
+            try { token = StpUtil.getTokenValue(); } catch (Exception ignored) { }
+            Map<?, ?> response = client.post().uri("/api/security/data-policies/apply")
+                        .header("token", token)
                         .body(Map.of("sql", effective, "tableName", table, "roleCode", role))
                         .retrieve().body(Map.class);
                 Object data = response == null ? null : response.get("data");
