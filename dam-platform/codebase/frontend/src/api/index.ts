@@ -1244,5 +1244,6 @@ export const reportDashboardApi = {
   list() { return request.get('/catalog/dashboards') },
   create(data: any) { return request.post('/catalog/dashboards', data) },
   update(id: number, data: any) { return request.put(`/catalog/dashboards/${id}`, data) },
-  remove(id: number) { return request.delete(`/catalog/dashboards/${id}`) }
+  remove(id: number) { return request.delete(`/catalog/dashboards/${id}`) },
+  render(id: number) { return request.get(`/catalog/dashboards/${id}/render`) }
 }
