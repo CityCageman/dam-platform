@@ -2722,6 +2722,48 @@ ALTER SEQUENCE dam_dpm.task_dependency_id_seq OWNED BY dam_dpm.task_dependency.i
 
 
 --
+-- Name: task_instance; Type: TABLE; Schema: dam_dpm; Owner: -
+--
+
+CREATE TABLE dam_dpm.task_instance (
+    id bigint NOT NULL,
+    definition_id bigint,
+    task_code character varying(128),
+    run_no integer,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    trigger_type character varying(32),
+    started_at timestamp without time zone,
+    finished_at timestamp without time zone,
+    error_message text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    source_service character varying(128),
+    source_task_code character varying(128),
+    source_run_id character varying(128),
+    title character varying(255),
+    payload text
+);
+
+
+--
+-- Name: task_instance_id_seq; Type: SEQUENCE; Schema: dam_dpm; Owner: -
+--
+
+CREATE SEQUENCE dam_dpm.task_instance_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: task_instance_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpm; Owner: -
+--
+
+ALTER SEQUENCE dam_dpm.task_instance_id_seq OWNED BY dam_dpm.task_instance.id;
+
+
+--
 -- Name: task_sla; Type: TABLE; Schema: dam_dpm; Owner: -
 --
 
@@ -3707,6 +3749,13 @@ ALTER TABLE ONLY dam_dpm.task_dependency ALTER COLUMN id SET DEFAULT nextval('da
 
 
 --
+-- Name: task_instance id; Type: DEFAULT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_instance ALTER COLUMN id SET DEFAULT nextval('dam_dpm.task_instance_id_seq'::regclass);
+
+
+--
 -- Name: task_sla id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -4149,6 +4198,14 @@ ALTER TABLE ONLY dam_dpm.task_dependency
 
 ALTER TABLE ONLY dam_dpm.task_dependency
     ADD CONSTRAINT task_dependency_task_id_depends_on_task_id_key UNIQUE (task_id, depends_on_task_id);
+
+
+--
+-- Name: task_instance task_instance_pkey; Type: CONSTRAINT; Schema: dam_dpm; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpm.task_instance
+    ADD CONSTRAINT task_instance_pkey PRIMARY KEY (id);
 
 
 --
