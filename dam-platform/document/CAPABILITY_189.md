@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 187 |
-| 部分实现 | 2 |
+| 已实现 | 188 |
+| 部分实现 | 1 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -69,7 +69,7 @@
 | 39 | 数据工程 | INT-数据集成 | 文件接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 40 | 数据工程 | INT-数据集成 | API接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 41 | 数据工程 | INT-数据集成 | 消息接入 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
-| 42 | 数据工程 | INT-数据集成 | 字段映射 | 部分实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
+| 42 | 数据工程 | INT-数据集成 | 字段映射 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 43 | 数据工程 | INT-数据集成 | 同步任务 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 44 | 数据工程 | INT-数据集成 | 增量位点 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |
 | 45 | 数据工程 | INT-数据集成 | 数据校验 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |

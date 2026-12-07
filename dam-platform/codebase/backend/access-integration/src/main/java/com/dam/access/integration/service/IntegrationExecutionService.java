@@ -313,6 +313,24 @@ public class IntegrationExecutionService {
      * FILE 源端 → JDBC 目标端的最小 CSV 同步。
      * 只允许读取 dam.integration.file-root 下的文件，按首行列名写入目标表。
      */
+    private Map<String, String> fieldMapping(IntegrationJob job) {
+        Map<String, String> mapping = new LinkedHashMap<>();
+        try {
+            JSONObject sourceConfig = JSONUtil.parseObj(job.getSourceConfig());
+            JSONObject map = sourceConfig.getJSONObject("fieldMapping");
+            if (map != null) {
+                for (String key : map.keySet()) {
+                    mapping.put(key, validateIdentifier(String.valueOf(map.get(key)), "fieldMapping." + key));
+                }
+            }
+        } catch (Exception ignored) { }
+        return mapping;
+    }
+
+    private String mappedColumn(String sourceColumn, Map<String, String> mapping) {
+        return mapping.getOrDefault(sourceColumn, sourceColumn);
+    }
+
     private void executeFileSync(IntegrationJob job, SyncStats stats) throws Exception {
         if (fileRoot == null || fileRoot.isBlank()) {
             throw new SyncConfigException("未配置 dam.integration.file-root，FILE 接入不可用");
@@ -349,7 +367,8 @@ public class IntegrationExecutionService {
             if (header == null) throw new SyncConfigException("文件为空");
             String[] rawColumns = header.split(java.util.regex.Pattern.quote(delimiter), -1);
             List<String> columns = new ArrayList<>();
-            for (String raw : rawColumns) columns.add(validateIdentifier(raw.trim(), "CSV 列名"));
+            Map<String, String> mapping = fieldMapping(job);
+            for (String raw : rawColumns) columns.add(mappedColumn(validateIdentifier(raw.trim(), "CSV 列名"), mapping));
             String insertSql = "INSERT INTO " + quoteIdentifier(target.schema(), meta) + "."
                     + quoteIdentifier(target.table(), meta) + " ("
                     + columns.stream().map(c -> {
@@ -404,7 +423,7 @@ public class IntegrationExecutionService {
             List<String> columns = new ArrayList<>();
             for (int i = 0; i < header.getLastCellNum(); i++) {
                 String value = formatter.formatCellValue(header.getCell(i)).trim();
-                columns.add(validateIdentifier(value, "Excel 列名"));
+                columns.add(mappedColumn(validateIdentifier(value, "Excel 列名"), fieldMapping(job)));
             }
             connection.setAutoCommit(false);
             DatabaseMetaData meta = connection.getMetaData();

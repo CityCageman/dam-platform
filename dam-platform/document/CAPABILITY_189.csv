@@ -40,7 +40,7 @@
 39,数据工程,INT,数据集成,文件接入,已实现,DAP,access-integration,/api/integration/**,P1,FILE CSV/JSON/Excel→JDBC 执行器/file-root 限制,INT-039
 40,数据工程,INT,数据集成,API接入,已实现,DAP,access-integration,/api/integration/**,P1,JSON API→JDBC 执行器/回环地址保护,INT-040
 41,数据工程,INT,数据集成,消息接入,已实现,DAP,access-integration,/api/integration/**,P1,消息接入/消费到 JDBC 最小执行器,INT-041
-42,数据工程,INT,数据集成,字段映射,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-042
+42,数据工程,INT,数据集成,字段映射,已实现,DAP,access-integration,/api/integration/**,P1,文件/Excel 导入 sourceConfig.fieldMapping 列映射,INT-042
 43,数据工程,INT,数据集成,同步任务,已实现,DAP,access-integration,/api/integration/**,P1,任务配置/状态/触发/预览/重试,INT-043
 44,数据工程,INT,数据集成,增量位点,已实现,DAP,access-integration,/api/integration/**,P1,任务位点保存/查询,INT-044
 45,数据工程,INT,数据集成,数据校验,已实现,DAP,access-integration,/api/integration/**,P1,校验记录/状态接口,INT-045
