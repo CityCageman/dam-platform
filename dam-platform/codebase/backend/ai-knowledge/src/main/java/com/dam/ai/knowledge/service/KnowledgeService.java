@@ -237,6 +237,28 @@ public class KnowledgeService {
     }
 
     /** 知识库维护概览：总数、索引状态、分类/来源分布 */
+    public List<Map<String, Object>> rag(String query, int limit) {
+        if (query == null || query.isBlank()) return List.of();
+        String pattern = "%" + query.trim() + "%";
+        return entryMapper.selectList(new LambdaQueryWrapper<KnowledgeEntry>()
+                        .eq(KnowledgeEntry::getEnabled, 1)
+                        .eq(KnowledgeEntry::getPublishStatus, "PUBLISHED")
+                        .and(w -> w.like(KnowledgeEntry::getTitle, query)
+                                .or().like(KnowledgeEntry::getContent, query)
+                                .or().like(KnowledgeEntry::getDefinition, query))
+                        .last("LIMIT " + limit))
+                .stream().map(e -> {
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("id", e.getId());
+                    item.put("title", e.getTitle());
+                    item.put("entryType", e.getEntryType());
+                    item.put("content", e.getContent());
+                    item.put("definition", e.getDefinition());
+                    item.put("aliases", e.getAliases());
+                    return item;
+                }).toList();
+    }
+
     public Map<String, Object> stats() {
         List<KnowledgeEntry> entries = entryMapper.selectList(new LambdaQueryWrapper<KnowledgeEntry>()
                 .isNull(KnowledgeEntry::getDeletedAt));

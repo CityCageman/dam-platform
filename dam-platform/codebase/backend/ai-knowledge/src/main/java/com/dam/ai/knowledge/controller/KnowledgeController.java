@@ -47,6 +47,13 @@ public class KnowledgeController {
         return Result.success(null);
     }
 
+    @GetMapping("/rag")
+    public Result<List<Map<String, Object>>> rag(@RequestParam String q,
+                                                 @RequestParam(defaultValue = "5") int limit) {
+        int n = Math.max(1, Math.min(limit, 20));
+        return Result.success(knowledgeService.rag(q, n));
+    }
+
     @GetMapping("/stats")
     public Result<Map<String, Object>> stats() {
         return Result.success(knowledgeService.stats());
