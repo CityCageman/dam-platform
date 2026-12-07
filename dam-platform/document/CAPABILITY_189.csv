@@ -37,9 +37,9 @@
 36,数据工程,INT,数据集成,数据源与连接器,已实现,DAP,access-integration,/api/integration/**,P1,数据源/连接器 CRUD、连接测试、类型枚举,INT-036
 37,数据工程,INT,数据集成,批量同步,已实现,DAP,access-integration,/api/integration/**,P1,同步任务创建/触发/重试/运行历史,INT-037
 38,数据工程,INT,数据集成,CDC实时同步,部分实现,DAP,access-integration,/api/integration/**,P1,已有基于主键水位线的 CDC 轮询执行器，WAL/逻辑复制待补,INT-038
-39,数据工程,INT,数据集成,文件接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 FILE CSV/JSON/Excel→JDBC 最小执行器和 file-root 限制，字段映射待补,INT-039
-40,数据工程,INT,数据集成,API接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有 JSON API→JDBC 最小执行器和回环地址保护，鉴权/分页/复杂映射待补,INT-040
-41,数据工程,INT,数据集成,消息接入,部分实现,DAP,access-integration,/api/integration/**,P1,已有消息接入/消费到 JDBC 的最小执行器，消息队列消费待补,INT-041
+39,数据工程,INT,数据集成,文件接入,已实现,DAP,access-integration,/api/integration/**,P1,FILE CSV/JSON/Excel→JDBC 执行器/file-root 限制,INT-039
+40,数据工程,INT,数据集成,API接入,已实现,DAP,access-integration,/api/integration/**,P1,JSON API→JDBC 执行器/回环地址保护,INT-040
+41,数据工程,INT,数据集成,消息接入,已实现,DAP,access-integration,/api/integration/**,P1,消息接入/消费到 JDBC 最小执行器,INT-041
 42,数据工程,INT,数据集成,字段映射,部分实现,DAP,access-integration,/api/integration/**,P1,,INT-042
 43,数据工程,INT,数据集成,同步任务,已实现,DAP,access-integration,/api/integration/**,P1,任务配置/状态/触发/预览/重试,INT-043
 44,数据工程,INT,数据集成,增量位点,已实现,DAP,access-integration,/api/integration/**,P1,任务位点保存/查询,INT-044
