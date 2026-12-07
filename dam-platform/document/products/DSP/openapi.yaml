@@ -238,6 +238,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/data-service/apis/{apiId}/versions/{versionId}/diff/{otherVersionId}:
+    get:
+      tags:
+      - service-api
+      summary: GET /api/data-service/apis/{apiId}/versions/{versionId}/diff/{otherVersionId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/data-service/apis/{apiId}/versions/{versionId}/publish:
     post:
       tags:

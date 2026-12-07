@@ -38,6 +38,17 @@ public class DataApiGovernanceController {
         return Result.success();
     }
 
+    @GetMapping("/apis/{apiId}/versions/{versionId}/diff/{otherVersionId}")
+    public Result<Map<String, Object>> diffVersions(@PathVariable long apiId, @PathVariable long versionId, @PathVariable long otherVersionId) {
+        List<Map<String, Object>> a = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_version WHERE id=? AND api_id=?", versionId, apiId);
+        List<Map<String, Object>> b = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_version WHERE id=? AND api_id=?", otherVersionId, apiId);
+        if (a.isEmpty() || b.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "版本不存在");
+        String left = String.valueOf(a.get(0).get("spec_json"));
+        String right = String.valueOf(b.get(0).get("spec_json"));
+        boolean same = java.util.Objects.equals(left, right);
+        return Result.success(Map.of("same", same, "beforeVersion", a.get(0).get("version"), "afterVersion", b.get(0).get("version")));
+    }
+
     @PostMapping("/apis/{apiId}/versions/{versionId}/deprecate")
     public Result<Void> deprecateVersion(@PathVariable long apiId, @PathVariable long versionId) {
         jdbc.update("UPDATE dam_dsp.data_api_version SET status='DEPRECATED' WHERE id=? AND api_id=?", versionId, apiId);

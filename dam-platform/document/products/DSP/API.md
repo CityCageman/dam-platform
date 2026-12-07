@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/data-service/**`
 - `/open-api/**`
 
-## 端点清单（29 个）
+## 端点清单（30 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -36,6 +36,7 @@ token: <JWT>
 | service-api | GET | `/api/data-service/apis/{apiId}/versions` |
 | service-api | POST | `/api/data-service/apis/{apiId}/versions` |
 | service-api | POST | `/api/data-service/apis/{apiId}/versions/{versionId}/deprecate` |
+| service-api | GET | `/api/data-service/apis/{apiId}/versions/{versionId}/diff/{otherVersionId}` |
 | service-api | POST | `/api/data-service/apis/{apiId}/versions/{versionId}/publish` |
 | service-api | DELETE | `/api/data-service/apis/{id}` |
 | service-api | GET | `/api/data-service/apis/{id}` |
