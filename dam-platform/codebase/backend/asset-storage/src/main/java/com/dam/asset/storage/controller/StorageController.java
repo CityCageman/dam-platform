@@ -50,6 +50,33 @@ public class StorageController {
         return Result.success(data);
     }
 
+    @GetMapping("/compute-resources")
+    public Result<List<Map<String, Object>>> computeResources() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_compute_resource ORDER BY id DESC"));
+    }
+
+    @PostMapping("/compute-resources")
+    public Result<Void> createComputeResource(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_sto.sto_compute_resource(name,engine,endpoint,queue_name,max_slots,used_slots,status) VALUES(?,?,?,?,?,?,?)",
+                text(b, "name"), text(b, "engine"), text(b, "endpoint"), text(b, "queueName"),
+                integer(b, "maxSlots"), integer(b, "usedSlots"), textOr(b, "status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @PutMapping("/compute-resources/{id}")
+    public Result<Void> updateComputeResource(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        jdbc.update("UPDATE dam_sto.sto_compute_resource SET name=?,engine=?,endpoint=?,queue_name=?,max_slots=?,used_slots=?,status=? WHERE id=?",
+                text(b, "name"), text(b, "engine"), text(b, "endpoint"), text(b, "queueName"),
+                integer(b, "maxSlots"), integer(b, "usedSlots"), textOr(b, "status", "ACTIVE"), id);
+        return Result.success();
+    }
+
+    @DeleteMapping("/compute-resources/{id}")
+    public Result<Void> deleteComputeResource(@PathVariable long id) {
+        jdbc.update("DELETE FROM dam_sto.sto_compute_resource WHERE id=?", id);
+        return Result.success();
+    }
+
     @GetMapping("/resources")
     public Result<List<Map<String, Object>>> resources() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_sto.sto_storage_resource ORDER BY id DESC"));

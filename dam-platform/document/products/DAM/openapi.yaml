@@ -2966,6 +2966,80 @@ paths:
           application/json:
             schema:
               type: object
+  /api/storage/compute-resources:
+    get:
+      tags:
+      - asset-storage
+      summary: GET /api/storage/compute-resources
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - asset-storage
+      summary: POST /api/storage/compute-resources
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/storage/compute-resources/{id}:
+    delete:
+      tags:
+      - asset-storage
+      summary: DELETE /api/storage/compute-resources/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    put:
+      tags:
+      - asset-storage
+      summary: PUT /api/storage/compute-resources/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/storage/compute/{id}:
     delete:
       tags:

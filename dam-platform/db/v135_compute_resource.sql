@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_sto.sto_compute_resource (
+ id BIGSERIAL PRIMARY KEY, name VARCHAR(128) NOT NULL, engine VARCHAR(64), endpoint VARCHAR(255),
+ queue_name VARCHAR(128), max_slots INT DEFAULT 0, used_slots INT DEFAULT 0,
+ status VARCHAR(16) DEFAULT 'ACTIVE', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;
