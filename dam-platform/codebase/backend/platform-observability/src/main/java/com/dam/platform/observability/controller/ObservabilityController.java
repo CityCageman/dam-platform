@@ -128,6 +128,28 @@ public class ObservabilityController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_trace WHERE trace_id=? ORDER BY id", traceId));
     }
 
+    @GetMapping("/traces/{traceId}/tree")
+    public Result<List<Map<String, Object>>> traceTree(@PathVariable String traceId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_obs.obs_trace WHERE trace_id=? ORDER BY id", traceId);
+        Map<String, Map<String, Object>> bySpan = new java.util.LinkedHashMap<>();
+        for (Map<String, Object> row : rows) {
+            row.put("children", new java.util.ArrayList<Map<String, Object>>());
+            String spanId = row.get("span_id") == null ? "span-" + row.get("id") : String.valueOf(row.get("span_id"));
+            bySpan.put(spanId, row);
+        }
+        List<Map<String, Object>> roots = new java.util.ArrayList<>();
+        for (Map<String, Object> row : rows) {
+            String parent = row.get("parent_span_id") == null ? "" : String.valueOf(row.get("parent_span_id"));
+            if (parent.isBlank() || !bySpan.containsKey(parent)) roots.add(row);
+            else {
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> children = (List<Map<String, Object>>) bySpan.get(parent).get("children");
+                children.add(row);
+            }
+        }
+        return Result.success(roots);
+    }
+
     @PostMapping("/traces")
     public Result<Void> createTrace(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_obs.obs_trace(trace_id,service_name,span_name,status,duration_ms,parent_span_id,span_id) VALUES(?,?,?,?,?,?,?)",
