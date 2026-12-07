@@ -1014,6 +1014,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/scheduler/calendar/next:
+    get:
+      tags:
+      - platform-scheduler
+      summary: GET /api/scheduler/calendar/next
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/scheduler/calendars:
     get:
       tags:

@@ -41,6 +41,26 @@ public class SchedulerOpsController {
         return Result.success(Map.of("backfillId", id, "jobId", jobId, "run", run));
     }
 
+    @GetMapping("/calendar/next")
+    public Result<List<String>> nextRuns(@RequestParam String cron,
+                                         @RequestParam(defaultValue = "5") int count) {
+        int n = Math.min(Math.max(count, 1), 50);
+        try {
+            org.springframework.scheduling.support.CronExpression expression =
+                    org.springframework.scheduling.support.CronExpression.parse(cron);
+            java.time.LocalDateTime cursor = java.time.LocalDateTime.now();
+            List<String> result = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                cursor = expression.next(cursor);
+                if (cursor == null) break;
+                result.add(cursor.toString());
+            }
+            return Result.success(result);
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "Cron 表达式不合法");
+        }
+    }
+
     @PostMapping("/backfills/{id}/status")
     public Result<Void> updateBackfill(@PathVariable long id, @RequestBody Map<String, Object> b) {
         jdbc.update("UPDATE dam_dpm.schedule_backfill SET status=?,finished_at=CASE WHEN ? IN ('SUCCESS','FAILED') THEN CURRENT_TIMESTAMP ELSE NULL END WHERE id=?",
