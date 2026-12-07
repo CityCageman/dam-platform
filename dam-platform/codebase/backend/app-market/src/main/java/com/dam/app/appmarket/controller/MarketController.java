@@ -36,11 +36,16 @@ public class MarketController {
     }
 
     @GetMapping("/products")
-    public Result<List<Map<String, Object>>> products(@RequestParam(required = false) String status) {
-        if (status == null || status.isBlank()) {
-            return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_product ORDER BY id DESC"));
-        }
-        return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_product WHERE status=? ORDER BY id DESC", status));
+    public Result<List<Map<String, Object>>> products(@RequestParam(required = false) String status,
+                                                       @RequestParam(required = false) String keyword,
+                                                       @RequestParam(required = false) String category) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM dam_mkt.mkt_product WHERE 1=1");
+        List<Object> args = new java.util.ArrayList<>();
+        if (status != null && !status.isBlank()) { sql.append(" AND status=?"); args.add(status); }
+        if (category != null && !category.isBlank()) { sql.append(" AND category=?"); args.add(category); }
+        if (keyword != null && !keyword.isBlank()) { sql.append(" AND (name ILIKE ? OR code ILIKE ?)"); args.add("%" + keyword + "%"); args.add("%" + keyword + "%"); }
+        sql.append(" ORDER BY id DESC");
+        return Result.success(jdbc.queryForList(sql.toString(), args.toArray()));
     }
 
     @PostMapping("/products")
