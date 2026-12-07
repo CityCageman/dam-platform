@@ -43,10 +43,24 @@ public class DataApiGovernanceController {
         List<Map<String, Object>> a = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_version WHERE id=? AND api_id=?", versionId, apiId);
         List<Map<String, Object>> b = jdbc.queryForList("SELECT * FROM dam_dsp.data_api_version WHERE id=? AND api_id=?", otherVersionId, apiId);
         if (a.isEmpty() || b.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "版本不存在");
-        String left = String.valueOf(a.get(0).get("spec_json"));
-        String right = String.valueOf(b.get(0).get("spec_json"));
-        boolean same = java.util.Objects.equals(left, right);
-        return Result.success(Map.of("same", same, "beforeVersion", a.get(0).get("version"), "afterVersion", b.get(0).get("version")));
+        Map<String, Object> left = parseObject(String.valueOf(a.get(0).get("spec_json")));
+        Map<String, Object> right = parseObject(String.valueOf(b.get(0).get("spec_json")));
+        List<String> added = new ArrayList<>();
+        List<String> removed = new ArrayList<>();
+        Map<String, Object> changed = new LinkedHashMap<>();
+        for (String key : right.keySet()) {
+            if (!left.containsKey(key)) added.add(key);
+            else if (!java.util.Objects.equals(left.get(key), right.get(key))) changed.put(key, Map.of("before", left.get(key), "after", right.get(key)));
+        }
+        for (String key : left.keySet()) if (!right.containsKey(key)) removed.add(key);
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("same", added.isEmpty() && removed.isEmpty() && changed.isEmpty());
+        data.put("beforeVersion", a.get(0).get("version"));
+        data.put("afterVersion", b.get(0).get("version"));
+        data.put("added", added);
+        data.put("removed", removed);
+        data.put("changed", changed);
+        return Result.success(data);
     }
 
     @PostMapping("/apis/{apiId}/versions/{versionId}/deprecate")
@@ -140,6 +154,12 @@ public class DataApiGovernanceController {
         data.put("basePath", "/open-api/v1");
         data.put("apis", jdbc.queryForList("SELECT api_code,api_name,path,method,status FROM dam_dsp.data_api WHERE deleted_at IS NULL ORDER BY id"));
         return Result.success(data);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> parseObject(String json) {
+        try { return new com.fasterxml.jackson.databind.ObjectMapper().readValue(json == null ? "{}" : json, Map.class); }
+        catch (Exception e) { return Map.of(); }
     }
 
     private static String text(Map<String,Object> b, String k) { return b.get(k) == null ? null : String.valueOf(b.get(k)); }
