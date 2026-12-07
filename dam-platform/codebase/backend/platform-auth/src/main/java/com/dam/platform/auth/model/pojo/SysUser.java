@@ -40,6 +40,8 @@ public class SysUser {
     private String phone;
     /** 所属科室/部门 */
     private String department;
+    /** 租户ID */
+    private Long tenantId;
     /** 角色（旧字段，新库由 sys_user_role 承载，不参与持久化） */
     @TableField(exist = false)
     private String role;

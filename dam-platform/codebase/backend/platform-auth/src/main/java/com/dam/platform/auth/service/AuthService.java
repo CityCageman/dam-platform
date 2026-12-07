@@ -158,7 +158,8 @@ public class AuthService {
                 .setExtra("department", userInfo.get("department"))
                 .setExtra("userId", user.getId())
                 .setExtra("username", user.getUsername())
-                .setExtra("roles", userInfo.get("roles"));
+                .setExtra("roles", userInfo.get("roles"))
+                .setExtra("tenantId", userInfo.get("tenantId"));
         StpUtil.login(user.getId(), loginModel);
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
 
@@ -260,6 +261,7 @@ public class AuthService {
         userInfo.put("department", user.getDepartment());
         userInfo.put("avatar", user.getAvatar());
         userInfo.put("roles", extractRoleCodes(roles));
+        userInfo.put("tenantId", user.getTenantId());
         userInfo.put("dataScope", resolveDataScope(roles));
         userInfo.put("defaultCockpit", resolveDefaultCockpit(roles));
         userInfo.put("permissions", resolvePermissions(roles));

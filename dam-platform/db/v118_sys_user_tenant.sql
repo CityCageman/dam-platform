@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_dpm.sys_user ADD COLUMN IF NOT EXISTS tenant_id BIGINT;
+COMMIT;

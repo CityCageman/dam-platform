@@ -32,6 +32,13 @@ public class TenantFilter extends OncePerRequestFilter {
                         response.sendError(HttpServletResponse.SC_BAD_REQUEST, "租户不存在或未启用");
                         return;
                     }
+                    try {
+                        Object extra = cn.dev33.satoken.stp.StpUtil.getExtra("tenantId");
+                        if (extra != null && !String.valueOf(tenantId).equals(String.valueOf(extra))) {
+                            response.sendError(HttpServletResponse.SC_FORBIDDEN, "租户与登录用户不匹配");
+                            return;
+                        }
+                    } catch (Exception ignored) { }
                     TenantContext.set(tenantId);
                 } catch (NumberFormatException e) {
                     response.sendError(HttpServletResponse.SC_BAD_REQUEST, "租户ID格式不正确");
