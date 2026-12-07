@@ -17,6 +17,13 @@ SET client_min_messages = warning;
 SET row_security = off;
 
 --
+-- Name: dam_ai; Type: SCHEMA; Schema: -; Owner: -
+--
+
+CREATE SCHEMA dam_ai;
+
+
+--
 -- Name: dam_dpm; Type: SCHEMA; Schema: -; Owner: -
 --
 
@@ -33,6 +40,141 @@ CREATE SCHEMA dam_obs;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
+
+--
+-- Name: model_provider; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.model_provider (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    base_url character varying(512) NOT NULL,
+    default_model character varying(128),
+    api_key_masked character varying(256),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_provider_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.model_provider_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_provider_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.model_provider_id_seq OWNED BY dam_ai.model_provider.id;
+
+
+--
+-- Name: model_route; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.model_route (
+    id bigint NOT NULL,
+    agent_type character varying(64) NOT NULL,
+    provider_id bigint NOT NULL,
+    model character varying(128),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_route_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.model_route_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_route_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.model_route_id_seq OWNED BY dam_ai.model_route.id;
+
+
+--
+-- Name: model_usage; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.model_usage (
+    id bigint NOT NULL,
+    agent_type character varying(64),
+    model character varying(128),
+    prompt_tokens integer DEFAULT 0,
+    completion_tokens integer DEFAULT 0,
+    total_tokens integer DEFAULT 0,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: model_usage_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.model_usage_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_usage_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.model_usage_id_seq OWNED BY dam_ai.model_usage.id;
+
+
+--
+-- Name: prompt_template; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.prompt_template (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(1024),
+    template text NOT NULL,
+    model_code character varying(64),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: prompt_template_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.prompt_template_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: prompt_template_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.prompt_template_id_seq OWNED BY dam_ai.prompt_template.id;
+
 
 --
 -- Name: ops_alert; Type: TABLE; Schema: dam_dpm; Owner: -
@@ -2990,6 +3132,34 @@ ALTER SEQUENCE dam_obs.obs_trace_id_seq OWNED BY dam_obs.obs_trace.id;
 
 
 --
+-- Name: model_provider id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_provider ALTER COLUMN id SET DEFAULT nextval('dam_ai.model_provider_id_seq'::regclass);
+
+
+--
+-- Name: model_route id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_route ALTER COLUMN id SET DEFAULT nextval('dam_ai.model_route_id_seq'::regclass);
+
+
+--
+-- Name: model_usage id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_usage ALTER COLUMN id SET DEFAULT nextval('dam_ai.model_usage_id_seq'::regclass);
+
+
+--
+-- Name: prompt_template id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.prompt_template ALTER COLUMN id SET DEFAULT nextval('dam_ai.prompt_template_id_seq'::regclass);
+
+
+--
 -- Name: ops_alert id; Type: DEFAULT; Schema: dam_dpm; Owner: -
 --
 
@@ -3232,6 +3402,54 @@ ALTER TABLE ONLY dam_obs.obs_task_run ALTER COLUMN id SET DEFAULT nextval('dam_o
 --
 
 ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_trace_id_seq'::regclass);
+
+
+--
+-- Name: model_provider model_provider_name_key; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_provider
+    ADD CONSTRAINT model_provider_name_key UNIQUE (name);
+
+
+--
+-- Name: model_provider model_provider_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_provider
+    ADD CONSTRAINT model_provider_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_route model_route_agent_type_key; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_route
+    ADD CONSTRAINT model_route_agent_type_key UNIQUE (agent_type);
+
+
+--
+-- Name: model_route model_route_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_route
+    ADD CONSTRAINT model_route_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_usage model_usage_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.model_usage
+    ADD CONSTRAINT model_usage_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: prompt_template prompt_template_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.prompt_template
+    ADD CONSTRAINT prompt_template_pkey PRIMARY KEY (id);
 
 
 --
@@ -3568,6 +3786,13 @@ ALTER TABLE ONLY dam_obs.obs_task_run
 
 ALTER TABLE ONLY dam_obs.obs_trace
     ADD CONSTRAINT obs_trace_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_model_usage_created; Type: INDEX; Schema: dam_ai; Owner: -
+--
+
+CREATE INDEX idx_model_usage_created ON dam_ai.model_usage USING btree (created_at);
 
 
 --

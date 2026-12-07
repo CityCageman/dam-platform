@@ -30,3 +30,9 @@ sa-token:
   is-share: false
   token-style: jwt
   jwt-secret-key: ${SA_TOKEN_JWT_SECRET_KEY}
+
+dam:
+  ai:
+    db-url: ${DAM_AI_DB_URL:}
+    db-username: ${DAM_AI_DB_USERNAME:postgres}
+    db-password: ${DAM_AI_DB_PASSWORD:}
