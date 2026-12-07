@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -34,6 +35,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 public class ModelGatewayController {
 
     private final ModelGatewayService gatewayService;
+    private final com.dam.ai.modelgateway.service.GatewayApiKeyService apiKeyService;
     private final org.springframework.beans.factory.ObjectProvider<JdbcTemplate> jdbcProvider;
 
     /**
@@ -63,8 +65,9 @@ public class ModelGatewayController {
     }
 
     @PostMapping("/complete")
-    public Result<ChatCompletionResponse> complete(@Valid @RequestBody ChatRequest request) {
-        StpUtil.checkLogin();
+    public Result<ChatCompletionResponse> complete(@Valid @RequestBody ChatRequest request,
+                                                   @RequestHeader(value = "X-API-Key", required = false) String apiKey) {
+        if (!apiKeyService.valid(apiKey)) StpUtil.checkLogin();
         return Result.success(gatewayService.complete(request));
     }
 }

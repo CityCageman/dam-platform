@@ -76,6 +76,39 @@ ALTER SEQUENCE dam_ai.ai_evaluation_id_seq OWNED BY dam_ai.ai_evaluation.id;
 
 
 --
+-- Name: gateway_api_key; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.gateway_api_key (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    key_hash character varying(128) NOT NULL,
+    key_prefix character varying(32),
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: gateway_api_key_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.gateway_api_key_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: gateway_api_key_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.gateway_api_key_id_seq OWNED BY dam_ai.gateway_api_key.id;
+
+
+--
 -- Name: knowledge_category; Type: TABLE; Schema: dam_ai; Owner: -
 --
 
@@ -3327,6 +3360,13 @@ ALTER TABLE ONLY dam_ai.ai_evaluation ALTER COLUMN id SET DEFAULT nextval('dam_a
 
 
 --
+-- Name: gateway_api_key id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.gateway_api_key ALTER COLUMN id SET DEFAULT nextval('dam_ai.gateway_api_key_id_seq'::regclass);
+
+
+--
 -- Name: knowledge_category id; Type: DEFAULT; Schema: dam_ai; Owner: -
 --
 
@@ -3626,6 +3666,22 @@ ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.
 
 ALTER TABLE ONLY dam_ai.ai_evaluation
     ADD CONSTRAINT ai_evaluation_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: gateway_api_key gateway_api_key_key_hash_key; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.gateway_api_key
+    ADD CONSTRAINT gateway_api_key_key_hash_key UNIQUE (key_hash);
+
+
+--
+-- Name: gateway_api_key gateway_api_key_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.gateway_api_key
+    ADD CONSTRAINT gateway_api_key_pkey PRIMARY KEY (id);
 
 
 --

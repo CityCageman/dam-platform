@@ -152,7 +152,7 @@
 151,AI与知识,AI,AI工作台,AI评测,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,评测记录、平均分汇总、低分通知,AI-151
 152,AI与知识,MGW,模型网关,模型供应商,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,供应商 CRUD、加密 Key、健康检查、权重,MGW-152
 153,AI与知识,MGW,模型网关,模型路由,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,路由配置、健康过滤、权重排序、供应商回退,MGW-153
-154,AI与知识,MGW,模型网关,API Key,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-154
+154,AI与知识,MGW,模型网关,API Key,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,网关 API Key 生成/列表/吊销，X-API-Key 鉴权,MGW-154
 155,AI与知识,MGW,模型网关,流式输出,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-155
 156,AI与知识,MGW,模型网关,限流,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,每分钟内存限流，超限 429,MGW-156
 157,AI与知识,MGW,模型网关,重试,已实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,maxRetries 重试一次性调用,MGW-157
