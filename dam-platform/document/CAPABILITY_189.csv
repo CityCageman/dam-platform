@@ -61,7 +61,7 @@
 60,数据工程,SCH,调度中心,重跑,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,trigger/retry,SCH-060
 61,数据工程,SCH,调度中心,资源组,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有资源组配置接口，调度执行器资源隔离待补,SCH-061
 62,数据工程,SCH,调度中心,SLA配置,部分实现,DPM,platform-scheduler,/api/scheduler/**,P2,已有补数/日历/SLA基础接口，自动触发与告警待补,SCH-062
-63,数据工程,STO,数据存储与计算,存储资源,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,资源 CRUD、本地/WebHDFS 容量扫描、配额校验,STO-063
+63,数据工程,STO,数据存储与计算,存储资源,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,资源 CRUD、本地/WebHDFS/S3 容量扫描、配额校验,STO-063
 64,数据工程,STO,数据存储与计算,计算资源,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有资源 CRUD/容量扫描/配额校验、湖仓表 CRUD、本地+WebHDFS 分区统计和小文件扫描,STO-064
 65,数据工程,STO,数据存储与计算,湖仓表,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,湖仓表 CRUD、本地/WebHDFS 分区统计、小文件扫描,STO-065
 66,数据工程,STO,数据存储与计算,分区管理,已实现,DAM,asset-storage（新增）,/api/storage/**,P1,本地/WebHDFS 分区统计,STO-066
