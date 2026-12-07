@@ -133,13 +133,13 @@
 132,数据服务与市场,MKT,数据市场,计量,已实现,DAPP,app-market,/api/app-market/**,P1,计量记录写入与汇总,MKT-132
 133,数据服务与市场,MKT,数据市场,计费,部分实现,DAPP,app-market,/api/app-market/**,P1,已有计量汇总/账单生成/支付流水/幂等回调/对账/退款流水/发票，真实渠道签名待补,MKT-133
 134,数据服务与市场,MKT,数据市场,评价,已实现,DAPP,app-market,/api/app-market/**,P1,评价写入/查询,MKT-134
-135,AI与知识,KNO,知识中心,知识分类,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-135
-136,AI与知识,KNO,知识中心,业务术语,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-136
-137,AI与知识,KNO,知识中心,指标解释,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-137
-138,AI与知识,KNO,知识中心,标准说明,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-138
-139,AI与知识,KNO,知识中心,案例,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-139
-140,AI与知识,KNO,知识中心,变更记录,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-140
-141,AI与知识,KNO,知识中心,同义词,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,,KNO-141
+135,AI与知识,KNO,知识中心,知识分类,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,知识分类 CRUD,KNO-135
+136,AI与知识,KNO,知识中心,业务术语,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,知识条目 CRUD/分类/别名/关键字检索,KNO-136
+137,AI与知识,KNO,知识中心,指标解释,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,指标解释条目和指标关联校验,KNO-137
+138,AI与知识,KNO,知识中心,标准说明,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,标准说明条目,KNO-138
+139,AI与知识,KNO,知识中心,案例,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,案例条目,KNO-139
+140,AI与知识,KNO,知识中心,变更记录,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,条目版本字段与更新时间,KNO-140
+141,AI与知识,KNO,知识中心,同义词,已实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,aliases 别名字段与检索,KNO-141
 142,AI与知识,KNO,知识中心,WeKnora 同步,部分实现,ai-base（基础层）,ai-knowledge,/api/knowledge/**,P3,已有知识表、分类/条目 CRUD 和关键字检索，WeKnora 同步待补,KNO-142
 143,AI与知识,AI,AI工作台,对话,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,workbench,AI-143
 144,AI与知识,AI,AI工作台,AI任务,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,tasks,AI-144
