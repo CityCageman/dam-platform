@@ -6946,7 +6946,10 @@ CREATE TABLE dam_sto.sto_storage_resource (
     capacity_gb numeric(18,2) DEFAULT 0,
     used_gb numeric(18,2) DEFAULT 0,
     status character varying(16) DEFAULT 'ACTIVE'::character varying,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    access_key character varying(255),
+    secret_key_cipher text,
+    region character varying(64)
 );
 
 

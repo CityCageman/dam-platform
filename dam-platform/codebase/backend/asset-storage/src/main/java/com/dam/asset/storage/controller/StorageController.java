@@ -15,11 +15,17 @@ public class StorageController {
 
     private final JdbcTemplate jdbc;
 
+    private final com.dam.platform.common.security.CredentialCipher credentialCipher;
+
     @Value("${dam.storage.file-root:/tmp}")
     private String fileRoot;
 
-    public StorageController(JdbcTemplate jdbc) {
+    @Value("${dam.storage.s3-endpoint:}")
+    private String s3Endpoint;
+
+    public StorageController(JdbcTemplate jdbc, com.dam.platform.common.security.CredentialCipher credentialCipher) {
         this.jdbc = jdbc;
+        this.credentialCipher = credentialCipher;
     }
 
     @GetMapping("/status")
@@ -48,15 +54,19 @@ public class StorageController {
 
     @PostMapping("/resources")
     public Result<Void> createResource(@RequestBody Map<String, Object> b) {
-        jdbc.update("INSERT INTO dam_sto.sto_storage_resource(name,resource_type,endpoint,capacity_gb,used_gb,status) VALUES(?,?,?,?,?,?)",
-                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"));
+        String secret = b.get("secretKey") == null ? null : credentialCipher.encrypt(String.valueOf(b.get("secretKey")));
+        jdbc.update("INSERT INTO dam_sto.sto_storage_resource(name,resource_type,endpoint,capacity_gb,used_gb,status,access_key,secret_key_cipher,region) VALUES(?,?,?,?,?,?,?,?,?)",
+                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"),
+                text(b, "accessKey"), secret, text(b, "region"));
         return Result.success();
     }
 
     @PutMapping("/resources/{id}")
     public Result<Void> updateResource(@PathVariable long id, @RequestBody Map<String, Object> b) {
-        jdbc.update("UPDATE dam_sto.sto_storage_resource SET name=?,resource_type=?,endpoint=?,capacity_gb=?,used_gb=?,status=? WHERE id=?",
-                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"), id);
+        String secret = b.get("secretKey") == null ? null : credentialCipher.encrypt(String.valueOf(b.get("secretKey")));
+        jdbc.update("UPDATE dam_sto.sto_storage_resource SET name=?,resource_type=?,endpoint=?,capacity_gb=?,used_gb=?,status=?,access_key=?,secret_key_cipher=?,region=? WHERE id=?",
+                text(b, "name"), text(b, "resourceType"), text(b, "endpoint"), dec(b, "capacityGb"), dec(b, "usedGb"), textOr(b, "status", "ACTIVE"),
+                text(b, "accessKey"), secret, text(b, "region"), id);
         return Result.success();
     }
 
@@ -73,6 +83,9 @@ public class StorageController {
         String endpoint = String.valueOf(rows.get(0).get("endpoint"));
         if (endpoint != null && endpoint.startsWith("webhdfs://")) {
             return scanWebHdfs(id, endpoint);
+        }
+        if (endpoint != null && endpoint.startsWith("s3://")) {
+            return scanS3(id, endpoint, rows.get(0));
         }
         if (endpoint == null || !endpoint.startsWith("file:")) {
             throw new com.dam.platform.common.exception.BusinessException(400, "当前仅支持 file: 本地存储和 webhdfs:// 扫描");
@@ -115,6 +128,42 @@ public class StorageController {
         java.math.BigDecimal used = new java.math.BigDecimal(String.valueOf(rows.get(0).get("used_gb")));
         boolean allowed = limit.signum() <= 0 || used.add(add).compareTo(limit) <= 0;
         return Result.success(Map.of("allowed", allowed, "quotaGb", limit, "usedGb", used, "remainingGb", limit.signum() <= 0 ? -1 : limit.subtract(used)));
+    }
+
+    private Result<Map<String, Object>> scanS3(long id, String endpoint, Map<String, Object> resource) {
+        String without = endpoint.substring("s3://".length());
+        int slash = without.indexOf('/');
+        String bucket = slash < 0 ? without : without.substring(0, slash);
+        String prefix = slash < 0 ? "" : without.substring(slash + 1);
+        String accessKey = resource.get("access_key") == null ? null : String.valueOf(resource.get("access_key"));
+        String secret = resource.get("secret_key_cipher") == null ? "" : credentialCipher.decrypt(String.valueOf(resource.get("secret_key_cipher")));
+        String region = resource.get("region") == null || String.valueOf(resource.get("region")).isBlank() ? "us-east-1" : String.valueOf(resource.get("region"));
+        try {
+            var builder = software.amazon.awssdk.services.s3.S3Client.builder()
+                    .region(software.amazon.awssdk.regions.Region.of(region));
+            if (s3Endpoint != null && !s3Endpoint.isBlank()) {
+                builder.endpointOverride(java.net.URI.create(s3Endpoint)).forcePathStyle(true);
+            }
+            if (accessKey != null && !accessKey.isBlank()) {
+                builder.credentialsProvider(software.amazon.awssdk.auth.credentials.StaticCredentialsProvider.create(
+                        software.amazon.awssdk.auth.credentials.AwsBasicCredentials.create(accessKey, secret)));
+            }
+            long total = 0;
+            int count = 0;
+            try (var client = builder.build()) {
+                var request = software.amazon.awssdk.services.s3.model.ListObjectsV2Request.builder()
+                        .bucket(bucket).prefix(prefix).build();
+                for (var page : client.listObjectsV2Paginator(request)) {
+                    for (var object : page.contents()) { total += object.size(); count++; }
+                }
+            }
+            java.math.BigDecimal used = java.math.BigDecimal.valueOf(total)
+                    .divide(java.math.BigDecimal.valueOf(1024L * 1024 * 1024), 2, java.math.RoundingMode.HALF_UP);
+            jdbc.update("UPDATE dam_sto.sto_storage_resource SET used_gb=? WHERE id=?", used, id);
+            return Result.success(Map.of("id", id, "usedGb", used, "objectCount", count, "source", "s3"));
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "S3 扫描失败: " + e.getMessage());
+        }
     }
 
     private Result<Map<String, Object>> scanWebHdfs(long id, String endpoint) throws Exception {
