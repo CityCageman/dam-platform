@@ -64,8 +64,15 @@ public class AiGovernanceController {
 
     @PostMapping("/evaluations")
     public Result<Void> addEvaluation(@RequestBody Map<String, Object> b) {
+        java.math.BigDecimal score = dec(b, "score");
         jdbc.update("INSERT INTO dam_ai.ai_evaluation(model_name,scenario,score,metrics_json,comment) VALUES(?,?,?,?,?)",
-                text(b, "modelName"), text(b, "scenario"), dec(b, "score"), text(b, "metricsJson"), text(b, "comment"));
+                text(b, "modelName"), text(b, "scenario"), score, text(b, "metricsJson"), text(b, "comment"));
+        if (score.compareTo(new java.math.BigDecimal("60")) < 0) {
+            try {
+                jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",
+                        "AI 评测低分", "模型 " + textOr(b, "modelName", "-") + " 场景 " + textOr(b, "scenario", "-") + " 得分 " + score);
+            } catch (Exception ignored) { }
+        }
         return Result.success();
     }
 
