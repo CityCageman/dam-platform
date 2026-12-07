@@ -66,6 +66,7 @@ public class OperationsGovernanceController {
         data.put("totalCost", jdbc.queryForObject("SELECT COALESCE(SUM(amount),0) FROM dam_dpm.ops_cost", BigDecimal.class));
         data.put("byPeriod", jdbc.queryForList("SELECT period,SUM(amount) AS total FROM dam_dpm.ops_cost GROUP BY period ORDER BY period DESC LIMIT 24"));
         data.put("byTeam", jdbc.queryForList("SELECT COALESCE(team,'未分摊') AS team,SUM(amount) AS total FROM dam_dpm.ops_cost GROUP BY team ORDER BY total DESC"));
+        data.put("byProject", jdbc.queryForList("SELECT COALESCE(project,'未分摊') AS project,SUM(amount) AS total FROM dam_dpm.ops_cost GROUP BY project ORDER BY total DESC"));
         return Result.success(data);
     }
 
