@@ -19,6 +19,24 @@ public class ReportSelfServiceController {
         this.jdbc = jdbc;
     }
 
+    @GetMapping("/self-service/queries")
+    public Result<List<Map<String, Object>>> savedQueries() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dan.report_self_service_query WHERE status='ACTIVE' ORDER BY id DESC"));
+    }
+
+    @PostMapping("/self-service/queries")
+    public Result<Void> saveQuery(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dan.report_self_service_query(name,data_source_id,sql_text,params_json,status) VALUES(?,?,?,?,?)",
+                b.get("name"), b.get("dataSourceId"), b.get("sql"), b.get("paramsJson"), b.getOrDefault("status", "ACTIVE"));
+        return Result.success();
+    }
+
+    @DeleteMapping("/self-service/queries/{id}")
+    public Result<Void> deleteQuery(@PathVariable long id) {
+        jdbc.update("UPDATE dam_dan.report_self_service_query SET status='DELETED' WHERE id=?", id);
+        return Result.success();
+    }
+
     @PostMapping("/self-service/query")
     public Result<Map<String, Object>> query(@RequestBody Map<String, Object> b) {
         Long dataSourceId = b.get("dataSourceId") instanceof Number n ? n.longValue() : null;

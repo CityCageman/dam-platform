@@ -524,6 +524,40 @@ ALTER SEQUENCE dam_dan.report_lineage_id_seq OWNED BY dam_dan.report_lineage.id;
 
 
 --
+-- Name: report_self_service_query; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.report_self_service_query (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    data_source_id bigint,
+    sql_text text NOT NULL,
+    params_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: report_self_service_query_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.report_self_service_query_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: report_self_service_query_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.report_self_service_query_id_seq OWNED BY dam_dan.report_self_service_query.id;
+
+
+--
 -- Name: report_subscription; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -3078,6 +3112,13 @@ ALTER TABLE ONLY dam_dan.report_lineage ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: report_self_service_query id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_self_service_query ALTER COLUMN id SET DEFAULT nextval('dam_dan.report_self_service_query_id_seq'::regclass);
+
+
+--
 -- Name: report_subscription id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3343,6 +3384,14 @@ ALTER TABLE ONLY dam_dan.report_layout
 
 ALTER TABLE ONLY dam_dan.report_lineage
     ADD CONSTRAINT report_lineage_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_self_service_query report_self_service_query_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_self_service_query
+    ADD CONSTRAINT report_self_service_query_pkey PRIMARY KEY (id);
 
 
 --

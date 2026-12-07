@@ -1,0 +1,6 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dan.report_self_service_query (
+ id BIGSERIAL PRIMARY KEY, name VARCHAR(128) NOT NULL, data_source_id BIGINT, sql_text TEXT NOT NULL,
+ params_json TEXT, status VARCHAR(16) DEFAULT 'ACTIVE', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

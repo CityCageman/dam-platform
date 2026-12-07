@@ -358,6 +358,59 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/catalog/reports/self-service/queries:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/reports/self-service/queries
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - analytics-report
+      summary: POST /api/catalog/reports/self-service/queries
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/reports/self-service/queries/{id}:
+    delete:
+      tags:
+      - analytics-report
+      summary: DELETE /api/catalog/reports/self-service/queries/{id}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/catalog/reports/self-service/query:
     post:
       tags:
