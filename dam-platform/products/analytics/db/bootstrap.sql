@@ -356,6 +356,39 @@ ALTER SEQUENCE dam_dan.report_catalog_id_seq OWNED BY dam_dan.report_catalog.id;
 
 
 --
+-- Name: report_dashboard; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.report_dashboard (
+    id bigint NOT NULL,
+    name character varying(128) NOT NULL,
+    description character varying(512),
+    layout_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: report_dashboard_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.report_dashboard_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: report_dashboard_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.report_dashboard_id_seq OWNED BY dam_dan.report_dashboard.id;
+
+
+--
 -- Name: report_delivery_log; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2973,6 +3006,13 @@ ALTER TABLE ONLY dam_dan.report_catalog ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: report_dashboard id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_dashboard ALTER COLUMN id SET DEFAULT nextval('dam_dan.report_dashboard_id_seq'::regclass);
+
+
+--
 -- Name: report_delivery_log id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3211,6 +3251,14 @@ ALTER TABLE ONLY dam_dan.metric_version
 
 ALTER TABLE ONLY dam_dan.report_catalog
     ADD CONSTRAINT report_catalog_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: report_dashboard report_dashboard_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.report_dashboard
+    ADD CONSTRAINT report_dashboard_pkey PRIMARY KEY (id);
 
 
 --

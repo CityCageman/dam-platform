@@ -978,7 +978,8 @@ export const observabilityApi = {
   alertRules() { return request.get('/observability/alert-rules') },
   createAlertRule(data: any) { return request.post('/observability/alert-rules', data) },
   evaluateAlerts() { return request.post('/observability/alerts/evaluate') },
-  collectLogs() { return request.post('/observability/logs/collect/run') }
+  collectLogs() { return request.post('/observability/logs/collect/run') },
+  traceTree(traceId: string) { return request.get(`/observability/traces/${traceId}/tree`) }
 }
 
 export const mdmApi = {

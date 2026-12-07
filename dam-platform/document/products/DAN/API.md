@@ -22,10 +22,14 @@ token: <JWT>
 - `/api/catalog/reports/**`
 - `/api/catalog/internal/ai/**`
 
-## 端点清单（60 个）
+## 端点清单（64 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
+| analytics-report | GET | `/api/catalog/dashboards` |
+| analytics-report | POST | `/api/catalog/dashboards` |
+| analytics-report | DELETE | `/api/catalog/dashboards/{id}` |
+| analytics-report | PUT | `/api/catalog/dashboards/{id}` |
 | analytics-report | POST | `/api/catalog/internal/ai/metrics/sql` |
 | analytics-report | POST | `/api/catalog/internal/ai/reports/generate` |
 | analytics-report | POST | `/api/catalog/internal/ai/reports/save-generated` |
