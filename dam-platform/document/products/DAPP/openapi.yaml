@@ -368,6 +368,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/app-market/refunds:
+    get:
+      tags:
+      - app-market
+      summary: GET /api/app-market/refunds
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/app-market/status:
     get:
       tags:

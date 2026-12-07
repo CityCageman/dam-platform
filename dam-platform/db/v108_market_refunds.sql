@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_mkt.mkt_refund (
+ id BIGSERIAL PRIMARY KEY, bill_id BIGINT NOT NULL, amount NUMERIC(18,2) NOT NULL,
+ reason VARCHAR(512), status VARCHAR(16) DEFAULT 'SUCCESS', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_mkt_refund_bill ON dam_mkt.mkt_refund(bill_id);
+COMMIT;

@@ -2622,6 +2622,39 @@ ALTER SEQUENCE dam_mkt.mkt_rating_id_seq OWNED BY dam_mkt.mkt_rating.id;
 
 
 --
+-- Name: mkt_refund; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_refund (
+    id bigint NOT NULL,
+    bill_id bigint NOT NULL,
+    amount numeric(18,2) NOT NULL,
+    reason character varying(512),
+    status character varying(16) DEFAULT 'SUCCESS'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_refund_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_refund_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_refund_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_refund_id_seq OWNED BY dam_mkt.mkt_refund.id;
+
+
+--
 -- Name: mkt_subscription; Type: TABLE; Schema: dam_mkt; Owner: -
 --
 
@@ -2821,6 +2854,13 @@ ALTER TABLE ONLY dam_mkt.mkt_product ALTER COLUMN id SET DEFAULT nextval('dam_mk
 --
 
 ALTER TABLE ONLY dam_mkt.mkt_rating ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_rating_id_seq'::regclass);
+
+
+--
+-- Name: mkt_refund id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_refund ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_refund_id_seq'::regclass);
 
 
 --
@@ -3063,6 +3103,14 @@ ALTER TABLE ONLY dam_mkt.mkt_rating
 
 
 --
+-- Name: mkt_refund mkt_refund_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_refund
+    ADD CONSTRAINT mkt_refund_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: mkt_subscription mkt_subscription_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
 --
 
@@ -3152,6 +3200,13 @@ CREATE INDEX idx_mkt_bill_period ON dam_mkt.mkt_bill USING btree (period);
 --
 
 CREATE INDEX idx_mkt_product_status ON dam_mkt.mkt_product USING btree (status);
+
+
+--
+-- Name: idx_mkt_refund_bill; Type: INDEX; Schema: dam_mkt; Owner: -
+--
+
+CREATE INDEX idx_mkt_refund_bill ON dam_mkt.mkt_refund USING btree (bill_id);
 
 
 --

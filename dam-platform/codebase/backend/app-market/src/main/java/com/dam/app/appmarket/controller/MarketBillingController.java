@@ -72,7 +72,14 @@ public class MarketBillingController {
         String status = refunded.compareTo(total) < 0 ? "PARTIAL_REFUND" : "REFUNDED";
         jdbc.update("UPDATE dam_mkt.mkt_bill SET status=?,refund_amount=?,refund_reason=?,refunded_total=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
                 status, amount, reason, refunded, id);
+        jdbc.update("INSERT INTO dam_mkt.mkt_refund(bill_id,amount,reason,status) VALUES(?,?,?, 'SUCCESS')", id, amount, reason);
         return Result.success();
+    }
+
+    @GetMapping("/refunds")
+    public Result<List<Map<String, Object>>> refunds(@RequestParam(required = false) Long billId) {
+        if (billId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_refund ORDER BY id DESC LIMIT 500"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_refund WHERE bill_id=? ORDER BY id DESC", billId));
     }
 
     @GetMapping("/bills/reconciliation")
