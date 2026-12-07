@@ -45,6 +45,41 @@ public class LakehouseController {
         return Result.success();
     }
 
+    @PostMapping("/tables/{id}/small-files/archive")
+    public Result<Map<String, Object>> archiveSmallFiles(@PathVariable long id,
+                                                         @RequestParam(defaultValue = "128") long thresholdMb) throws Exception {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "湖仓表不存在");
+        String location = rows.get(0).get("location") == null ? null : String.valueOf(rows.get(0).get("location"));
+        if (location == null || location.isBlank() || location.startsWith("webhdfs://") || location.startsWith("s3://") || location.startsWith("oss://")) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "仅支持本地目录归档");
+        }
+        java.nio.file.Path root = java.nio.file.Path.of(location);
+        if (!java.nio.file.Files.isDirectory(root)) throw new com.dam.platform.common.exception.BusinessException(400, "目录不存在");
+        java.nio.file.Path archive = root.resolve("_small_files_archive");
+        java.nio.file.Files.createDirectories(archive);
+        long threshold = Math.max(1, thresholdMb) * 1024L * 1024L;
+        int count = 0;
+        long size = 0;
+        try (var stream = java.nio.file.Files.walk(root)) {
+            for (java.nio.file.Path file : stream.filter(java.nio.file.Files::isRegularFile)
+                    .filter(p -> !p.startsWith(archive)).toList()) {
+                long fileSize = java.nio.file.Files.size(file);
+                if (fileSize >= threshold) continue;
+                java.nio.file.Files.move(file, archive.resolve(file.getFileName()),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                count++;
+                size += fileSize;
+            }
+        }
+        java.math.BigDecimal sizeGb = java.math.BigDecimal.valueOf(size)
+                .divide(java.math.BigDecimal.valueOf(1024L * 1024 * 1024), 4, java.math.RoundingMode.HALF_UP);
+        jdbc.update("INSERT INTO dam_sto.sto_small_file_task(table_id,archived_count,archived_size_gb,status) VALUES(?,?,?,'SUCCESS')",
+                id, count, sizeGb);
+        jdbc.update("UPDATE dam_sto.sto_lakehouse_table SET small_file_count=0 WHERE id=?", id);
+        return Result.success(Map.of("tableId", id, "archivedCount", count, "archivedSizeGb", sizeGb));
+    }
+
     @GetMapping("/tables/{id}/partitions")
     public Result<List<Map<String, Object>>> partitions(@PathVariable long id) throws Exception {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_sto.sto_lakehouse_table WHERE id=?", id);

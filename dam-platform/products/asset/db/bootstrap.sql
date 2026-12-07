@@ -6935,6 +6935,39 @@ ALTER SEQUENCE dam_sto.sto_quota_id_seq OWNED BY dam_sto.sto_quota.id;
 
 
 --
+-- Name: sto_small_file_task; Type: TABLE; Schema: dam_sto; Owner: -
+--
+
+CREATE TABLE dam_sto.sto_small_file_task (
+    id bigint NOT NULL,
+    table_id bigint NOT NULL,
+    archived_count integer DEFAULT 0,
+    archived_size_gb numeric(18,4) DEFAULT 0,
+    status character varying(16) DEFAULT 'SUCCESS'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: sto_small_file_task_id_seq; Type: SEQUENCE; Schema: dam_sto; Owner: -
+--
+
+CREATE SEQUENCE dam_sto.sto_small_file_task_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: sto_small_file_task_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_sto; Owner: -
+--
+
+ALTER SEQUENCE dam_sto.sto_small_file_task_id_seq OWNED BY dam_sto.sto_small_file_task.id;
+
+
+--
 -- Name: sto_storage_resource; Type: TABLE; Schema: dam_sto; Owner: -
 --
 
@@ -7431,6 +7464,13 @@ ALTER TABLE ONLY dam_sto.sto_partition ALTER COLUMN id SET DEFAULT nextval('dam_
 --
 
 ALTER TABLE ONLY dam_sto.sto_quota ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_quota_id_seq'::regclass);
+
+
+--
+-- Name: sto_small_file_task id; Type: DEFAULT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_small_file_task ALTER COLUMN id SET DEFAULT nextval('dam_sto.sto_small_file_task_id_seq'::regclass);
 
 
 --
@@ -7973,6 +8013,14 @@ ALTER TABLE ONLY dam_sto.sto_partition
 
 ALTER TABLE ONLY dam_sto.sto_quota
     ADD CONSTRAINT sto_quota_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sto_small_file_task sto_small_file_task_pkey; Type: CONSTRAINT; Schema: dam_sto; Owner: -
+--
+
+ALTER TABLE ONLY dam_sto.sto_small_file_task
+    ADD CONSTRAINT sto_small_file_task_pkey PRIMARY KEY (id);
 
 
 --

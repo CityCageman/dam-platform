@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_sto.sto_small_file_task (
+ id BIGSERIAL PRIMARY KEY, table_id BIGINT NOT NULL, archived_count INT DEFAULT 0,
+ archived_size_gb NUMERIC(18,4) DEFAULT 0, status VARCHAR(16) DEFAULT 'SUCCESS',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

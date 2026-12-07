@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 171 |
-| 部分实现 | 18 |
+| 已实现 | 172 |
+| 部分实现 | 17 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -94,7 +94,7 @@
 | 64 | 数据工程 | STO-数据存储与计算 | 计算资源 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 65 | 数据工程 | STO-数据存储与计算 | 湖仓表 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 66 | 数据工程 | STO-数据存储与计算 | 分区管理 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
+| 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 70 | 数据治理 | DQ-数据质量 | 规则模版 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
