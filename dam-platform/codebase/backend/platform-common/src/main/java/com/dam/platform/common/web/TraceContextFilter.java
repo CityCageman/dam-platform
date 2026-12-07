@@ -14,6 +14,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import jakarta.annotation.PreDestroy;
 
 @Slf4j
 @Component
@@ -24,6 +27,15 @@ public class TraceContextFilter extends OncePerRequestFilter {
 
     @Value("${spring.application.name:service}")
     private String serviceName;
+
+    private final ExecutorService reporter = Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "trace-reporter");
+        thread.setDaemon(true);
+        return thread;
+    });
+
+    @PreDestroy
+    public void shutdown() { reporter.shutdownNow(); }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -39,15 +51,20 @@ public class TraceContextFilter extends OncePerRequestFilter {
             long duration = System.currentTimeMillis() - start;
             MDC.remove("traceId");
             if (observabilityUrl != null && !observabilityUrl.isBlank()) {
-                try {
-                    RestClient.create(observabilityUrl).post().uri("/api/observability/traces")
-                            .body(Map.of("traceId", traceId, "serviceName", serviceName,
-                                    "spanName", request.getMethod() + " " + request.getRequestURI(),
-                                    "status", String.valueOf(response.getStatus()), "durationMs", duration))
-                            .retrieve().toBodilessEntity();
-                } catch (Exception e) {
-                    log.warn("trace 上报失败: {}", e.getMessage());
-                }
+                String method = request.getMethod(), uri = request.getRequestURI();
+                String status = String.valueOf(response.getStatus());
+                long durationMs = duration;
+                String finalTraceId = traceId;
+                reporter.submit(() -> {
+                    try {
+                        RestClient.create(observabilityUrl).post().uri("/api/observability/traces")
+                                .body(Map.of("traceId", finalTraceId, "serviceName", serviceName,
+                                        "spanName", method + " " + uri, "status", status, "durationMs", durationMs))
+                                .retrieve().toBodilessEntity();
+                    } catch (Exception e) {
+                        log.warn("trace 上报失败: {}", e.getMessage());
+                    }
+                });
             }
         }
     }
