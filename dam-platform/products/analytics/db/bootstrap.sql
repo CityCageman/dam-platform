@@ -110,6 +110,40 @@ ALTER SEQUENCE dam_dan.metric_category_id_seq OWNED BY dam_dan.metric_category.i
 
 
 --
+-- Name: metric_formula; Type: TABLE; Schema: dam_dan; Owner: -
+--
+
+CREATE TABLE dam_dan.metric_formula (
+    id bigint NOT NULL,
+    metric_code character varying(128) NOT NULL,
+    name character varying(128),
+    expression text NOT NULL,
+    variables_json text,
+    status character varying(16) DEFAULT 'ACTIVE'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: metric_formula_id_seq; Type: SEQUENCE; Schema: dam_dan; Owner: -
+--
+
+CREATE SEQUENCE dam_dan.metric_formula_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metric_formula_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dan; Owner: -
+--
+
+ALTER SEQUENCE dam_dan.metric_formula_id_seq OWNED BY dam_dan.metric_formula.id;
+
+
+--
 -- Name: metric_lineage; Type: TABLE; Schema: dam_dan; Owner: -
 --
 
@@ -2896,6 +2930,13 @@ ALTER TABLE ONLY dam_dan.metric_category ALTER COLUMN id SET DEFAULT nextval('da
 
 
 --
+-- Name: metric_formula id; Type: DEFAULT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_formula ALTER COLUMN id SET DEFAULT nextval('dam_dan.metric_formula_id_seq'::regclass);
+
+
+--
 -- Name: metric_lineage id; Type: DEFAULT; Schema: dam_dan; Owner: -
 --
 
@@ -3113,6 +3154,14 @@ ALTER TABLE ONLY dam_dan.metric_category
 
 ALTER TABLE ONLY dam_dan.metric_category
     ADD CONSTRAINT metric_category_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metric_formula metric_formula_pkey; Type: CONSTRAINT; Schema: dam_dan; Owner: -
+--
+
+ALTER TABLE ONLY dam_dan.metric_formula
+    ADD CONSTRAINT metric_formula_pkey PRIMARY KEY (id);
 
 
 --
@@ -3368,6 +3417,13 @@ ALTER TABLE ONLY dam_dpm.sched_job
 --
 
 CREATE INDEX idx_metric_approval_status ON dam_dan.metric_approval USING btree (status);
+
+
+--
+-- Name: idx_metric_formula_code; Type: INDEX; Schema: dam_dan; Owner: -
+--
+
+CREATE INDEX idx_metric_formula_code ON dam_dan.metric_formula USING btree (metric_code);
 
 
 --
