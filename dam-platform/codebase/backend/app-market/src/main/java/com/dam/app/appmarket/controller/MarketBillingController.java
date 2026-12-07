@@ -57,8 +57,11 @@ public class MarketBillingController {
     }
 
     @PostMapping("/bills/{id}/pay")
-    public Result<Void> pay(@PathVariable long id) {
-        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='PAID' WHERE id=?", id);
+    public Result<Void> pay(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        String method = b == null || b.get("paymentMethod") == null ? "MANUAL" : String.valueOf(b.get("paymentMethod"));
+        String transactionNo = b == null || b.get("transactionNo") == null ? "MANUAL-" + System.currentTimeMillis() : String.valueOf(b.get("transactionNo"));
+        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='PAID',payment_method=?,transaction_no=?,paid_at=CURRENT_TIMESTAMP WHERE id=?",
+                method, transactionNo, id);
         return Result.success();
     }
 }

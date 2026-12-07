@@ -2453,7 +2453,10 @@ CREATE TABLE dam_mkt.mkt_bill (
     usage_count bigint DEFAULT 0,
     amount numeric(18,2) DEFAULT 0,
     status character varying(16) DEFAULT 'PENDING'::character varying,
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    payment_method character varying(32),
+    transaction_no character varying(128),
+    paid_at timestamp without time zone
 );
 
 

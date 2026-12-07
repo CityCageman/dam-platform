@@ -1,0 +1,5 @@
+BEGIN;
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS payment_method VARCHAR(32);
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS transaction_no VARCHAR(128);
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS paid_at TIMESTAMP;
+COMMIT;
