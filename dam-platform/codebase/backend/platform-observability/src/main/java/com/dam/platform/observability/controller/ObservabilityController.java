@@ -172,6 +172,16 @@ public class ObservabilityController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_metric ORDER BY id DESC LIMIT ?", n));
     }
 
+    @GetMapping("/metrics/summary")
+    public Result<List<Map<String, Object>>> metricSummary() {
+        return Result.success(jdbc.queryForList("""
+                SELECT metric_name, COUNT(*) AS samples, AVG(metric_value) AS avg_value,
+                       MAX(metric_value) AS max_value, MIN(metric_value) AS min_value,
+                       (SELECT metric_value FROM dam_obs.obs_metric m2 WHERE m2.metric_name=m.metric_name ORDER BY id DESC LIMIT 1) AS latest_value
+                FROM dam_obs.obs_metric m GROUP BY metric_name ORDER BY metric_name
+                """));
+    }
+
     @PostMapping("/metrics")
     public Result<Void> createMetric(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_obs.obs_metric(metric_name,metric_value,unit,labels) VALUES(?,?,?,?)",

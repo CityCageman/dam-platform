@@ -276,6 +276,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/observability/metrics/summary:
+    get:
+      tags:
+      - platform-observability
+      summary: GET /api/observability/metrics/summary
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/observability/overview:
     get:
       tags:
