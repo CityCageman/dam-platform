@@ -102,6 +102,25 @@ public class ModelGovernanceController {
         return Result.success(Map.of("modelId", modelId, "ddlSql", sql.toString()));
     }
 
+    @PostMapping("/{modelId}/ddl/execute")
+    public Result<Map<String, Object>> executeDdl(@PathVariable long modelId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpp.model_ddl WHERE model_id=?", modelId);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "DDL 不存在");
+        String sql = String.valueOf(rows.get(0).get("ddl_sql"));
+        String normalized = sql == null ? "" : sql.trim().toUpperCase();
+        if (!normalized.startsWith("CREATE TABLE") && !normalized.startsWith("ALTER TABLE")) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "只允许执行 CREATE/ALTER TABLE");
+        }
+        try {
+            jdbc.execute(sql);
+            jdbc.update("UPDATE dam_dpp.model_ddl SET status='EXECUTED' WHERE model_id=?", modelId);
+            return Result.success(Map.of("modelId", modelId, "status", "EXECUTED"));
+        } catch (Exception e) {
+            jdbc.update("UPDATE dam_dpp.model_ddl SET status='FAILED' WHERE model_id=?", modelId);
+            throw new com.dam.platform.common.exception.BusinessException(400, "DDL 执行失败: " + e.getMessage());
+        }
+    }
+
     @PostMapping("/{modelId}/ddl")
     public Result<Void> saveDdl(@PathVariable long modelId, @RequestBody Map<String, Object> b) {
         jdbc.update("""

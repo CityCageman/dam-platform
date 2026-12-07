@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（48 个）
+## 端点清单（49 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -43,6 +43,7 @@ token: <JWT>
 | processing-model | POST | `/api/catalog/models/{modelId}/approve` |
 | processing-model | GET | `/api/catalog/models/{modelId}/ddl` |
 | processing-model | POST | `/api/catalog/models/{modelId}/ddl` |
+| processing-model | POST | `/api/catalog/models/{modelId}/ddl/execute` |
 | processing-model | POST | `/api/catalog/models/{modelId}/ddl/generate` |
 | processing-model | GET | `/api/catalog/models/{modelId}/fields` |
 | processing-model | POST | `/api/catalog/models/{modelId}/fields` |
