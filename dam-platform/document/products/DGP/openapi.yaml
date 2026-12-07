@@ -704,6 +704,22 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/lineage/versions/{id}/diff/{otherId}:
+    get:
+      tags:
+      - governance-lineage
+      summary: GET /api/lineage/versions/{id}/diff/{otherId}
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/lineage/{assetId}:
     get:
       tags:

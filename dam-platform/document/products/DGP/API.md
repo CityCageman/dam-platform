@@ -24,7 +24,7 @@ token: <JWT>
 - `/api/lifecycle/**`
 - `/api/lineage/**`
 
-## 端点清单（119 个）
+## 端点清单（120 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -65,6 +65,7 @@ token: <JWT>
 | governance-lineage | GET | `/api/lineage/versions` |
 | governance-lineage | POST | `/api/lineage/versions` |
 | governance-lineage | GET | `/api/lineage/versions/{id}` |
+| governance-lineage | GET | `/api/lineage/versions/{id}/diff/{otherId}` |
 | governance-lineage | GET | `/api/lineage/{assetId:\}` |
 | governance-lineage | DELETE | `/api/lineage/{id}` |
 | governance-quality | GET | `/api/quality/alerts` |
