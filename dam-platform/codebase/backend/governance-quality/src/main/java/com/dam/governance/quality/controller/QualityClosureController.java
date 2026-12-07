@@ -128,11 +128,15 @@ public class QualityClosureController {
             com.fasterxml.jackson.databind.JsonNode cfg = new com.fasterxml.jackson.databind.ObjectMapper().readTree(String.valueOf(tpl.get("config_json")));
             expression = cfg.path("expression").asText(null);
         } catch (Exception ignored) { }
+        String targetColumn = b == null || b.get("targetColumn") == null ? null : String.valueOf(b.get("targetColumn"));
+        if (expression != null && targetColumn != null && targetColumn.matches("[a-zA-Z_][a-zA-Z0-9_]*")) {
+            expression = expression.replace("column", targetColumn);
+        }
         jdbc.update("""
                 INSERT INTO dam_dgp.metadata_quality_rule(rule_code,rule_type,rule_level,target_table_id,target_column,rule_expression,severity,description,status,created_at,created_by,updated_at,updated_by)
                 VALUES(?,?,'NORMAL',?,?,?,?,?,1,CURRENT_TIMESTAMP,'system',CURRENT_TIMESTAMP,'system')
                 """, code, tpl.get("rule_type"), b == null ? null : b.get("targetTableId"),
-                b == null ? null : b.get("targetColumn"), expression, tpl.get("name"), tpl.get("description"));
+                targetColumn, expression, tpl.get("name"), tpl.get("description"));
         return Result.success(Map.of("ruleCode", code, "templateId", id));
     }
 

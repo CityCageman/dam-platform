@@ -68,7 +68,7 @@
 67,数据工程,STO,数据存储与计算,小文件治理,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有资源 CRUD/容量扫描/配额校验、湖仓表 CRUD、本地+WebHDFS 分区统计和小文件扫描,STO-067
 68,数据工程,STO,数据存储与计算,冷热分层,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有资源 CRUD/容量扫描/配额校验、湖仓表 CRUD、本地+WebHDFS 分区统计和小文件扫描,STO-068
 69,数据工程,STO,数据存储与计算,资源配额,部分实现,DAM,asset-storage（新增）,/api/storage/**,P1,已有资源 CRUD/容量扫描/配额校验、湖仓表 CRUD、本地+WebHDFS 分区统计和小文件扫描,STO-069
-70,数据治理,DQ,数据质量,规则模版,部分实现,DGP,governance-quality,/api/quality/**,P2,已有规则 CRUD、规则模板库和模板套用生成规则,DQ-070
+70,数据治理,DQ,数据质量,规则模版,部分实现,DGP,governance-quality,/api/quality/**,P2,已有规则 CRUD、规则模板库、模板套用生成规则和字段替换,DQ-070
 71,数据治理,DQ,数据质量,规则配置,已实现,DGP,governance-quality,/api/quality/**,P2,rules,DQ-071
 72,数据治理,DQ,数据质量,质量任务,已实现,DGP,governance-quality,/api/quality/**,P2,execute,DQ-072
 73,数据治理,DQ,数据质量,检查结果,已实现,DGP,governance-quality,/api/quality/**,P2,checks,DQ-073
