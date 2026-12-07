@@ -184,7 +184,7 @@
 183,平台与运维,SYS,系统管理,审计,部分实现,DPM,platform-system/platform-auth,/api/auth/**、/api/catalog/menus/**,P1,安全审计，非系统审计,SYS-183
 184,平台与运维,OBS,可观测与告警,服务监控,已实现,DPM（建议）,platform-observability（新增）,无,P1,服务 CRUD、HTTP 健康采集、状态/延迟入库,OBS-184
 185,平台与运维,OBS,可观测与告警,任务监控,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有任务运行记录和查询接口，自动采集待补,OBS-185
-186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有日志查询/本地文件增量采集/偏移持久化,OBS-186
+186,平台与运维,OBS,可观测与告警,日志,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有日志按服务/级别/关键字查询、本地增量采集和偏移持久化,OBS-186
 187,平台与运维,OBS,可观测与告警,链路,已实现,DPM（建议）,platform-observability（新增）,无,P1,网关采集、X-Trace-Id/span 透传、下游异步上报、trace 树/耗时前端,OBS-187
 188,平台与运维,OBS,可观测与告警,指标,部分实现,DPM（建议）,platform-observability（新增）,无,P1,已有指标记录/查询和 HTTP 健康指标写入,OBS-188
 189,平台与运维,OBS,可观测与告警,告警,已实现,DPM（建议）,platform-observability（新增）,无,P1,告警规则、阈值评估、告警记录、系统通知,OBS-189

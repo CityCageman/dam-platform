@@ -105,9 +105,18 @@ public class ObservabilityController {
     }
 
     @GetMapping("/logs")
-    public Result<List<Map<String, Object>>> logs(@RequestParam(defaultValue = "100") int limit) {
+    public Result<List<Map<String, Object>>> logs(@RequestParam(defaultValue = "100") int limit,
+                                                  @RequestParam(required = false) String serviceName,
+                                                  @RequestParam(required = false) String level,
+                                                  @RequestParam(required = false) String keyword) {
         int n = Math.max(1, Math.min(limit, 500));
-        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_log ORDER BY id DESC LIMIT ?", n));
+        StringBuilder sql = new StringBuilder("SELECT * FROM dam_obs.obs_log WHERE 1=1");
+        java.util.List<Object> args = new java.util.ArrayList<>();
+        if (serviceName != null && !serviceName.isBlank()) { sql.append(" AND service_name=?"); args.add(serviceName); }
+        if (level != null && !level.isBlank()) { sql.append(" AND log_level=?"); args.add(level); }
+        if (keyword != null && !keyword.isBlank()) { sql.append(" AND message ILIKE ?"); args.add("%" + keyword + "%"); }
+        sql.append(" ORDER BY id DESC LIMIT ?"); args.add(n);
+        return Result.success(jdbc.queryForList(sql.toString(), args.toArray()));
     }
 
     @PostMapping("/logs")
