@@ -56,6 +56,15 @@ public class MarketBillingController {
         return Result.success(Map.of("billId", id, "invoiceNo", invoiceNo));
     }
 
+    @PostMapping("/bills/{id}/refund")
+    public Result<Void> refund(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        List<Map<String, Object>> bills = jdbc.queryForList("SELECT status FROM dam_mkt.mkt_bill WHERE id=?", id);
+        if (bills.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "账单不存在");
+        if (!"PAID".equals(String.valueOf(bills.get(0).get("status")))) throw new com.dam.platform.common.exception.BusinessException(400, "仅已支付账单可退款");
+        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='REFUNDED' WHERE id=?", id);
+        return Result.success();
+    }
+
     @GetMapping("/bills/reconciliation")
     public Result<Map<String, Object>> reconciliation(@RequestParam(required = false) String period) {
         String where = period == null || period.isBlank() ? "" : " WHERE period=?";

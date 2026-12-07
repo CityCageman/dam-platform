@@ -21,7 +21,7 @@ token: <JWT>
 - `/api/app-studio/**`
 - `/api/app-market/**`
 
-## 端点清单（32 个）
+## 端点清单（33 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -30,6 +30,7 @@ token: <JWT>
 | app-market | GET | `/api/app-market/bills/reconciliation` |
 | app-market | POST | `/api/app-market/bills/{id}/invoice` |
 | app-market | POST | `/api/app-market/bills/{id}/pay` |
+| app-market | POST | `/api/app-market/bills/{id}/refund` |
 | app-market | GET | `/api/app-market/invoices` |
 | app-market | GET | `/api/app-market/metering` |
 | app-market | POST | `/api/app-market/metering` |
