@@ -1,0 +1,5 @@
+BEGIN;
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS refund_amount NUMERIC(18,2);
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS refund_reason VARCHAR(512);
+ALTER TABLE dam_mkt.mkt_bill ADD COLUMN IF NOT EXISTS refunded_at TIMESTAMP;
+COMMIT;

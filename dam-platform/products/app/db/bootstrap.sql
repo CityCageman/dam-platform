@@ -2456,7 +2456,10 @@ CREATE TABLE dam_mkt.mkt_bill (
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     payment_method character varying(32),
     transaction_no character varying(128),
-    paid_at timestamp without time zone
+    paid_at timestamp without time zone,
+    refund_amount numeric(18,2),
+    refund_reason character varying(512),
+    refunded_at timestamp without time zone
 );
 
 

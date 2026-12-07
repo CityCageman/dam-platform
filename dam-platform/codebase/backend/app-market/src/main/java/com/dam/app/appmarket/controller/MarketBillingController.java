@@ -61,7 +61,12 @@ public class MarketBillingController {
         List<Map<String, Object>> bills = jdbc.queryForList("SELECT status FROM dam_mkt.mkt_bill WHERE id=?", id);
         if (bills.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "账单不存在");
         if (!"PAID".equals(String.valueOf(bills.get(0).get("status")))) throw new com.dam.platform.common.exception.BusinessException(400, "仅已支付账单可退款");
-        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='REFUNDED' WHERE id=?", id);
+        java.math.BigDecimal amount = b != null && b.get("amount") instanceof Number n
+                ? java.math.BigDecimal.valueOf(n.doubleValue())
+                : jdbc.queryForObject("SELECT amount FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
+        String reason = b == null || b.get("reason") == null ? null : String.valueOf(b.get("reason"));
+        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='REFUNDED',refund_amount=?,refund_reason=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
+                amount, reason, id);
         return Result.success();
     }
 
