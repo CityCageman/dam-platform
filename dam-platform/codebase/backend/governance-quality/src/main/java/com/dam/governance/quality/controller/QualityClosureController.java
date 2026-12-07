@@ -117,6 +117,25 @@ public class QualityClosureController {
         return Result.success();
     }
 
+    @PostMapping("/rule-templates/{id}/instantiate")
+    public Result<Map<String, Object>> instantiateTemplate(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dgp.quality_rule_template WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "模板不存在");
+        Map<String, Object> tpl = rows.get(0);
+        String code = "TPL-" + id + "-" + System.currentTimeMillis();
+        String expression = null;
+        try {
+            com.fasterxml.jackson.databind.JsonNode cfg = new com.fasterxml.jackson.databind.ObjectMapper().readTree(String.valueOf(tpl.get("config_json")));
+            expression = cfg.path("expression").asText(null);
+        } catch (Exception ignored) { }
+        jdbc.update("""
+                INSERT INTO dam_dgp.metadata_quality_rule(rule_code,rule_type,rule_level,target_table_id,target_column,rule_expression,severity,description,status,created_at,created_by,updated_at,updated_by)
+                VALUES(?,?,'NORMAL',?,?,?,?,?,1,CURRENT_TIMESTAMP,'system',CURRENT_TIMESTAMP,'system')
+                """, code, tpl.get("rule_type"), b == null ? null : b.get("targetTableId"),
+                b == null ? null : b.get("targetColumn"), expression, tpl.get("name"), tpl.get("description"));
+        return Result.success(Map.of("ruleCode", code, "templateId", id));
+    }
+
     @GetMapping("/rule-templates/{id}/apply")
     public Result<Map<String, Object>> applyTemplate(@PathVariable long id) {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dgp.quality_rule_template WHERE id=?", id);

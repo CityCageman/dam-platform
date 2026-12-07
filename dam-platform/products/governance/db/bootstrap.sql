@@ -438,6 +438,52 @@ ALTER SEQUENCE dam_dgp.metadata_lifecycle_policy_id_seq OWNED BY dam_dgp.metadat
 
 
 --
+-- Name: metadata_quality_rule; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.metadata_quality_rule (
+    id bigint NOT NULL,
+    rule_code character varying(64) NOT NULL,
+    rule_type character varying(64) NOT NULL,
+    rule_level character varying(32),
+    target_table_id bigint,
+    target_column character varying(128),
+    rule_expression text,
+    expect_value character varying(200),
+    severity character varying(32),
+    is_scheduled boolean DEFAULT false,
+    cron_expression character varying(100),
+    description character varying(500),
+    department character varying(128),
+    status integer DEFAULT 1,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    created_by character varying(128),
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_by character varying(128),
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: metadata_quality_rule_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.metadata_quality_rule_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: metadata_quality_rule_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.metadata_quality_rule_id_seq OWNED BY dam_dgp.metadata_quality_rule.id;
+
+
+--
 -- Name: quality_alert; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4832,6 +4878,13 @@ ALTER TABLE ONLY dam_dgp.metadata_lifecycle_policy ALTER COLUMN id SET DEFAULT n
 
 
 --
+-- Name: metadata_quality_rule id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.metadata_quality_rule ALTER COLUMN id SET DEFAULT nextval('dam_dgp.metadata_quality_rule_id_seq'::regclass);
+
+
+--
 -- Name: quality_alert id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -5130,6 +5183,22 @@ ALTER TABLE ONLY dam_dgp.metadata_lifecycle_policy
 
 ALTER TABLE ONLY dam_dgp.metadata_lifecycle_policy
     ADD CONSTRAINT metadata_lifecycle_policy_policy_code_key UNIQUE (policy_code);
+
+
+--
+-- Name: metadata_quality_rule metadata_quality_rule_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.metadata_quality_rule
+    ADD CONSTRAINT metadata_quality_rule_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: metadata_quality_rule metadata_quality_rule_rule_code_key; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.metadata_quality_rule
+    ADD CONSTRAINT metadata_quality_rule_rule_code_key UNIQUE (rule_code);
 
 
 --

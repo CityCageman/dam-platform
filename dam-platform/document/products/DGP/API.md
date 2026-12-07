@@ -24,7 +24,7 @@ token: <JWT>
 - `/api/lifecycle/**`
 - `/api/lineage/**`
 
-## 端点清单（126 个）
+## 端点清单（127 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -86,6 +86,7 @@ token: <JWT>
 | governance-quality | GET | `/api/quality/rule-templates` |
 | governance-quality | POST | `/api/quality/rule-templates` |
 | governance-quality | GET | `/api/quality/rule-templates/{id}/apply` |
+| governance-quality | POST | `/api/quality/rule-templates/{id}/instantiate` |
 | governance-quality | POST | `/api/quality/rules` |
 | governance-quality | PUT | `/api/quality/rules` |
 | governance-quality | POST | `/api/quality/rules/execute-all` |
