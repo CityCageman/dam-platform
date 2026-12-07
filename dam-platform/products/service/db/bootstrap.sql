@@ -2365,6 +2365,39 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: api_subscription; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.api_subscription (
+    id bigint NOT NULL,
+    api_id bigint NOT NULL,
+    subscriber character varying(128) NOT NULL,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: api_subscription_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.api_subscription_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: api_subscription_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.api_subscription_id_seq OWNED BY dam_dsp.api_subscription.id;
+
+
+--
 -- Name: data_api; Type: TABLE; Schema: dam_dsp; Owner: -
 --
 
@@ -2470,6 +2503,36 @@ CREATE SEQUENCE dam_dsp.data_api_quota_id_seq
 --
 
 ALTER SEQUENCE dam_dsp.data_api_quota_id_seq OWNED BY dam_dsp.data_api_quota.id;
+
+
+--
+-- Name: data_api_rate_hit; Type: TABLE; Schema: dam_dsp; Owner: -
+--
+
+CREATE TABLE dam_dsp.data_api_rate_hit (
+    id bigint NOT NULL,
+    bucket_key character varying(300) NOT NULL,
+    hit_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: data_api_rate_hit_id_seq; Type: SEQUENCE; Schema: dam_dsp; Owner: -
+--
+
+CREATE SEQUENCE dam_dsp.data_api_rate_hit_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: data_api_rate_hit_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dsp; Owner: -
+--
+
+ALTER SEQUENCE dam_dsp.data_api_rate_hit_id_seq OWNED BY dam_dsp.data_api_rate_hit.id;
 
 
 --
@@ -2626,6 +2689,13 @@ ALTER TABLE ONLY dam_dpm.ticket_order ALTER COLUMN id SET DEFAULT nextval('dam_d
 
 
 --
+-- Name: api_subscription id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.api_subscription ALTER COLUMN id SET DEFAULT nextval('dam_dsp.api_subscription_id_seq'::regclass);
+
+
+--
 -- Name: data_api id; Type: DEFAULT; Schema: dam_dsp; Owner: -
 --
 
@@ -2644,6 +2714,13 @@ ALTER TABLE ONLY dam_dsp.data_api_key ALTER COLUMN id SET DEFAULT nextval('dam_d
 --
 
 ALTER TABLE ONLY dam_dsp.data_api_quota ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_quota_id_seq'::regclass);
+
+
+--
+-- Name: data_api_rate_hit id; Type: DEFAULT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_rate_hit ALTER COLUMN id SET DEFAULT nextval('dam_dsp.data_api_rate_hit_id_seq'::regclass);
 
 
 --
@@ -2798,6 +2875,14 @@ ALTER TABLE ONLY dam_dpm.sched_job
 
 
 --
+-- Name: api_subscription api_subscription_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.api_subscription
+    ADD CONSTRAINT api_subscription_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: data_api data_api_api_code_key; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
 --
 
@@ -2843,6 +2928,14 @@ ALTER TABLE ONLY dam_dsp.data_api_quota
 
 ALTER TABLE ONLY dam_dsp.data_api_quota
     ADD CONSTRAINT data_api_quota_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: data_api_rate_hit data_api_rate_hit_pkey; Type: CONSTRAINT; Schema: dam_dsp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dsp.data_api_rate_hit
+    ADD CONSTRAINT data_api_rate_hit_pkey PRIMARY KEY (id);
 
 
 --
@@ -2914,6 +3007,20 @@ CREATE INDEX idx_ticket_order_related_asset_id ON dam_dpm.ticket_order USING btr
 --
 
 CREATE UNIQUE INDEX uk_role_subject_domain ON dam_dpm.sys_role_subject_domain USING btree (role_id, subject_domain_id) WHERE (deleted_at IS NULL);
+
+
+--
+-- Name: idx_api_rate_hit_bucket; Type: INDEX; Schema: dam_dsp; Owner: -
+--
+
+CREATE INDEX idx_api_rate_hit_bucket ON dam_dsp.data_api_rate_hit USING btree (bucket_key, hit_at);
+
+
+--
+-- Name: uk_api_subscription; Type: INDEX; Schema: dam_dsp; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_api_subscription ON dam_dsp.api_subscription USING btree (api_id, subscriber);
 
 
 --

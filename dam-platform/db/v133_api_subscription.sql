@@ -1,0 +1,8 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dsp.api_subscription (
+ id BIGSERIAL PRIMARY KEY, api_id BIGINT NOT NULL, subscriber VARCHAR(128) NOT NULL,
+ status VARCHAR(16) DEFAULT 'PENDING', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uk_api_subscription ON dam_dsp.api_subscription(api_id,subscriber);
+COMMIT;

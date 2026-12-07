@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 152 |
-| 部分实现 | 37 |
+| 已实现 | 153 |
+| 部分实现 | 36 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -150,7 +150,7 @@
 | 120 | 数据服务与市场 | DS-数据服务 | API版本 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 121 | 数据服务与市场 | DS-数据服务 | 订阅申请 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 122 | 数据服务与市场 | DS-数据服务 | 配额 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 123 | 数据服务与市场 | DS-数据服务 | 限流 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 123 | 数据服务与市场 | DS-数据服务 | 限流 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 124 | 数据服务与市场 | DS-数据服务 | 鉴权 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |

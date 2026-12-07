@@ -121,7 +121,7 @@
 120,数据服务与市场,DS,数据服务,API版本,已实现,DSP,service-api,/api/data-service/**,P2,版本创建/发布/弃用/字段级差异,DS-120
 121,数据服务与市场,DS,数据服务,订阅申请,已实现,DSP,service-api,/api/data-service/**,P2,subscriptions,DS-121
 122,数据服务与市场,DS,数据服务,配额,已实现,DSP,service-api,/api/data-service/**,P2,配额配置、原子扣减、每日/每月重置,DS-122
-123,数据服务与市场,DS,数据服务,限流,部分实现,DSP,service-api,/api/data-service/**,P2,已有单实例60次/分钟限流，多实例需Redis/网关,DS-123
+123,数据服务与市场,DS,数据服务,限流,已实现,DSP,service-api,/api/data-service/**,P2,数据库滑动窗口限流，60 次/分钟，多实例共享,DS-123
 124,数据服务与市场,DS,数据服务,鉴权,已实现,DSP,service-api,/api/data-service/**,P2,API Key,DS-124
 125,数据服务与市场,DS,数据服务,调用审计,已实现,DSP,service-api,/api/data-service/**,P2,调用日志记录与查询,DS-125
 126,数据服务与市场,DS,数据服务,SDK/文档,已实现,DSP,service-api,/api/data-service/**,P2,JS/Java SDK 代码生成下载，Java 含真实 HTTP 调用,DS-126
