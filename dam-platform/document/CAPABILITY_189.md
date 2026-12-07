@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 49 |
-| 部分实现 | 140 |
+| 已实现 | 56 |
+| 部分实现 | 133 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -48,13 +48,13 @@
 | 18 | 数据资产与主数据 | MDM-主数据管理 | 主数据分发 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 19 | 数据资产与主数据 | MDM-主数据管理 | 主数据质量 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 20 | 数据资产与主数据 | MDM-主数据管理 | 主数据版本 | 部分实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
-| 21 | 标准与模型 | STD-数据标准 | 标准分类 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
+| 21 | 标准与模型 | STD-数据标准 | 标准分类 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 22 | 标准与模型 | STD-数据标准 | 数据元 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 23 | 标准与模型 | STD-数据标准 | 码表 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 24 | 标准与模型 | STD-数据标准 | 命名规范 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 25 | 标准与模型 | STD-数据标准 | 标准映射 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 26 | 标准与模型 | STD-数据标准 | 标准稽核 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
-| 27 | 标准与模型 | STD-数据标准 | 标准版本 | 部分实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
+| 27 | 标准与模型 | STD-数据标准 | 标准版本 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 28 | 标准与模型 | STD-数据标准 | 标准发布 | 已实现 | DGP | `governance-standard` | `/api/standard/**` | P2 |
 | 29 | 标准与模型 | MDL-数据建模 | 主题域 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 30 | 标准与模型 | MDL-数据建模 | 逻辑模型 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
@@ -132,8 +132,8 @@
 | 102 | 指标与分析 | MET-指标中心 | 取数规则 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 103 | 指标与分析 | MET-指标中心 | 统计维度 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 104 | 指标与分析 | MET-指标中心 | 时间粒度 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 105 | 指标与分析 | MET-指标中心 | 指标版本 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 106 | 指标与分析 | MET-指标中心 | 指标审批 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 105 | 指标与分析 | MET-指标中心 | 指标版本 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 106 | 指标与分析 | MET-指标中心 | 指标审批 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 107 | 指标与分析 | MET-指标中心 | 指标值 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 108 | 指标与分析 | MET-指标中心 | 语义模型 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
@@ -147,13 +147,13 @@
 | 117 | 指标与分析 | RPT-报表分析 | 报表血缘 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 118 | 数据服务与市场 | DS-数据服务 | 数据API定义 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 119 | 数据服务与市场 | DS-数据服务 | API发布 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 120 | 数据服务与市场 | DS-数据服务 | API版本 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 120 | 数据服务与市场 | DS-数据服务 | API版本 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 121 | 数据服务与市场 | DS-数据服务 | 订阅申请 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 122 | 数据服务与市场 | DS-数据服务 | 配额 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 122 | 数据服务与市场 | DS-数据服务 | 配额 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 123 | 数据服务与市场 | DS-数据服务 | 限流 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 124 | 数据服务与市场 | DS-数据服务 | 鉴权 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 125 | 数据服务与市场 | DS-数据服务 | 调用审计 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
-| 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 部分实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
+| 126 | 数据服务与市场 | DS-数据服务 | SDK/文档 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 127 | 数据服务与市场 | MKT-数据市场 | 数据产品 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 128 | 数据服务与市场 | MKT-数据市场 | 产品上架 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
 | 129 | 数据服务与市场 | MKT-数据市场 | 产品目录 | 部分实现 | DAPP | `app-market` | `/api/app-market/**` | P1 |
