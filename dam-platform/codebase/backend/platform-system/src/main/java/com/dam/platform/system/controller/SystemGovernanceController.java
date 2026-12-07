@@ -30,14 +30,20 @@ public class SystemGovernanceController {
 
     @GetMapping("/notifications")
     public Result<List<Map<String, Object>>> notifications(@RequestParam(required = false) String status) {
+        Long tenantId = com.dam.platform.system.tenant.TenantContext.get();
+        if (tenantId != null) {
+            if (status == null || status.isBlank()) return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification WHERE tenant_id=? ORDER BY id DESC LIMIT 500", tenantId));
+            return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification WHERE tenant_id=? AND status=? ORDER BY id DESC LIMIT 500", tenantId, status));
+        }
         if (status == null || status.isBlank()) return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification ORDER BY id DESC LIMIT 500"));
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_notification WHERE status=? ORDER BY id DESC LIMIT 500", status));
     }
 
     @PostMapping("/notifications")
     public Result<Void> createNotification(@RequestBody Map<String, Object> b) {
-        jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status,target_user) VALUES(?,?,?,?,?)",
-                b.get("title"), b.get("content"), b.getOrDefault("level", "INFO"), b.getOrDefault("status", "UNREAD"), b.get("targetUser"));
+        jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status,target_user,tenant_id) VALUES(?,?,?,?,?,?)",
+                b.get("title"), b.get("content"), b.getOrDefault("level", "INFO"), b.getOrDefault("status", "UNREAD"), b.get("targetUser"),
+                com.dam.platform.system.tenant.TenantContext.get());
         return Result.success();
     }
 

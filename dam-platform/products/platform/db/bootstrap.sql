@@ -1402,7 +1402,8 @@ CREATE TABLE dam_dpm.sys_notification (
     status character varying(16) DEFAULT 'UNREAD'::character varying,
     target_user character varying(128),
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
-    read_at timestamp without time zone
+    read_at timestamp without time zone,
+    tenant_id bigint
 );
 
 
@@ -3581,6 +3582,13 @@ CREATE INDEX idx_backfill_status ON dam_dpm.schedule_backfill USING btree (statu
 --
 
 CREATE INDEX idx_notification_status ON dam_dpm.sys_notification USING btree (status);
+
+
+--
+-- Name: idx_notification_tenant; Type: INDEX; Schema: dam_dpm; Owner: -
+--
+
+CREATE INDEX idx_notification_tenant ON dam_dpm.sys_notification USING btree (tenant_id);
 
 
 --
