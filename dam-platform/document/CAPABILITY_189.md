@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 131 |
-| 部分实现 | 58 |
+| 已实现 | 135 |
+| 部分实现 | 54 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -29,7 +29,7 @@
 | 序号 | 能力域 | 模块 | 能力项 | 状态 | 当前产品 | 当前服务 | 当前落点 | 建议阶段 |
 |---:|---|---|---|---|---|---|---|---|
 | 1 | 数据资产与主数据 | DAM-数据资产管理 | 资产总览 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 2 | 数据资产与主数据 | DAM-数据资产管理 | 数据地图 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
+| 2 | 数据资产与主数据 | DAM-数据资产管理 | 数据地图 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 3 | 数据资产与主数据 | DAM-数据资产管理 | 资产目录 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 4 | 数据资产与主数据 | DAM-数据资产管理 | 技术元数据 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 5 | 数据资产与主数据 | DAM-数据资产管理 | 业务元数据 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
@@ -39,7 +39,7 @@
 | 9 | 数据资产与主数据 | DAM-数据资产管理 | 资产详情 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 10 | 数据资产与主数据 | DAM-数据资产管理 | 资产版本 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 11 | 数据资产与主数据 | DAM-数据资产管理 | 收藏与评价 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 12 | 数据资产与主数据 | DAM-数据资产管理 | 数据契约 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
+| 12 | 数据资产与主数据 | DAM-数据资产管理 | 数据契约 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 13 | 数据资产与主数据 | MDM-主数据管理 | 主数据域 | 已实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 14 | 数据资产与主数据 | MDM-主数据管理 | 实体模型 | 已实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
 | 15 | 数据资产与主数据 | MDM-主数据管理 | 主数据接入 | 已实现 | DAM | `asset-mdm` | `/api/mdm/**` | P1 |
@@ -140,10 +140,10 @@
 | 110 | 指标与分析 | RPT-报表分析 | 报表目录 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 113 | 指标与分析 | RPT-报表分析 | 看板 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 113 | 指标与分析 | RPT-报表分析 | 看板 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 114 | 指标与分析 | RPT-报表分析 | 下钻 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 115 | 指标与分析 | RPT-报表分析 | 导出 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 116 | 指标与分析 | RPT-报表分析 | 订阅 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 116 | 指标与分析 | RPT-报表分析 | 订阅 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 117 | 指标与分析 | RPT-报表分析 | 报表血缘 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 118 | 数据服务与市场 | DS-数据服务 | 数据API定义 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
 | 119 | 数据服务与市场 | DS-数据服务 | API发布 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |

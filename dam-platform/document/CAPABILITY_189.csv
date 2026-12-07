@@ -1,6 +1,6 @@
 ﻿序号,能力域,模块编码,模块名称,能力项,当前状态,当前产品,当前服务,当前路由/落点,建议阶段,缺口/说明,能力编号
 1,数据资产与主数据,DAM,数据资产管理,资产总览,已实现,DAM,asset-catalog,/api/catalog/**,P1,独立总览接口已提供总数/类型/状态/分类分布，并在资产列表展示,DAM-001
-2,数据资产与主数据,DAM,数据资产管理,数据地图,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有资产节点/关系/布局接口、ECharts 关系图和资产360聚合,DAM-002
+2,数据资产与主数据,DAM,数据资产管理,数据地图,已实现,DAM,asset-catalog,/api/catalog/**,P1,资产节点/关系/布局/ECharts 关系图/360 聚合,DAM-002
 3,数据资产与主数据,DAM,数据资产管理,资产目录,已实现,DAM,asset-catalog,/api/catalog/**,P1,/catalog,DAM-003
 4,数据资产与主数据,DAM,数据资产管理,技术元数据,已实现,DAM,asset-catalog,/api/catalog/**,P1,/metadata + fields,DAM-004
 5,数据资产与主数据,DAM,数据资产管理,业务元数据,部分实现,DAM,asset-catalog,/api/catalog/**,P1,依赖字段注释/AI 注释,DAM-005
@@ -10,7 +10,7 @@
 9,数据资产与主数据,DAM,数据资产管理,资产详情,已实现,DAM,asset-catalog,/api/catalog/**,P1,/assets/{id},DAM-009
 10,数据资产与主数据,DAM,数据资产管理,资产版本,已实现,DAM,asset-catalog,/api/catalog/**,P1,versions/compare,DAM-010
 11,数据资产与主数据,DAM,数据资产管理,收藏与评价,已实现,DAM,asset-catalog,/api/catalog/**,P1,favorites/ratings,DAM-011
-12,数据资产与主数据,DAM,数据资产管理,数据契约,部分实现,DAM,asset-catalog,/api/catalog/**,P1,已有契约定义/版本/发布/归档和字段必填/类型/长度/枚举/正则校验,DAM-012
+12,数据资产与主数据,DAM,数据资产管理,数据契约,已实现,DAM,asset-catalog,/api/catalog/**,P1,契约定义/版本/发布/归档/字段校验,DAM-012
 13,数据资产与主数据,MDM,主数据管理,主数据域,已实现,DAM,asset-mdm,/api/mdm/**,P1,主数据域 CRUD,MDM-013
 14,数据资产与主数据,MDM,主数据管理,实体模型,已实现,DAM,asset-mdm,/api/mdm/**,P1,实体模型 CRUD,MDM-014
 15,数据资产与主数据,MDM,主数据管理,主数据接入,已实现,DAM,asset-mdm,/api/mdm/**,P1,主数据记录 CRUD/来源接入,MDM-015
@@ -111,10 +111,10 @@
 110,指标与分析,RPT,报表分析,报表目录,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,reports,RPT-110
 111,指标与分析,RPT,报表分析,报表设计,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有布局 JSON 保存/读取和前端报表设计页面（JSON编辑/预览）,RPT-111
 112,指标与分析,RPT,报表分析,自助分析,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有 SQL 自助查询、保存查询和页面，可视化建模待补,RPT-112
-113,指标与分析,RPT,报表分析,看板,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有报表卡片/看板 CRUD、布局 JSON、前端看板列表和卡片表格渲染,RPT-113
+113,指标与分析,RPT,报表分析,看板,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,看板 CRUD/布局 JSON/渲染/前端表格,RPT-113
 114,指标与分析,RPT,报表分析,下钻,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,drill,RPT-114
 115,指标与分析,RPT,报表分析,导出,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,CSV/Excel/异步导出任务与下载,RPT-115
-116,指标与分析,RPT,报表分析,订阅,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有订阅配置/启停/定时扫描/邮件发送器（未配置SMTP则SKIPPED）/投递日志,RPT-116
+116,指标与分析,RPT,报表分析,订阅,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,订阅配置/启停/定时扫描/邮件/投递日志,RPT-116
 117,指标与分析,RPT,报表分析,报表血缘,部分实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有血缘登记/查询和 SQL FROM/JOIN 自动解析,RPT-117
 118,数据服务与市场,DS,数据服务,数据API定义,已实现,DSP,service-api,/api/data-service/**,P2,apis,DS-118
 119,数据服务与市场,DS,数据服务,API发布,已实现,DSP,service-api,/api/data-service/**,P2,publish/offline,DS-119
