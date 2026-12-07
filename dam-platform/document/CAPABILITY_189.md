@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 161 |
-| 部分实现 | 28 |
+| 已实现 | 163 |
+| 部分实现 | 26 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -102,8 +102,8 @@
 | 72 | 数据治理 | DQ-数据质量 | 质量任务 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 73 | 数据治理 | DQ-数据质量 | 检查结果 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 74 | 数据治理 | DQ-数据质量 | 质量评分 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
-| 75 | 数据治理 | DQ-数据质量 | 质量告警 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
-| 76 | 数据治理 | DQ-数据质量 | 问题闭环 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
+| 75 | 数据治理 | DQ-数据质量 | 质量告警 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
+| 76 | 数据治理 | DQ-数据质量 | 问题闭环 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 77 | 数据治理 | DQ-数据质量 | 质量报告 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 78 | 数据治理 | LIN-数据血缘 | 表级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 79 | 数据治理 | LIN-数据血缘 | 字段级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
