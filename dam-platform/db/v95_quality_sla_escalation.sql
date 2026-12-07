@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE dam_dgp.quality_issue ADD COLUMN IF NOT EXISTS escalated_at TIMESTAMP;
+COMMIT;

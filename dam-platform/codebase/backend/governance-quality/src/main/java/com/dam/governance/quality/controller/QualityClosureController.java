@@ -13,9 +13,11 @@ import java.util.*;
 public class QualityClosureController {
 
     private final JdbcTemplate jdbc;
+    private final com.dam.governance.quality.service.QualitySlaEscalator escalator;
 
-    public QualityClosureController(JdbcTemplate jdbc) {
+    public QualityClosureController(JdbcTemplate jdbc, com.dam.governance.quality.service.QualitySlaEscalator escalator) {
         this.jdbc = jdbc;
+        this.escalator = escalator;
     }
 
     @GetMapping("/alerts")
@@ -60,6 +62,11 @@ public class QualityClosureController {
                 ON CONFLICT (severity) DO UPDATE SET days=EXCLUDED.days,updated_at=CURRENT_TIMESTAMP
                 """, severity, b.getOrDefault("days", 3));
         return Result.success();
+    }
+
+    @PostMapping("/sla/run")
+    public Result<Map<String, Object>> runSla() {
+        return Result.success(Map.of("escalated", escalator.run()));
     }
 
     @GetMapping("/issues/overdue")

@@ -407,7 +407,8 @@ CREATE TABLE dam_dgp.quality_issue (
     ticket_id character varying(128),
     created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     closed_at timestamp without time zone,
-    due_at timestamp without time zone
+    due_at timestamp without time zone,
+    escalated_at timestamp without time zone
 );
 
 
