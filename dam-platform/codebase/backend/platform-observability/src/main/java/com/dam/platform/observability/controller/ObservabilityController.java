@@ -119,6 +119,13 @@ public class ObservabilityController {
         return Result.success(jdbc.queryForList(sql.toString(), args.toArray()));
     }
 
+    @DeleteMapping("/logs")
+    public Result<Map<String, Object>> cleanupLogs(@RequestParam(defaultValue = "30") int beforeDays) {
+        int days = Math.max(1, Math.min(beforeDays, 3650));
+        int deleted = jdbc.update("DELETE FROM dam_obs.obs_log WHERE occurred_at < CURRENT_TIMESTAMP - (? || ' days')::interval", days);
+        return Result.success(Map.of("deleted", deleted, "beforeDays", days));
+    }
+
     @PostMapping("/logs")
     public Result<Void> createLog(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_obs.obs_log(service_name,log_level,message) VALUES(?,?,?)",

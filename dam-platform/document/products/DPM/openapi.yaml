@@ -181,6 +181,21 @@ paths:
             schema:
               type: object
   /api/observability/logs:
+    delete:
+      tags:
+      - platform-observability
+      summary: DELETE /api/observability/logs
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
     get:
       tags:
       - platform-observability
