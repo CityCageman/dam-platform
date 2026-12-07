@@ -136,6 +136,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/lifecycle/execution-records:
+    get:
+      tags:
+      - governance-lifecycle
+      summary: GET /api/lifecycle/execution-records
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/lifecycle/executions:
     get:
       tags:
@@ -226,6 +242,28 @@ paths:
                 $ref: '#/components/schemas/Result'
         '401':
           description: 未登录/登录失效
+  /api/lifecycle/policies/{id}/execute:
+    post:
+      tags:
+      - governance-lifecycle
+      summary: POST /api/lifecycle/policies/{id}/execute
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/lifecycle/tiering/distribution:
     get:
       tags:

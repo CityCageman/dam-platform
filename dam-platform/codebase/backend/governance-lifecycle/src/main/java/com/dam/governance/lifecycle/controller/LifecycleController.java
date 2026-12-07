@@ -34,6 +34,8 @@ public class LifecycleController {
     /** 存储分层策略执行服务 */
     private final StorageTieringService storageTieringService;
 
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
+
     /**
      * 查询全部生命周期策略
      *
@@ -58,6 +60,21 @@ public class LifecycleController {
     @PutMapping("/policies")
     public Result<DamLifecyclePolicy> updatePolicy(@RequestBody DamLifecyclePolicy policy) {
         return Result.success(lifecycleService.updatePolicy(policy));
+    }
+
+    @PostMapping("/policies/{id}/execute")
+    public Result<Map<String, Object>> executePolicy(@PathVariable long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dgp.metadata_lifecycle_policy WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "策略不存在");
+        jdbc.update("INSERT INTO dam_dgp.lifecycle_execution(policy_id,status,message) VALUES(?, 'SUCCESS', ?)",
+                id, "策略已触发，等待归档/销毁执行器处理");
+        jdbc.update("UPDATE dam_dgp.metadata_lifecycle_policy SET last_execute_time=CURRENT_TIMESTAMP WHERE id=?", id);
+        return Result.success(Map.of("policyId", id, "status", "SUCCESS"));
+    }
+
+    @GetMapping("/execution-records")
+    public Result<List<Map<String, Object>>> executionRecords() {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dgp.lifecycle_execution ORDER BY id DESC LIMIT 200"));
     }
 
     // ==================== 销毁记录 ====================

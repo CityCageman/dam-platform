@@ -327,6 +327,38 @@ ALTER SEQUENCE dam_dgp.lifecycle_cost_id_seq OWNED BY dam_dgp.lifecycle_cost.id;
 
 
 --
+-- Name: lifecycle_execution; Type: TABLE; Schema: dam_dgp; Owner: -
+--
+
+CREATE TABLE dam_dgp.lifecycle_execution (
+    id bigint NOT NULL,
+    policy_id bigint NOT NULL,
+    status character varying(16) DEFAULT 'SUCCESS'::character varying,
+    message character varying(1024),
+    executed_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: lifecycle_execution_id_seq; Type: SEQUENCE; Schema: dam_dgp; Owner: -
+--
+
+CREATE SEQUENCE dam_dgp.lifecycle_execution_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: lifecycle_execution_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dgp; Owner: -
+--
+
+ALTER SEQUENCE dam_dgp.lifecycle_execution_id_seq OWNED BY dam_dgp.lifecycle_execution.id;
+
+
+--
 -- Name: lineage_version; Type: TABLE; Schema: dam_dgp; Owner: -
 --
 
@@ -4779,6 +4811,13 @@ ALTER TABLE ONLY dam_dgp.lifecycle_cost ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: lifecycle_execution id; Type: DEFAULT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lifecycle_execution ALTER COLUMN id SET DEFAULT nextval('dam_dgp.lifecycle_execution_id_seq'::regclass);
+
+
+--
 -- Name: lineage_version id; Type: DEFAULT; Schema: dam_dgp; Owner: -
 --
 
@@ -5059,6 +5098,14 @@ ALTER TABLE ONLY dam_dgp.data_standard
 
 ALTER TABLE ONLY dam_dgp.lifecycle_cost
     ADD CONSTRAINT lifecycle_cost_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: lifecycle_execution lifecycle_execution_pkey; Type: CONSTRAINT; Schema: dam_dgp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dgp.lifecycle_execution
+    ADD CONSTRAINT lifecycle_execution_pkey PRIMARY KEY (id);
 
 
 --
