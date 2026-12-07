@@ -2,6 +2,7 @@ package com.dam.ai.modelgateway;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * 模型网关服务启动类
@@ -11,6 +12,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * @author DAM Platform
  */
+@EnableScheduling
 @SpringBootApplication(scanBasePackages = {"com.dam.ai.modelgateway", "com.dam.platform.common"})
 public class AiModelGatewayApplication {
 
