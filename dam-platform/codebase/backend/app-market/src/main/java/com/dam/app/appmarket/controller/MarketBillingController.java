@@ -13,6 +13,9 @@ public class MarketBillingController {
 
     private final JdbcTemplate jdbc;
 
+    @org.springframework.beans.factory.annotation.Value("${dam.market.callback-secret:}")
+    private String callbackSecret;
+
     public MarketBillingController(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
@@ -77,11 +80,18 @@ public class MarketBillingController {
     }
 
     @PostMapping("/payments/callback")
-    public Result<Map<String, Object>> paymentCallback(@RequestBody Map<String, Object> b) {
+    public Result<Map<String, Object>> paymentCallback(@RequestBody Map<String, Object> b,
+                                                        @RequestHeader(value = "X-Signature", required = false) String signature) {
         Long billId = b.get("billId") instanceof Number n ? n.longValue() : null;
         String status = b.get("status") == null ? "SUCCESS" : String.valueOf(b.get("status"));
         if (billId == null) throw new com.dam.platform.common.exception.BusinessException(400, "billId 必填");
         String transactionNo = b.get("transactionNo") == null ? null : String.valueOf(b.get("transactionNo"));
+        if (callbackSecret != null && !callbackSecret.isBlank()) {
+            String expected = hmac(billId + "|" + transactionNo + "|" + status, callbackSecret);
+            if (signature == null || !java.security.MessageDigest.isEqual(expected.getBytes(java.nio.charset.StandardCharsets.UTF_8), signature.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+                throw new com.dam.platform.common.exception.BusinessException(401, "支付回调签名无效");
+            }
+        }
         if (transactionNo != null) {
             Long exists = jdbc.queryForObject("SELECT COUNT(*) FROM dam_mkt.mkt_payment_callback WHERE transaction_no=?", Long.class, transactionNo);
             if (exists != null && exists > 0) return Result.success(Map.of("billId", billId, "status", status, "duplicated", true));
@@ -99,6 +109,17 @@ public class MarketBillingController {
     public Result<List<Map<String, Object>>> refunds(@RequestParam(required = false) Long billId) {
         if (billId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_refund ORDER BY id DESC LIMIT 500"));
         return Result.success(jdbc.queryForList("SELECT * FROM dam_mkt.mkt_refund WHERE bill_id=? ORDER BY id DESC", billId));
+    }
+
+    private static String hmac(String payload, String secret) {
+        try {
+            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new javax.crypto.spec.SecretKeySpec(secret.getBytes(java.nio.charset.StandardCharsets.UTF_8), "HmacSHA256"));
+            byte[] bytes = mac.doFinal(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte x : bytes) sb.append(String.format("%02x", x));
+            return sb.toString();
+        } catch (Exception e) { throw new IllegalStateException(e); }
     }
 
     @GetMapping("/bills/reconciliation")
