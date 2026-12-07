@@ -7,6 +7,7 @@ import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
@@ -32,7 +33,9 @@ public class TraceCollectorFilter implements GlobalFilter, Ordered {
         String traceId = UUID.randomUUID().toString().replace("-", "");
         String path = exchange.getRequest().getURI().getPath();
         String method = exchange.getRequest().getMethod().name();
-        return chain.filter(exchange).doFinally(signal -> {
+        ServerWebExchange mutated = exchange.mutate()
+                .request(r -> r.header("X-Trace-Id", traceId)).build();
+        return chain.filter(mutated).doFinally(signal -> {
             if (observabilityUrl == null || observabilityUrl.isBlank()) return;
             long duration = System.currentTimeMillis() - start;
             String status = exchange.getResponse().getStatusCode() == null
