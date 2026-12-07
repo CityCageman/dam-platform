@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 103 |
-| 部分实现 | 86 |
+| 已实现 | 110 |
+| 部分实现 | 79 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -105,13 +105,13 @@
 | 75 | 数据治理 | DQ-数据质量 | 质量告警 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 76 | 数据治理 | DQ-数据质量 | 问题闭环 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 77 | 数据治理 | DQ-数据质量 | 质量报告 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
-| 78 | 数据治理 | LIN-数据血缘 | 表级血缘 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 79 | 数据治理 | LIN-数据血缘 | 字段级血缘 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 80 | 数据治理 | LIN-数据血缘 | SQL分析 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 81 | 数据治理 | LIN-数据血缘 | 影响分析 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 82 | 数据治理 | LIN-数据血缘 | 链路查询 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 83 | 数据治理 | LIN-数据血缘 | 手工补录 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
-| 84 | 数据治理 | LIN-数据血缘 | 血缘版本 | 部分实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 78 | 数据治理 | LIN-数据血缘 | 表级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 79 | 数据治理 | LIN-数据血缘 | 字段级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 80 | 数据治理 | LIN-数据血缘 | SQL分析 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 81 | 数据治理 | LIN-数据血缘 | 影响分析 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 82 | 数据治理 | LIN-数据血缘 | 链路查询 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 83 | 数据治理 | LIN-数据血缘 | 手工补录 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
+| 84 | 数据治理 | LIN-数据血缘 | 血缘版本 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 85 | 数据治理 | SEC-数据安全 | 分类分级 | 部分实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 86 | 数据治理 | SEC-数据安全 | 敏感识别 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |
 | 87 | 数据治理 | SEC-数据安全 | 脱敏规则 | 已实现 | DGP | `governance-security` | `/api/security/**` | P2 |

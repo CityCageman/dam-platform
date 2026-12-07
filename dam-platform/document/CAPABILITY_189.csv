@@ -76,13 +76,13 @@
 75,数据治理,DQ,数据质量,质量告警,部分实现,DGP,governance-quality,/api/quality/**,P2,已有告警表/API，邮件外通知渠道待补,DQ-075
 76,数据治理,DQ,数据质量,问题闭环,部分实现,DGP,governance-quality,/api/quality/**,P2,已有质量问题/关闭 API 和默认派单/系统通知,DQ-076
 77,数据治理,DQ,数据质量,质量报告,部分实现,DGP,governance-quality,/api/quality/**,P2,已有告警/问题闭环汇总和 CSV 导出，PDF/订阅待补,DQ-077
-78,数据治理,LIN,数据血缘,表级血缘,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-078
-79,数据治理,LIN,数据血缘,字段级血缘,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-079
-80,数据治理,LIN,数据血缘,SQL分析,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-080
-81,数据治理,LIN,数据血缘,影响分析,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-081
-82,数据治理,LIN,数据血缘,链路查询,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-082
-83,数据治理,LIN,数据血缘,手工补录,部分实现,DGP,governance-lineage,/api/lineage/**,P2,,LIN-083
-84,数据治理,LIN,数据血缘,血缘版本,部分实现,DGP,governance-lineage,/api/lineage/**,P2,已有血缘快照/版本接口，版本对比和恢复待补,LIN-084
+78,数据治理,LIN,数据血缘,表级血缘,已实现,DGP,governance-lineage,/api/lineage/**,P2,表级血缘登记/查询/图谱,LIN-078
+79,数据治理,LIN,数据血缘,字段级血缘,已实现,DGP,governance-lineage,/api/lineage/**,P2,字段级血缘/列血缘解析/分页查询,LIN-079
+80,数据治理,LIN,数据血缘,SQL分析,已实现,DGP,governance-lineage,/api/lineage/**,P2,SQL FROM/JOIN 解析和字段级补录,LIN-080
+81,数据治理,LIN,数据血缘,影响分析,已实现,DGP,governance-lineage,/api/lineage/**,P2,下游影响分析接口,LIN-081
+82,数据治理,LIN,数据血缘,链路查询,已实现,DGP,governance-lineage,/api/lineage/**,P2,按资产/节点查询上下游链路,LIN-082
+83,数据治理,LIN,数据血缘,手工补录,已实现,DGP,governance-lineage,/api/lineage/**,P2,血缘手工录入/来源补录,LIN-083
+84,数据治理,LIN,数据血缘,血缘版本,已实现,DGP,governance-lineage,/api/lineage/**,P2,血缘版本快照/差异对比/恢复,LIN-084
 85,数据治理,SEC,数据安全,分类分级,部分实现,DGP,governance-security,/api/security/**,P2,classify,SEC-085
 86,数据治理,SEC,数据安全,敏感识别,已实现,DGP,governance-security,/api/security/**,P2,scan-data,SEC-086
 87,数据治理,SEC,数据安全,脱敏规则,已实现,DGP,governance-security,/api/security/**,P2,masking,SEC-087
