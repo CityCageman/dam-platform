@@ -51,7 +51,28 @@ public class LakehouseController {
                 String name = dir.getFileName().toString();
                 if (name.contains("=")) {
                     String[] kv = name.split("=", 2);
-                    partitions.add(Map.of("name", name, "key", kv[0], "value", kv[1]));
+                    int[] stats = new int[2];
+                    long[] bytes = new long[1];
+                    try {
+                        try (java.util.stream.Stream<java.nio.file.Path> files = java.nio.file.Files.walk(dir)) {
+                            files.filter(java.nio.file.Files::isRegularFile).forEach(f -> {
+                                stats[0]++;
+                                try {
+                                    long size = java.nio.file.Files.size(f);
+                                    bytes[0] += size;
+                                    if (size < 16 * 1024 * 1024L) stats[1]++;
+                                } catch (Exception ignored) { }
+                            });
+                        }
+                    } catch (Exception ignored) { }
+                    java.util.Map<String, Object> item = new java.util.LinkedHashMap<>();
+                    item.put("name", name);
+                    item.put("key", kv[0]);
+                    item.put("value", kv[1]);
+                    item.put("fileCount", stats[0]);
+                    item.put("smallFileCount", stats[1]);
+                    item.put("sizeBytes", bytes[0]);
+                    partitions.add(item);
                 }
             });
         }
