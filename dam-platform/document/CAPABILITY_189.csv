@@ -17,7 +17,7 @@
 16,数据资产与主数据,MDM,主数据管理,匹配与合并,已实现,DAM,asset-mdm,/api/mdm/**,P1,相似度匹配、复核队列、复核合并,MDM-016
 17,数据资产与主数据,MDM,主数据管理,黄金记录,已实现,DAM,asset-mdm,/api/mdm/**,P1,合并生成黄金记录,MDM-017
 18,数据资产与主数据,MDM,主数据管理,主数据分发,已实现,DAM,asset-mdm,/api/mdm/**,P1,分发记录/状态,MDM-018
-19,数据资产与主数据,MDM,主数据管理,主数据质量,部分实现,DAM,asset-mdm,/api/mdm/**,P1,已有基础 CRUD/合并/分发、相似度匹配、复核队列和复核合并，质量闭环待补,MDM-019
+19,数据资产与主数据,MDM,主数据管理,主数据质量,已实现,DAM,asset-mdm,/api/mdm/**,P1,黄金记录质量概览：缺失业务键/数据/重复键/评分,MDM-019
 20,数据资产与主数据,MDM,主数据管理,主数据版本,已实现,DAM,asset-mdm,/api/mdm/**,P1,版本字段/历史记录,MDM-020
 21,标准与模型,STD,数据标准,标准分类,已实现,DGP,governance-standard,/api/standard/**,P2,独立分类树 CRUD 和前端新增/编辑/删除,STD-021
 22,标准与模型,STD,数据标准,数据元,部分实现,DGP,governance-standard,/api/standard/**,P2,由标准值承载,STD-022

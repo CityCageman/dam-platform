@@ -319,6 +319,21 @@ public class MdmController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_mdm.mdm_version WHERE golden_record_id=? ORDER BY id DESC", id));
     }
 
+    @GetMapping("/quality/overview")
+    public Result<Map<String, Object>> qualityOverview() {
+        long total = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_mdm.mdm_golden_record WHERE status='ACTIVE'", Long.class)).orElse(0L);
+        long missingKey = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_mdm.mdm_golden_record WHERE status='ACTIVE' AND (business_key IS NULL OR business_key='')", Long.class)).orElse(0L);
+        long missingData = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_mdm.mdm_golden_record WHERE status='ACTIVE' AND data_json IS NULL", Long.class)).orElse(0L);
+        long duplicates = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM (SELECT business_key FROM dam_mdm.mdm_golden_record WHERE status='ACTIVE' GROUP BY business_key HAVING COUNT(*)>1) d", Long.class)).orElse(0L);
+        long issues = missingKey + missingData;
+        double score = total == 0 ? 100.0 : Math.round((total - issues) * 10000.0 / total) / 100.0;
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("total", total); result.put("missingBusinessKey", missingKey);
+        result.put("missingData", missingData); result.put("duplicateBusinessKeys", duplicates);
+        result.put("score", score);
+        return Result.success(result);
+    }
+
     @GetMapping("/distributions")
     public Result<List<Map<String, Object>>> distributions() {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_mdm.mdm_distribution ORDER BY id DESC LIMIT 500"));
