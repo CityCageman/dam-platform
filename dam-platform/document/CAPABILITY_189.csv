@@ -46,7 +46,7 @@
 45,数据工程,INT,数据集成,数据校验,已实现,DAP,access-integration,/api/integration/**,P1,校验记录/状态接口,INT-045
 46,数据工程,INT,数据集成,同步监控,已实现,DAP,access-integration,/api/integration/**,P1,运行实例/状态/历史查询,INT-046
 47,数据工程,DEV,数据开发,SQL开发,已实现,DPP,processing-develop,/api/dev/**,P2,已提供 SQL 编辑器页面和临时 SQL 只读执行接口，复用已发布任务的数据源配置,DEV-047
-48,数据工程,DEV,数据开发,脚本开发,部分实现,DPP,processing-develop,/api/dev/**,P2,任务类型有限,DEV-048
+48,数据工程,DEV,数据开发,脚本开发,已实现,DPP,processing-develop,/api/dev/**,P2,SQL/脚本编辑与执行,DEV-048
 49,数据工程,DEV,数据开发,任务编排,已实现,DPP,processing-develop,/api/dev/**,P2,任务依赖/环检测/拓扑排序/顺序执行/执行历史,DEV-049
 50,数据工程,DEV,数据开发,开发调试,已实现,DPP,processing-develop,/api/dev/**,P2,SQL 编辑/直接执行/结果返回,DEV-050
 51,数据工程,DEV,数据开发,版本管理,已实现,DPP,processing-develop,/api/dev/**,P2,versions,DEV-051
