@@ -16,6 +16,23 @@ public class AssetOverviewController {
         this.jdbc = jdbc;
     }
 
+    @GetMapping("/assets/{id}/360")
+    public Result<Map<String, Object>> asset360(@PathVariable long id) {
+        List<Map<String, Object>> assets = jdbc.queryForList("SELECT * FROM dam_dam.asset_info WHERE id=? AND deleted_at IS NULL", id);
+        if (assets.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "资产不存在");
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("asset", assets.get(0));
+        data.put("tags", jdbc.queryForList("""
+                SELECT t.* FROM dam_dam.asset_tag t
+                JOIN dam_dam.asset_tag_rel r ON r.tag_id=t.id
+                WHERE r.asset_id=? AND r.deleted_at IS NULL
+                """, id));
+        data.put("rating", jdbc.queryForMap("SELECT COALESCE(AVG(rating_score),0) AS avgScore, COUNT(*) AS count FROM dam_dam.asset_rating WHERE asset_id=? AND deleted_at IS NULL", id));
+        data.put("favoriteCount", jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.asset_favorite WHERE asset_id=? AND deleted_at IS NULL", Long.class, id));
+        data.put("statistics", jdbc.queryForList("SELECT * FROM dam_dam.asset_statistics WHERE asset_id=? ORDER BY stat_date DESC LIMIT 30", id));
+        return Result.success(data);
+    }
+
     @GetMapping("/overview")
     public Result<Map<String, Object>> overview() {
         Map<String, Object> data = new LinkedHashMap<>();
