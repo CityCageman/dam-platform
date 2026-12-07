@@ -106,7 +106,7 @@
 105,指标与分析,MET,指标中心,指标版本,已实现,DAN,analytics-metric,/api/metrics/**,P3,版本创建/审批/发布校验/审批角色/通知,MET-105
 106,指标与分析,MET,指标中心,指标审批,已实现,DAN,analytics-metric,/api/metrics/**,P3,审批通过/驳回、管理员角色校验、系统通知,MET-106
 107,指标与分析,MET,指标中心,指标值,已实现,DAN,analytics-metric,/api/metrics/**,P3,values,MET-107
-108,指标与分析,MET,指标中心,语义模型,部分实现,DAN,analytics-metric,/api/metrics/**,P3,已有语义模型记录接口，查询改写/语义层执行待补,MET-108
+108,指标与分析,MET,指标中心,语义模型,已实现,DAN,analytics-metric,/api/metrics/**,P3,模型定义/维度指标聚合 SQL 生成/执行,MET-108
 109,指标与分析,MET,指标中心,指标血缘,已实现,DAN,analytics-metric,/api/metrics/**,P3,指标版本/审批/血缘链路,MET-109
 110,指标与分析,RPT,报表分析,报表目录,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,reports,RPT-110
 111,指标与分析,RPT,报表分析,报表设计,已实现,DAN,analytics-report,/api/catalog/reports/**,P3,已有布局 JSON 保存/读取和前端报表设计页面（JSON编辑/预览）,RPT-111

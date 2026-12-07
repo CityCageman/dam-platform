@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 160 |
-| 部分实现 | 29 |
+| 已实现 | 161 |
+| 部分实现 | 28 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -135,7 +135,7 @@
 | 105 | 指标与分析 | MET-指标中心 | 指标版本 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 106 | 指标与分析 | MET-指标中心 | 指标审批 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 107 | 指标与分析 | MET-指标中心 | 指标值 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
-| 108 | 指标与分析 | MET-指标中心 | 语义模型 | 部分实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
+| 108 | 指标与分析 | MET-指标中心 | 语义模型 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 109 | 指标与分析 | MET-指标中心 | 指标血缘 | 已实现 | DAN | `analytics-metric` | `/api/metrics/**` | P3 |
 | 110 | 指标与分析 | RPT-报表分析 | 报表目录 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 111 | 指标与分析 | RPT-报表分析 | 报表设计 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |

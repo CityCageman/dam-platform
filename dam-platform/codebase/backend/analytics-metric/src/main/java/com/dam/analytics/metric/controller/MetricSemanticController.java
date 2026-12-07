@@ -46,6 +46,37 @@ public class MetricSemanticController {
         return Result.success();
     }
 
+    @PostMapping("/semantic-models/{id}/query")
+    public Result<Map<String, Object>> queryModel(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dan.metric_semantic_model WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "语义模型不存在");
+        com.fasterxml.jackson.databind.JsonNode model;
+        try {
+            model = new com.fasterxml.jackson.databind.ObjectMapper().readTree(String.valueOf(rows.get(0).get("model_json")));
+        } catch (Exception e) { throw new com.dam.platform.common.exception.BusinessException(400, "模型 JSON 不合法"); }
+        String table = model.path("table").asText();
+        if (!table.matches("[A-Za-z_][A-Za-z0-9_.]*")) throw new com.dam.platform.common.exception.BusinessException(400, "表名不合法");
+        List<String> dims = new ArrayList<>();
+        if (b != null && b.get("dimensions") instanceof List<?> list) for (Object o : list) dims.add(String.valueOf(o));
+        List<String> select = new ArrayList<>();
+        List<String> group = new ArrayList<>();
+        for (String dim : dims) {
+            String column = model.path("dimensions").path(dim).asText(dim);
+            if (!column.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new com.dam.platform.common.exception.BusinessException(400, "维度不合法");
+            select.add(column + " AS " + dim); group.add(column);
+        }
+        var metrics = model.path("metrics");
+        metrics.fieldNames().forEachRemaining(name -> {
+            String expr = metrics.path(name).asText();
+            if (!expr.matches("[A-Za-z0-9_(),.* +\\-]+")) throw new com.dam.platform.common.exception.BusinessException(400, "指标表达式不合法");
+            select.add(expr + " AS " + name);
+        });
+        if (select.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(400, "模型没有指标");
+        String sql = "SELECT " + String.join(",", select) + " FROM " + table
+                + (group.isEmpty() ? "" : " GROUP BY " + String.join(",", group)) + " ORDER BY 1";
+        return Result.success(Map.of("sql", sql, "rows", jdbc.queryForList(sql), "rowCount", jdbc.queryForList(sql).size()));
+    }
+
     @DeleteMapping("/semantic-models/{id}")
     public Result<Void> deleteModel(@PathVariable long id) {
         jdbc.update("DELETE FROM dam_dan.metric_semantic_model WHERE id=?", id);
