@@ -22,7 +22,12 @@
     <el-dialog v-model="renderDialog" title="看板渲染" width="720px">
       <el-card v-for="c in rendered.cards || []" :key="c.reportId" shadow="never" style="margin-bottom:8px">
         <template #header>{{ c.title }}</template>
-        <pre v-if="c.data">{{ JSON.stringify(c.data).slice(0, 800) }}</pre>
+        <template v-if="c.data && c.data.columns">
+          <el-table :data="c.data.rows || []" size="small" border max-height="260">
+            <el-table-column v-for="col in c.data.columns" :key="col.name" :prop="col.name" :label="col.name" />
+          </el-table>
+        </template>
+        <pre v-else-if="c.data">{{ JSON.stringify(c.data).slice(0, 800) }}</pre>
         <el-alert v-else type="warning" :title="c.error || '无数据'" :closable="false" />
       </el-card>
     </el-dialog>
