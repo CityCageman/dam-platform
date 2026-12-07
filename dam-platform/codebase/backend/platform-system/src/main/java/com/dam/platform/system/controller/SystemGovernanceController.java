@@ -28,6 +28,23 @@ public class SystemGovernanceController {
         return Result.success();
     }
 
+    @GetMapping("/tenants/{id}/users")
+    public Result<List<Map<String, Object>>> tenantUsers(@PathVariable long id) {
+        return Result.success(jdbc.queryForList("SELECT id,username,real_name,email,status,tenant_id FROM dam_dpm.sys_user WHERE tenant_id=? ORDER BY id", id));
+    }
+
+    @PostMapping("/tenants/{id}/users/{userId}")
+    public Result<Void> bindUser(@PathVariable long id, @PathVariable long userId) {
+        jdbc.update("UPDATE dam_dpm.sys_user SET tenant_id=? WHERE id=?", id, userId);
+        return Result.success();
+    }
+
+    @DeleteMapping("/tenants/{id}/users/{userId}")
+    public Result<Void> unbindUser(@PathVariable long id, @PathVariable long userId) {
+        jdbc.update("UPDATE dam_dpm.sys_user SET tenant_id=NULL WHERE id=? AND tenant_id=?", userId, id);
+        return Result.success();
+    }
+
     @GetMapping("/notifications")
     public Result<List<Map<String, Object>>> notifications(@RequestParam(required = false) String status) {
         Long tenantId = com.dam.platform.system.tenant.TenantContext.get();
