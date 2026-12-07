@@ -65,8 +65,10 @@ public class MarketBillingController {
                 ? java.math.BigDecimal.valueOf(n.doubleValue())
                 : jdbc.queryForObject("SELECT amount FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
         String reason = b == null || b.get("reason") == null ? null : String.valueOf(b.get("reason"));
-        jdbc.update("UPDATE dam_mkt.mkt_bill SET status='REFUNDED',refund_amount=?,refund_reason=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
-                amount, reason, id);
+        java.math.BigDecimal total = jdbc.queryForObject("SELECT amount FROM dam_mkt.mkt_bill WHERE id=?", java.math.BigDecimal.class, id);
+        String status = amount.compareTo(total) < 0 ? "PARTIAL_REFUND" : "REFUNDED";
+        jdbc.update("UPDATE dam_mkt.mkt_bill SET status=?,refund_amount=?,refund_reason=?,refunded_at=CURRENT_TIMESTAMP WHERE id=?",
+                status, amount, reason, id);
         return Result.success();
     }
 
