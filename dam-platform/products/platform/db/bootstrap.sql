@@ -42,6 +42,40 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: ai_evaluation; Type: TABLE; Schema: dam_ai; Owner: -
+--
+
+CREATE TABLE dam_ai.ai_evaluation (
+    id bigint NOT NULL,
+    model_name character varying(128),
+    scenario character varying(128),
+    score numeric(10,2),
+    metrics_json text,
+    comment character varying(1024),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: ai_evaluation_id_seq; Type: SEQUENCE; Schema: dam_ai; Owner: -
+--
+
+CREATE SEQUENCE dam_ai.ai_evaluation_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: ai_evaluation_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_ai; Owner: -
+--
+
+ALTER SEQUENCE dam_ai.ai_evaluation_id_seq OWNED BY dam_ai.ai_evaluation.id;
+
+
+--
 -- Name: model_provider; Type: TABLE; Schema: dam_ai; Owner: -
 --
 
@@ -3133,6 +3167,13 @@ ALTER SEQUENCE dam_obs.obs_trace_id_seq OWNED BY dam_obs.obs_trace.id;
 
 
 --
+-- Name: ai_evaluation id; Type: DEFAULT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.ai_evaluation ALTER COLUMN id SET DEFAULT nextval('dam_ai.ai_evaluation_id_seq'::regclass);
+
+
+--
 -- Name: model_provider id; Type: DEFAULT; Schema: dam_ai; Owner: -
 --
 
@@ -3403,6 +3444,14 @@ ALTER TABLE ONLY dam_obs.obs_task_run ALTER COLUMN id SET DEFAULT nextval('dam_o
 --
 
 ALTER TABLE ONLY dam_obs.obs_trace ALTER COLUMN id SET DEFAULT nextval('dam_obs.obs_trace_id_seq'::regclass);
+
+
+--
+-- Name: ai_evaluation ai_evaluation_pkey; Type: CONSTRAINT; Schema: dam_ai; Owner: -
+--
+
+ALTER TABLE ONLY dam_ai.ai_evaluation
+    ADD CONSTRAINT ai_evaluation_pkey PRIMARY KEY (id);
 
 
 --

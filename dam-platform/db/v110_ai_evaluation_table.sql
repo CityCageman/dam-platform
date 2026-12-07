@@ -1,0 +1,6 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_ai.ai_evaluation (
+ id BIGSERIAL PRIMARY KEY, model_name VARCHAR(128), scenario VARCHAR(128),
+ score NUMERIC(10,2), metrics_json TEXT, comment VARCHAR(1024), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

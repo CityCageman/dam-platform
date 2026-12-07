@@ -53,6 +53,15 @@ public class AiGovernanceController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_ai.ai_evaluation ORDER BY id DESC LIMIT 500"));
     }
 
+    @GetMapping("/evaluations/summary")
+    public Result<Map<String, Object>> evaluationSummary() {
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("total", jdbc.queryForMap("SELECT COUNT(*) AS calls, COALESCE(AVG(score),0) AS avgScore FROM dam_ai.ai_evaluation"));
+        data.put("byModel", jdbc.queryForList("SELECT model_name,COUNT(*) AS calls,COALESCE(AVG(score),0) AS avgScore FROM dam_ai.ai_evaluation GROUP BY model_name ORDER BY avgScore DESC"));
+        data.put("byScenario", jdbc.queryForList("SELECT scenario,COUNT(*) AS calls,COALESCE(AVG(score),0) AS avgScore FROM dam_ai.ai_evaluation GROUP BY scenario ORDER BY avgScore DESC"));
+        return Result.success(data);
+    }
+
     @PostMapping("/evaluations")
     public Result<Void> addEvaluation(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_ai.ai_evaluation(model_name,scenario,score,metrics_json,comment) VALUES(?,?,?,?,?)",
