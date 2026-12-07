@@ -31,7 +31,7 @@
 30,标准与模型,MDL,数据建模,逻辑模型,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型/字段 CRUD,MDL-030
 31,标准与模型,MDL,数据建模,物理模型,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型/字段 CRUD/DDL,MDL-031
 32,标准与模型,MDL,数据建模,数仓分层,已实现,DPP,processing-model,/api/catalog/models/**,P2,分层 CRUD/DDL 生成,MDL-032
-33,标准与模型,MDL,数据建模,模型变更,部分实现,DPP,processing-model,/api/catalog/models/**,P2,有更新，无变更单,MDL-033
+33,标准与模型,MDL,数据建模,模型变更,已实现,DPP,processing-model,/api/catalog/models/**,P2,变更申请/审批/驳回,MDL-033
 34,标准与模型,MDL,数据建模,模型审批,已实现,DPP,processing-model,/api/catalog/models/**,P2,模型审批/驳回接口,MDL-034
 35,标准与模型,MDL,数据建模,DDL管理,已实现,DPP,processing-model,/api/catalog/models/**,P2,DDL 生成/保存/仅 CREATE/ALTER 执行/状态回写,MDL-035
 36,数据工程,INT,数据集成,数据源与连接器,已实现,DAP,access-integration,/api/integration/**,P1,数据源/连接器 CRUD、连接测试、类型枚举,INT-036

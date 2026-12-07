@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 148 |
-| 部分实现 | 41 |
+| 已实现 | 149 |
+| 部分实现 | 40 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -60,7 +60,7 @@
 | 30 | 标准与模型 | MDL-数据建模 | 逻辑模型 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 31 | 标准与模型 | MDL-数据建模 | 物理模型 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 32 | 标准与模型 | MDL-数据建模 | 数仓分层 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
-| 33 | 标准与模型 | MDL-数据建模 | 模型变更 | 部分实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
+| 33 | 标准与模型 | MDL-数据建模 | 模型变更 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 34 | 标准与模型 | MDL-数据建模 | 模型审批 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 35 | 标准与模型 | MDL-数据建模 | DDL管理 | 已实现 | DPP | `processing-model` | `/api/catalog/models/**` | P2 |
 | 36 | 数据工程 | INT-数据集成 | 数据源与连接器 | 已实现 | DAP | `access-integration` | `/api/integration/**` | P1 |

@@ -21,13 +21,17 @@ token: <JWT>
 - `/api/dev/**`
 - `/api/catalog/models/**`
 
-## 端点清单（49 个）
+## 端点清单（53 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | processing-model | GET | `/api/catalog/models` |
 | processing-model | POST | `/api/catalog/models` |
 | processing-model | PUT | `/api/catalog/models` |
+| processing-model | GET | `/api/catalog/models/changes` |
+| processing-model | POST | `/api/catalog/models/changes` |
+| processing-model | POST | `/api/catalog/models/changes/{id}/approve` |
+| processing-model | POST | `/api/catalog/models/changes/{id}/reject` |
 | processing-model | POST | `/api/catalog/models/compare` |
 | processing-model | GET | `/api/catalog/models/compare/assets` |
 | processing-model | DELETE | `/api/catalog/models/fields/{fieldId}` |

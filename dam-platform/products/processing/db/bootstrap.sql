@@ -2365,6 +2365,15 @@ ALTER SEQUENCE dam_dpm.ticket_order_id_seq OWNED BY dam_dpm.ticket_order.id;
 
 
 --
+-- Name: ddl_exec_test; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.ddl_exec_test (
+    id integer
+);
+
+
+--
 -- Name: dev_resource_group; Type: TABLE; Schema: dam_dpp; Owner: -
 --
 
@@ -2529,6 +2538,41 @@ CREATE SEQUENCE dam_dpp.model_approval_id_seq
 --
 
 ALTER SEQUENCE dam_dpp.model_approval_id_seq OWNED BY dam_dpp.model_approval.id;
+
+
+--
+-- Name: model_change; Type: TABLE; Schema: dam_dpp; Owner: -
+--
+
+CREATE TABLE dam_dpp.model_change (
+    id bigint NOT NULL,
+    model_id bigint NOT NULL,
+    change_type character varying(32) NOT NULL,
+    change_json text,
+    status character varying(16) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    approved_at timestamp without time zone,
+    remark character varying(512)
+);
+
+
+--
+-- Name: model_change_id_seq; Type: SEQUENCE; Schema: dam_dpp; Owner: -
+--
+
+CREATE SEQUENCE dam_dpp.model_change_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: model_change_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_dpp; Owner: -
+--
+
+ALTER SEQUENCE dam_dpp.model_change_id_seq OWNED BY dam_dpp.model_change.id;
 
 
 --
@@ -3340,6 +3384,13 @@ ALTER TABLE ONLY dam_dpp.model_approval ALTER COLUMN id SET DEFAULT nextval('dam
 
 
 --
+-- Name: model_change id; Type: DEFAULT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_change ALTER COLUMN id SET DEFAULT nextval('dam_dpp.model_change_id_seq'::regclass);
+
+
+--
 -- Name: model_column_mapping id; Type: DEFAULT; Schema: dam_dpp; Owner: -
 --
 
@@ -3586,6 +3637,14 @@ ALTER TABLE ONLY dam_dpp.model_approval
 
 ALTER TABLE ONLY dam_dpp.model_approval
     ADD CONSTRAINT model_approval_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: model_change model_change_pkey; Type: CONSTRAINT; Schema: dam_dpp; Owner: -
+--
+
+ALTER TABLE ONLY dam_dpp.model_change
+    ADD CONSTRAINT model_change_pkey PRIMARY KEY (id);
 
 
 --

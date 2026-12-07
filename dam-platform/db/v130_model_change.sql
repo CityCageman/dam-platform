@@ -1,0 +1,7 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_dpp.model_change (
+ id BIGSERIAL PRIMARY KEY, model_id BIGINT NOT NULL, change_type VARCHAR(32) NOT NULL,
+ change_json TEXT, status VARCHAR(16) DEFAULT 'PENDING', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ approved_at TIMESTAMP, remark VARCHAR(512)
+);
+COMMIT;

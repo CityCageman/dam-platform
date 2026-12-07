@@ -40,6 +40,31 @@ public class ModelGovernanceController {
         return Result.success();
     }
 
+    @GetMapping("/changes")
+    public Result<List<Map<String, Object>>> changes(@RequestParam(required = false) Long modelId) {
+        if (modelId == null) return Result.success(jdbc.queryForList("SELECT * FROM dam_dpp.model_change ORDER BY id DESC LIMIT 200"));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpp.model_change WHERE model_id=? ORDER BY id DESC", modelId));
+    }
+
+    @PostMapping("/changes")
+    public Result<Void> createChange(@RequestBody Map<String, Object> b) {
+        jdbc.update("INSERT INTO dam_dpp.model_change(model_id,change_type,change_json,status) VALUES(?,?,?,'PENDING')",
+                b.get("modelId"), b.get("changeType"), b.get("changeJson"));
+        return Result.success();
+    }
+
+    @PostMapping("/changes/{id}/approve")
+    public Result<Void> approveChange(@PathVariable long id) {
+        jdbc.update("UPDATE dam_dpp.model_change SET status='APPROVED',approved_at=CURRENT_TIMESTAMP WHERE id=?", id);
+        return Result.success();
+    }
+
+    @PostMapping("/changes/{id}/reject")
+    public Result<Void> rejectChange(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
+        jdbc.update("UPDATE dam_dpp.model_change SET status='REJECTED',remark=? WHERE id=?", b == null ? null : b.get("remark"), id);
+        return Result.success();
+    }
+
     @GetMapping("/{modelId}/ddl")
     public Result<Map<String, Object>> getDdl(@PathVariable long modelId) {
         List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM dam_dpp.model_ddl WHERE model_id=?", modelId);

@@ -82,6 +82,87 @@ paths:
           application/json:
             schema:
               type: object
+  /api/catalog/models/changes:
+    get:
+      tags:
+      - processing-model
+      summary: GET /api/catalog/models/changes
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+    post:
+      tags:
+      - processing-model
+      summary: POST /api/catalog/models/changes
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/models/changes/{id}/approve:
+    post:
+      tags:
+      - processing-model
+      summary: POST /api/catalog/models/changes/{id}/approve
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/catalog/models/changes/{id}/reject:
+    post:
+      tags:
+      - processing-model
+      summary: POST /api/catalog/models/changes/{id}/reject
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
   /api/catalog/models/compare:
     post:
       tags:
