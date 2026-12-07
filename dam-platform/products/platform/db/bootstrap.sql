@@ -3329,7 +3329,8 @@ CREATE TABLE dam_obs.obs_task_run (
     started_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     finished_at timestamp without time zone,
     duration_ms bigint DEFAULT 0,
-    message text
+    message text,
+    source_task_id character varying(128)
 );
 
 
@@ -4268,6 +4269,13 @@ CREATE INDEX idx_obs_alert_status ON dam_obs.obs_alert USING btree (status);
 --
 
 CREATE INDEX idx_obs_log_time ON dam_obs.obs_log USING btree (occurred_at);
+
+
+--
+-- Name: uk_obs_task_source; Type: INDEX; Schema: dam_obs; Owner: -
+--
+
+CREATE UNIQUE INDEX uk_obs_task_source ON dam_obs.obs_task_run USING btree (source_task_id) WHERE (source_task_id IS NOT NULL);
 
 
 --
