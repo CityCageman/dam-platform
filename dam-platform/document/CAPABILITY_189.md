@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 116 |
-| 部分实现 | 73 |
+| 已实现 | 119 |
+| 部分实现 | 70 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -97,14 +97,14 @@
 | 67 | 数据工程 | STO-数据存储与计算 | 小文件治理 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 68 | 数据工程 | STO-数据存储与计算 | 冷热分层 | 部分实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
 | 69 | 数据工程 | STO-数据存储与计算 | 资源配额 | 已实现 | DAM | `asset-storage（新增）` | `/api/storage/**` | P1 |
-| 70 | 数据治理 | DQ-数据质量 | 规则模版 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
+| 70 | 数据治理 | DQ-数据质量 | 规则模版 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 71 | 数据治理 | DQ-数据质量 | 规则配置 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 72 | 数据治理 | DQ-数据质量 | 质量任务 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 73 | 数据治理 | DQ-数据质量 | 检查结果 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
-| 74 | 数据治理 | DQ-数据质量 | 质量评分 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
+| 74 | 数据治理 | DQ-数据质量 | 质量评分 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 75 | 数据治理 | DQ-数据质量 | 质量告警 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 76 | 数据治理 | DQ-数据质量 | 问题闭环 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
-| 77 | 数据治理 | DQ-数据质量 | 质量报告 | 部分实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
+| 77 | 数据治理 | DQ-数据质量 | 质量报告 | 已实现 | DGP | `governance-quality` | `/api/quality/**` | P2 |
 | 78 | 数据治理 | LIN-数据血缘 | 表级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 79 | 数据治理 | LIN-数据血缘 | 字段级血缘 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
 | 80 | 数据治理 | LIN-数据血缘 | SQL分析 | 已实现 | DGP | `governance-lineage` | `/api/lineage/**` | P2 |
