@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 165 |
-| 部分实现 | 24 |
+| 已实现 | 166 |
+| 部分实现 | 23 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -169,7 +169,7 @@
 | 139 | AI与知识 | KNO-知识中心 | 案例 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 140 | AI与知识 | KNO-知识中心 | 变更记录 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 141 | AI与知识 | KNO-知识中心 | 同义词 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
-| 142 | AI与知识 | KNO-知识中心 | WeKnora 同步 | 部分实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
+| 142 | AI与知识 | KNO-知识中心 | WeKnora 同步 | 已实现 | ai-base（基础层） | `ai-knowledge` | `/api/knowledge/**` | P3 |
 | 143 | AI与知识 | AI-AI工作台 | 对话 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 144 | AI与知识 | AI-AI工作台 | AI任务 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
