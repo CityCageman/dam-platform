@@ -92,6 +92,10 @@ public class MarketController {
     @PostMapping("/subscriptions/{id}/approve")
     public Result<Void> approve(@PathVariable long id) {
         jdbc.update("UPDATE dam_mkt.mkt_subscription SET status='APPROVED',approved_at=CURRENT_TIMESTAMP WHERE id=?", id);
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'INFO', 'UNREAD')",
+                    "数据产品订阅通过", "订阅 " + id + " 已通过审批");
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
@@ -99,6 +103,10 @@ public class MarketController {
     public Result<Void> reject(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
         jdbc.update("UPDATE dam_mkt.mkt_subscription SET status='REJECTED',remark=? WHERE id=?",
                 b == null ? null : text(b, "remark"), id);
+        try {
+            jdbc.update("INSERT INTO dam_dpm.sys_notification(title,content,level,status) VALUES(?,?, 'WARNING', 'UNREAD')",
+                    "数据产品订阅被驳回", "订阅 " + id + " 被驳回");
+        } catch (Exception ignored) { }
         return Result.success();
     }
 
