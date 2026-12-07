@@ -58,6 +58,7 @@ public class SystemGovernanceController {
             jdbc.update("INSERT INTO dam_dpm.sys_org(parent_id,org_code,org_name,org_type,sort_order,status) VALUES(?,?,?,?,?,1)",
                     b.get("parentId"), b.get("orgCode"), b.get("orgName"), b.get("orgType"), b.getOrDefault("sortOrder", 0));
         }
+        audit("SAVE_ORG", String.valueOf(b.get("orgCode")), String.valueOf(b.get("orgName")));
         return Result.success();
     }
 
@@ -65,6 +66,21 @@ public class SystemGovernanceController {
     public Result<Void> deleteOrg(@PathVariable String code) {
         jdbc.update("UPDATE dam_dpm.sys_org SET status=0 WHERE org_code=?", code);
         return Result.success();
+    }
+
+    @GetMapping("/audit-logs")
+    public Result<List<Map<String, Object>>> auditLogs(@RequestParam(defaultValue = "200") int limit) {
+        int n = Math.max(1, Math.min(limit, 1000));
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_dpm.sys_audit_log ORDER BY id DESC LIMIT ?", n));
+    }
+
+    private void audit(String action, String target, String detail) {
+        try {
+            jdbc.update("""
+                    INSERT INTO dam_dpm.sys_audit_log(trace_id,session_id,operator_id,operator_ip,module,operation,operation_type,target_type,target_name,request_params,is_success,operation_time,status,created_by,created_at,updated_at,updated_by)
+                    VALUES(md5(random()::text),'','system','127.0.0.1','SYSTEM',?,?,'CONFIG',?,to_jsonb(?::text),true,CURRENT_TIMESTAMP,1,'system',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,'system')
+                    """, action, action, target, detail);
+        } catch (Exception ignored) { }
     }
 
     @GetMapping("/configs")
@@ -80,6 +96,7 @@ public class SystemGovernanceController {
             jdbc.update("INSERT INTO dam_dpm.sys_config(config_type,config_code,config_name,config_value,description,status) VALUES('SYSTEM',?,?,?,?,1)",
                     b.get("configKey"), b.getOrDefault("configName", b.get("configKey")), b.get("configValue"), b.get("description"));
         }
+        audit("SAVE_CONFIG", String.valueOf(b.get("configKey")), String.valueOf(b.get("configValue")));
         return Result.success();
     }
 
