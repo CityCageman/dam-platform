@@ -7,7 +7,7 @@
       </div>
       <div class="head-actions">
         <el-input v-model="keyword" placeholder="搜索报表名称/编码" clearable style="width: 220px;" @keyup.enter="reload" />
-        <el-button @click="router.push('/reports/self-service')">自助分析</el-button>
+        <el-button @click="router.push('/reports/self-service')">自助分析</el-button><el-button @click="router.push('/reports/designer')">报表设计</el-button>
         <el-button @click="router.push('/reports/subscriptions')">报表订阅</el-button>
         <el-button @click="reload">查询</el-button>
         <el-button type="primary" @click="openCreate">

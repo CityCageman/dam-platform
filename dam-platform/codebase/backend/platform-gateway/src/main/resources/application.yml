@@ -156,3 +156,7 @@ sa-token:
   is-share: false
   token-style: jwt
   jwt-secret-key: ${SA_TOKEN_JWT_SECRET_KEY}
+
+dam:
+  observability:
+    url: ${DAM_OBSERVABILITY_URL:}
