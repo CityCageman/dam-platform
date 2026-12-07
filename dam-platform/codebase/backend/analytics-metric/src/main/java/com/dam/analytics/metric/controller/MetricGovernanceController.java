@@ -1,6 +1,7 @@
 package com.dam.analytics.metric.controller;
 
 import com.dam.platform.common.vo.Result;
+import cn.dev33.satoken.stp.StpUtil;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,6 +39,7 @@ public class MetricGovernanceController {
 
     @PostMapping("/versions/{versionId}/approve")
     public Result<Void> approve(@PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        requireApprover();
         jdbc.update("UPDATE dam_dan.metric_version SET status='APPROVED',approved_at=CURRENT_TIMESTAMP WHERE id=?", versionId);
         jdbc.update("UPDATE dam_dan.metric_approval SET status='APPROVED',comment=?,decided_at=CURRENT_TIMESTAMP WHERE version_id=?", b == null ? null : text(b, "comment"), versionId);
         try {
@@ -49,6 +51,7 @@ public class MetricGovernanceController {
 
     @PostMapping("/versions/{versionId}/reject")
     public Result<Void> reject(@PathVariable long versionId, @RequestBody(required = false) Map<String, Object> b) {
+        requireApprover();
         jdbc.update("UPDATE dam_dan.metric_version SET status='REJECTED' WHERE id=?", versionId);
         jdbc.update("UPDATE dam_dan.metric_approval SET status='REJECTED',comment=?,decided_at=CURRENT_TIMESTAMP WHERE version_id=?", b == null ? null : text(b, "comment"), versionId);
         try {
@@ -67,6 +70,19 @@ public class MetricGovernanceController {
         }
         jdbc.update("UPDATE dam_dan.metric_version SET status='PUBLISHED',published_at=CURRENT_TIMESTAMP WHERE id=?", versionId);
         return Result.success();
+    }
+
+    private static void requireApprover() {
+        try {
+            StpUtil.checkLogin();
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(401, "未登录");
+        }
+        Object roles = StpUtil.getExtra("roles");
+        String value = roles == null ? "" : String.valueOf(roles);
+        if (!(value.contains("super_admin") || value.contains("admin") || value.contains("governor"))) {
+            throw new com.dam.platform.common.exception.BusinessException(403, "仅管理员/治理角色可审批指标版本");
+        }
     }
 
     @GetMapping("/{id}/lineage")
