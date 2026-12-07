@@ -22,7 +22,7 @@ token: <JWT>
 - `/api/mdm/**`
 - `/api/storage/**`
 
-## 端点清单（192 个）
+## 端点清单（193 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
@@ -48,6 +48,7 @@ token: <JWT>
 | asset-catalog | DELETE | `/api/catalog/assets/{id}` |
 | asset-catalog | GET | `/api/catalog/assets/{id}` |
 | asset-catalog | GET | `/api/catalog/assets/{id}/360` |
+| asset-catalog | GET | `/api/catalog/business-metadata/summary` |
 | asset-catalog | GET | `/api/catalog/categories` |
 | asset-catalog | POST | `/api/catalog/categories` |
 | asset-catalog | PUT | `/api/catalog/categories` |

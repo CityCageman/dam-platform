@@ -33,6 +33,21 @@ public class AssetOverviewController {
         return Result.success(data);
     }
 
+    @GetMapping("/business-metadata/summary")
+    public Result<Map<String, Object>> businessMetadataSummary() {
+        long assets = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.asset_info WHERE deleted_at IS NULL", Long.class)).orElse(0L);
+        long described = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.asset_info WHERE deleted_at IS NULL AND description IS NOT NULL AND description<>''", Long.class)).orElse(0L);
+        long owned = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.asset_info WHERE deleted_at IS NULL AND business_owner_id IS NOT NULL", Long.class)).orElse(0L);
+        long fields = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.metadata_column WHERE deleted_at IS NULL", Long.class)).orElse(0L);
+        long commented = Optional.ofNullable(jdbc.queryForObject("SELECT COUNT(*) FROM dam_dam.metadata_column WHERE deleted_at IS NULL AND column_comment IS NOT NULL AND column_comment<>''", Long.class)).orElse(0L);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("assets", assets); result.put("describedAssets", described); result.put("ownedAssets", owned);
+        result.put("fields", fields); result.put("commentedFields", commented);
+        result.put("descriptionCoverage", assets == 0 ? 100.0 : Math.round(described * 10000.0 / assets) / 100.0);
+        result.put("commentCoverage", fields == 0 ? 100.0 : Math.round(commented * 10000.0 / fields) / 100.0);
+        return Result.success(result);
+    }
+
     @GetMapping("/overview")
     public Result<Map<String, Object>> overview() {
         Map<String, Object> data = new LinkedHashMap<>();

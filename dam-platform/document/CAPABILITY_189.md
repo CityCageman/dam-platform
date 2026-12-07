@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 153 |
-| 部分实现 | 36 |
+| 已实现 | 154 |
+| 部分实现 | 35 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -32,7 +32,7 @@
 | 2 | 数据资产与主数据 | DAM-数据资产管理 | 数据地图 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 3 | 数据资产与主数据 | DAM-数据资产管理 | 资产目录 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 4 | 数据资产与主数据 | DAM-数据资产管理 | 技术元数据 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
-| 5 | 数据资产与主数据 | DAM-数据资产管理 | 业务元数据 | 部分实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
+| 5 | 数据资产与主数据 | DAM-数据资产管理 | 业务元数据 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 6 | 数据资产与主数据 | DAM-数据资产管理 | 数据源目录 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 7 | 数据资产与主数据 | DAM-数据资产管理 | 标签体系 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
 | 8 | 数据资产与主数据 | DAM-数据资产管理 | 资产搜索 | 已实现 | DAM | `asset-catalog` | `/api/catalog/**` | P1 |
