@@ -123,6 +123,11 @@ public class ObservabilityController {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_trace ORDER BY id DESC LIMIT ?", n));
     }
 
+    @GetMapping("/traces/{traceId}")
+    public Result<List<Map<String, Object>>> trace(@PathVariable String traceId) {
+        return Result.success(jdbc.queryForList("SELECT * FROM dam_obs.obs_trace WHERE trace_id=? ORDER BY id", traceId));
+    }
+
     @PostMapping("/traces")
     public Result<Void> createTrace(@RequestBody Map<String, Object> b) {
         jdbc.update("INSERT INTO dam_obs.obs_trace(trace_id,service_name,span_name,status,duration_ms) VALUES(?,?,?,?,?)",
