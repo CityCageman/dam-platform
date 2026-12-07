@@ -133,6 +133,13 @@ public class MarketBillingController {
         } catch (Exception e) { throw new IllegalStateException(e); }
     }
 
+    @DeleteMapping("/payments/nonces")
+    public Result<Map<String, Object>> cleanupNonces(@RequestParam(defaultValue = "1") int beforeDays) {
+        int days = Math.max(1, Math.min(beforeDays, 30));
+        int deleted = jdbc.update("DELETE FROM dam_mkt.mkt_payment_nonce WHERE created_at < CURRENT_TIMESTAMP - (? || ' days')::interval", days);
+        return Result.success(Map.of("deleted", deleted, "beforeDays", days));
+    }
+
     @GetMapping("/bills/reconciliation")
     public Result<Map<String, Object>> reconciliation(@RequestParam(required = false) String period) {
         String where = period == null || period.isBlank() ? "" : " WHERE period=?";
