@@ -1,0 +1,6 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS dam_mkt.mkt_payment_callback (
+ id BIGSERIAL PRIMARY KEY, bill_id BIGINT NOT NULL, transaction_no VARCHAR(128) UNIQUE,
+ status VARCHAR(16), payload TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+COMMIT;

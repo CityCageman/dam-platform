@@ -2551,6 +2551,39 @@ ALTER SEQUENCE dam_mkt.mkt_metering_id_seq OWNED BY dam_mkt.mkt_metering.id;
 
 
 --
+-- Name: mkt_payment_callback; Type: TABLE; Schema: dam_mkt; Owner: -
+--
+
+CREATE TABLE dam_mkt.mkt_payment_callback (
+    id bigint NOT NULL,
+    bill_id bigint NOT NULL,
+    transaction_no character varying(128),
+    status character varying(16),
+    payload text,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--
+-- Name: mkt_payment_callback_id_seq; Type: SEQUENCE; Schema: dam_mkt; Owner: -
+--
+
+CREATE SEQUENCE dam_mkt.mkt_payment_callback_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: mkt_payment_callback_id_seq; Type: SEQUENCE OWNED BY; Schema: dam_mkt; Owner: -
+--
+
+ALTER SEQUENCE dam_mkt.mkt_payment_callback_id_seq OWNED BY dam_mkt.mkt_payment_callback.id;
+
+
+--
 -- Name: mkt_product; Type: TABLE; Schema: dam_mkt; Owner: -
 --
 
@@ -2843,6 +2876,13 @@ ALTER TABLE ONLY dam_mkt.mkt_metering ALTER COLUMN id SET DEFAULT nextval('dam_m
 
 
 --
+-- Name: mkt_payment_callback id; Type: DEFAULT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_payment_callback ALTER COLUMN id SET DEFAULT nextval('dam_mkt.mkt_payment_callback_id_seq'::regclass);
+
+
+--
 -- Name: mkt_product id; Type: DEFAULT; Schema: dam_mkt; Owner: -
 --
 
@@ -3076,6 +3116,22 @@ ALTER TABLE ONLY dam_mkt.mkt_invoice
 
 ALTER TABLE ONLY dam_mkt.mkt_metering
     ADD CONSTRAINT mkt_metering_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_payment_callback mkt_payment_callback_pkey; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_payment_callback
+    ADD CONSTRAINT mkt_payment_callback_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: mkt_payment_callback mkt_payment_callback_transaction_no_key; Type: CONSTRAINT; Schema: dam_mkt; Owner: -
+--
+
+ALTER TABLE ONLY dam_mkt.mkt_payment_callback
+    ADD CONSTRAINT mkt_payment_callback_transaction_no_key UNIQUE (transaction_no);
 
 
 --

@@ -81,11 +81,18 @@ public class MarketBillingController {
         Long billId = b.get("billId") instanceof Number n ? n.longValue() : null;
         String status = b.get("status") == null ? "SUCCESS" : String.valueOf(b.get("status"));
         if (billId == null) throw new com.dam.platform.common.exception.BusinessException(400, "billId 必填");
+        String transactionNo = b.get("transactionNo") == null ? null : String.valueOf(b.get("transactionNo"));
+        if (transactionNo != null) {
+            Long exists = jdbc.queryForObject("SELECT COUNT(*) FROM dam_mkt.mkt_payment_callback WHERE transaction_no=?", Long.class, transactionNo);
+            if (exists != null && exists > 0) return Result.success(Map.of("billId", billId, "status", status, "duplicated", true));
+        }
+        jdbc.update("INSERT INTO dam_mkt.mkt_payment_callback(bill_id,transaction_no,status,payload) VALUES(?,?,?,?)",
+                billId, transactionNo, status, String.valueOf(b));
         if ("SUCCESS".equals(status)) {
             jdbc.update("UPDATE dam_mkt.mkt_bill SET status='PAID',payment_method=?,transaction_no=?,paid_at=CURRENT_TIMESTAMP WHERE id=? AND status='PENDING'",
-                    b.getOrDefault("paymentMethod", "CHANNEL"), b.get("transactionNo"), billId);
+                    b.getOrDefault("paymentMethod", "CHANNEL"), transactionNo, billId);
         }
-        return Result.success(Map.of("billId", billId, "status", status));
+        return Result.success(Map.of("billId", billId, "status", status, "duplicated", false));
     }
 
     @GetMapping("/refunds")
