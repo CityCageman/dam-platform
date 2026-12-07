@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 79 |
-| 部分实现 | 110 |
+| 已实现 | 81 |
+| 部分实现 | 108 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -142,7 +142,7 @@
 | 112 | 指标与分析 | RPT-报表分析 | 自助分析 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 113 | 指标与分析 | RPT-报表分析 | 看板 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 114 | 指标与分析 | RPT-报表分析 | 下钻 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
-| 115 | 指标与分析 | RPT-报表分析 | 导出 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
+| 115 | 指标与分析 | RPT-报表分析 | 导出 | 已实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 116 | 指标与分析 | RPT-报表分析 | 订阅 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 117 | 指标与分析 | RPT-报表分析 | 报表血缘 | 部分实现 | DAN | `analytics-report` | `/api/catalog/reports/**` | P3 |
 | 118 | 数据服务与市场 | DS-数据服务 | 数据API定义 | 已实现 | DSP | `service-api` | `/api/data-service/**` | P2 |
@@ -173,7 +173,7 @@
 | 143 | AI与知识 | AI-AI工作台 | 对话 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 144 | AI与知识 | AI-AI工作台 | AI任务 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 145 | AI与知识 | AI-AI工作台 | Prompt 模板 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 146 | AI与知识 | AI-AI工作台 | RAG | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 146 | AI与知识 | AI-AI工作台 | RAG | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 147 | AI与知识 | AI-AI工作台 | 报表生成 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 148 | AI与知识 | AI-AI工作台 | 报表下钻 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 149 | AI与知识 | AI-AI工作台 | 审核 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
