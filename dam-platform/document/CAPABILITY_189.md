@@ -19,8 +19,8 @@
 
 | 状态 | 数量 |
 |---|---:|
-| 已实现 | 83 |
-| 部分实现 | 106 |
+| 已实现 | 86 |
+| 部分实现 | 103 |
 | 骨架 | 0 |
 | 缺失 | 0 |
 
@@ -176,9 +176,9 @@
 | 146 | AI与知识 | AI-AI工作台 | RAG | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 147 | AI与知识 | AI-AI工作台 | 报表生成 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 148 | AI与知识 | AI-AI工作台 | 报表下钻 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 149 | AI与知识 | AI-AI工作台 | 审核 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 150 | AI与知识 | AI-AI工作台 | 反馈 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
-| 151 | AI与知识 | AI-AI工作台 | AI评测 | 部分实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 149 | AI与知识 | AI-AI工作台 | 审核 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 150 | AI与知识 | AI-AI工作台 | 反馈 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
+| 151 | AI与知识 | AI-AI工作台 | AI评测 | 已实现 | ai-base（基础层） | `ai-workbench` | `/api/ai-workbench/**` | P3 |
 | 152 | AI与知识 | MGW-模型网关 | 模型供应商 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 153 | AI与知识 | MGW-模型网关 | 模型路由 | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |
 | 154 | AI与知识 | MGW-模型网关 | API Key | 部分实现 | ai-base（基础层） | `ai-model-gateway` | `/api/model-gateway/**` | P3 |

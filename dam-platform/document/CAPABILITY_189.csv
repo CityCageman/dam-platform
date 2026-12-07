@@ -147,9 +147,9 @@
 146,AI与知识,AI,AI工作台,RAG,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,本地知识关键字/RAG 上下文检索,AI-146
 147,AI与知识,AI,AI工作台,报表生成,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-147
 148,AI与知识,AI,AI工作台,报表下钻,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有接口,AI-148
-149,AI与知识,AI,AI工作台,审核,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有反馈/审核/评测接口、平均分汇总和低分系统通知,AI-149
-150,AI与知识,AI,AI工作台,反馈,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有反馈/审核/评测接口、平均分汇总和低分系统通知,AI-150
-151,AI与知识,AI,AI工作台,AI评测,部分实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,已有反馈/审核/评测接口、平均分汇总和低分系统通知,AI-151
+149,AI与知识,AI,AI工作台,审核,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,反馈/审核/评测接口、平均分汇总和低分通知,AI-149
+150,AI与知识,AI,AI工作台,反馈,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,用户反馈写入/查询,AI-150
+151,AI与知识,AI,AI工作台,AI评测,已实现,ai-base（基础层）,ai-workbench,/api/ai-workbench/**,P3,评测记录、平均分汇总、低分通知,AI-151
 152,AI与知识,MGW,模型网关,模型供应商,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-152
 153,AI与知识,MGW,模型网关,模型路由,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-153
 154,AI与知识,MGW,模型网关,API Key,部分实现,ai-base（基础层）,ai-model-gateway,/api/model-gateway/**,P3,需补,MGW-154
