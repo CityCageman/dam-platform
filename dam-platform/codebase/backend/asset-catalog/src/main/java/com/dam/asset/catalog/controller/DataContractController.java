@@ -60,6 +60,35 @@ public class DataContractController {
         return Result.success();
     }
 
+    @PostMapping("/{id}/validate")
+    public Result<Map<String, Object>> validate(@PathVariable long id, @RequestBody Map<String, Object> b) {
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT schema_json FROM dam_dam.data_contract WHERE id=?", id);
+        if (rows.isEmpty()) throw new com.dam.platform.common.exception.BusinessException(404, "契约不存在");
+        Object recordObj = b.get("record");
+        if (!(recordObj instanceof Map<?, ?> record)) throw new com.dam.platform.common.exception.BusinessException(400, "record 必须是 JSON 对象");
+        List<String> errors = new ArrayList<>();
+        try {
+            Object schemaObj = new com.fasterxml.jackson.databind.ObjectMapper().readValue(String.valueOf(rows.get(0).get("schema_json")), Object.class);
+            List<?> fields = schemaObj instanceof List<?> list ? list
+                    : schemaObj instanceof Map<?, ?> map && map.get("fields") instanceof List<?> list2 ? list2 : List.of();
+            for (Object f : fields) {
+                if (!(f instanceof Map<?, ?> field)) continue;
+                String name = String.valueOf(field.get("name"));
+                boolean required = Boolean.TRUE.equals(field.get("required")) || Boolean.FALSE.equals(field.get("nullable"));
+                Object value = record.get(name);
+                if (required && value == null) errors.add(name + " 不能为空");
+                if (value != null && field.get("type") != null) {
+                    String type = String.valueOf(field.get("type")).toLowerCase();
+                    if (type.contains("int") && !(value instanceof Number)) errors.add(name + " 应为整数");
+                    if (type.contains("bool") && !(value instanceof Boolean)) errors.add(name + " 应为布尔值");
+                }
+            }
+        } catch (Exception e) {
+            throw new com.dam.platform.common.exception.BusinessException(400, "契约 schema_json 不是合法 JSON");
+        }
+        return Result.success(Map.of("valid", errors.isEmpty(), "errors", errors));
+    }
+
     @GetMapping("/{id}/versions")
     public Result<List<Map<String, Object>>> versions(@PathVariable long id) {
         return Result.success(jdbc.queryForList("SELECT * FROM dam_dam.data_contract_version WHERE contract_id=? ORDER BY version DESC", id));
