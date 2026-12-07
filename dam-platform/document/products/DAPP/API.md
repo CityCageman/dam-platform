@@ -21,12 +21,13 @@ token: <JWT>
 - `/api/app-studio/**`
 - `/api/app-market/**`
 
-## 端点清单（31 个）
+## 端点清单（32 个）
 
 | 服务 | 方法 | 路径 |
 |---|---|---|
 | app-market | GET | `/api/app-market/bills` |
 | app-market | POST | `/api/app-market/bills/generate` |
+| app-market | GET | `/api/app-market/bills/reconciliation` |
 | app-market | POST | `/api/app-market/bills/{id}/invoice` |
 | app-market | POST | `/api/app-market/bills/{id}/pay` |
 | app-market | GET | `/api/app-market/invoices` |

@@ -56,6 +56,17 @@ public class MarketBillingController {
         return Result.success(Map.of("billId", id, "invoiceNo", invoiceNo));
     }
 
+    @GetMapping("/bills/reconciliation")
+    public Result<Map<String, Object>> reconciliation(@RequestParam(required = false) String period) {
+        String where = period == null || period.isBlank() ? "" : " WHERE period=?";
+        Object[] args = period == null || period.isBlank() ? new Object[0] : new Object[]{period};
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("byStatus", jdbc.queryForList("SELECT status, COUNT(*) AS count, COALESCE(SUM(amount),0) AS amount FROM dam_mkt.mkt_bill" + where + " GROUP BY status", args));
+        data.put("byPaymentMethod", jdbc.queryForList("SELECT COALESCE(payment_method,'UNPAID') AS method, COUNT(*) AS count, COALESCE(SUM(amount),0) AS amount FROM dam_mkt.mkt_bill" + where + " GROUP BY payment_method", args));
+        data.put("total", jdbc.queryForObject("SELECT COALESCE(SUM(amount),0) FROM dam_mkt.mkt_bill" + where, java.math.BigDecimal.class, args));
+        return Result.success(data);
+    }
+
     @PostMapping("/bills/{id}/pay")
     public Result<Void> pay(@PathVariable long id, @RequestBody(required = false) Map<String, Object> b) {
         String method = b == null || b.get("paymentMethod") == null ? "MANUAL" : String.valueOf(b.get("paymentMethod"));
