@@ -77,7 +77,9 @@ CREATE TABLE dam_dpm.ops_cost (
     resource_type character varying(64),
     amount numeric(18,2) DEFAULT 0,
     period character varying(32),
-    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    team character varying(128),
+    project character varying(128)
 );
 
 
