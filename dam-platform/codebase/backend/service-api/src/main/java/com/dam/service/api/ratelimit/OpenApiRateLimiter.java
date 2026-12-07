@@ -1,6 +1,8 @@
 package com.dam.service.api.ratelimit;
 
 import com.dam.platform.common.exception.BusinessException;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayDeque;
@@ -41,6 +43,12 @@ public class OpenApiRateLimiter {
      */
     private final Map<String, Deque<Long>> buckets = new ConcurrentHashMap<>();
 
+    private final ObjectProvider<JdbcTemplate> jdbcProvider;
+
+    public OpenApiRateLimiter(ObjectProvider<JdbcTemplate> jdbcProvider) {
+        this.jdbcProvider = jdbcProvider;
+    }
+
     /**
      * 检查并记录一次开放 API 调用
      * <p>
@@ -54,6 +62,16 @@ public class OpenApiRateLimiter {
     public void check(String subscriber, String apiCode) {
         String key = subscriber + ":" + apiCode;
         long now = System.currentTimeMillis();
+        JdbcTemplate jdbc = jdbcProvider.getIfAvailable();
+        if (jdbc != null) {
+            Integer count = jdbc.queryForObject("SELECT COUNT(*) FROM dam_dsp.data_api_rate_hit WHERE bucket_key=? AND hit_at > CURRENT_TIMESTAMP - INTERVAL '60 seconds'",
+                    Integer.class, key);
+            if (count != null && count >= MAX_REQUESTS_PER_WINDOW) {
+                throw new BusinessException(429, "调用过于频繁，请稍后重试");
+            }
+            jdbc.update("INSERT INTO dam_dsp.data_api_rate_hit(bucket_key) VALUES(?)", key);
+            return;
+        }
         Deque<Long> window = buckets.computeIfAbsent(key, ignored -> new ArrayDeque<>());
         synchronized (window) {
             evictExpired(window, now);
