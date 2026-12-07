@@ -304,7 +304,9 @@ CREATE TABLE dam_dan.report_catalog (
     created_by character varying(64) DEFAULT 'system'::character varying NOT NULL,
     updated_at timestamp without time zone DEFAULT now() NOT NULL,
     updated_by character varying(64) DEFAULT 'system'::character varying NOT NULL,
-    deleted_at timestamp without time zone
+    deleted_at timestamp without time zone,
+    drill_sql text,
+    department character varying(128)
 );
 
 

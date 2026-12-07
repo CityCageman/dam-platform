@@ -98,6 +98,22 @@ paths:
           application/json:
             schema:
               type: object
+  /api/catalog/dashboards/{id}/render:
+    get:
+      tags:
+      - analytics-report
+      summary: GET /api/catalog/dashboards/{id}/render
+      security:
+      - token: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '401':
+          description: 未登录/登录失效
   /api/catalog/internal/ai/metrics/sql:
     post:
       tags:
