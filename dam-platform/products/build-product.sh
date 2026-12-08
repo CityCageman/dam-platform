@@ -143,6 +143,7 @@ SA_TOKEN_JWT_SECRET_KEY=
 DAM_SECURITY_CRYPTO_SECRET=
 DAM_CREDENTIAL_SECRET=
 DAM_CORS_ORIGINS=https://dam.example.com
+DAM_AI_DB_URL=jdbc:postgresql://127.0.0.1:5432/dam_base
 ENV
 ROUTE_DIR="\${ROUTE_DIR:-/etc/dam-products/routes}"
 if [ -f "\$BASE/deploy/gateway-routes.yaml" ]; then

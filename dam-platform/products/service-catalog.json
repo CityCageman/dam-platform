@@ -94,5 +94,17 @@
   "platform-observability": {
     "port": 8110,
     "module": "platform-observability"
+  },
+  "ai-model-gateway": {
+    "port": 8089,
+    "module": "ai-model-gateway"
+  },
+  "ai-workbench": {
+    "port": 8090,
+    "module": "ai-workbench"
+  },
+  "ai-knowledge": {
+    "port": 8098,
+    "module": "ai-knowledge"
   }
 }

@@ -5,7 +5,10 @@ description: 认证/网关基础运行时，不作为独立产品交付
 services:
   - platform-gateway
   - platform-auth
-schemas: [dam_dpm]
+  - ai-model-gateway
+  - ai-workbench
+  - ai-knowledge
+schemas: [dam_dpm, dam_ai]
 routes: []
 frontend:
   remote: platform-shell
