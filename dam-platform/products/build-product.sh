@@ -91,6 +91,9 @@ PY
 done
 cp "$PRODUCT_DIR/product.yaml" "$RELEASE/"
 [ -f "$PRODUCT_DIR/db/migrate.sql" ] && cp "$PRODUCT_DIR/db/migrate.sql" "$RELEASE/db/"
+if [ -f "$PRODUCT_DIR/db/ai-schema.sql" ]; then
+  cp "$PRODUCT_DIR/db/ai-schema.sql" "$RELEASE/db/ai-schema.sql"
+fi
 if [ -f "$PRODUCT_DIR/db/bootstrap.sql" ]; then
   cp "$PRODUCT_DIR/db/bootstrap.sql" "$RELEASE/db/bootstrap.sql"
 elif [ -f "$ROOT/db/bootstrap_product_schema.sql" ]; then
