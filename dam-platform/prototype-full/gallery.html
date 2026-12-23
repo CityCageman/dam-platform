@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DAM 平台 · 全模块原型图</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#F5F7FB;color:#0F172A;font:13px/1.5 PingFang SC,Microsoft YaHei,sans-serif}
+header{padding:28px 32px 18px;background:#fff;border-bottom:1px solid #E6EAF2}
+h1{margin:0 0 6px;font-size:24px} p{margin:0;color:#64748B}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:24px 32px 48px;max-width:1900px;margin:0 auto}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E6EAF2;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:.18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.1)}
+.card img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;background:#EEF1F6}
+.cap{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid #EEF1F6;gap:6px}
+.cap b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cap span{font-size:9px;color:#94A3B8;font-family:Menlo,monospace;white-space:nowrap}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(3,1fr)}} @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:600px){.grid{grid-template-columns:1fr;padding:16px}}
+</style></head><body>
+<header><h1>DAM 平台 · 全模块原型图</h1><p>8 个产品模块 + 驾驶舱 + AI 能力，共 72 个页面。点击任意卡片进入对应可点击原型页面。</p></header>
+<div class="grid"><a class="card" href="index.html#/dashboard" target="_blank">
+      <img src="screens/01-dashboard.png" alt="总览"/>
+      <div class="cap"><b>总览</b><span>dashboard</span></div>
+    </a><a class="card" href="index.html#/catalog" target="_blank">
+      <img src="screens/02-catalog.png" alt="资产目录"/>
+      <div class="cap"><b>资产目录</b><span>catalog</span></div>
+    </a><a class="card" href="index.html#/metadata" target="_blank">
+      <img src="screens/03-metadata.png" alt="元数据管理"/>
+      <div class="cap"><b>元数据管理</b><span>metadata</span></div>
+    </a><a class="card" href="index.html#/data-map" target="_blank">
+      <img src="screens/04-data-map.png" alt="数据地图"/>
+      <div class="cap"><b>数据地图</b><span>data-map</span></div>
+    </a><a class="card" href="index.html#/asset360" target="_blank">
+      <img src="screens/05-asset360.png" alt="资产 360"/>
+      <div class="cap"><b>资产 360</b><span>asset360</span></div>
+    </a><a class="card" href="index.html#/mdm" target="_blank">
+      <img src="screens/06-mdm.png" alt="主数据管理"/>
+      <div class="cap"><b>主数据管理</b><span>mdm</span></div>
+    </a><a class="card" href="index.html#/storage" target="_blank">
+      <img src="screens/07-storage.png" alt="存储与计算"/>
+      <div class="cap"><b>存储与计算</b><span>storage</span></div>
+    </a><a class="card" href="index.html#/contract" target="_blank">
+      <img src="screens/08-contract.png" alt="数据契约"/>
+      <div class="cap"><b>数据契约</b><span>contract</span></div>
+    </a><a class="card" href="index.html#/domains" target="_blank">
+      <img src="screens/09-domains.png" alt="主题域"/>
+      <div class="cap"><b>主题域</b><span>domains</span></div>
+    </a><a class="card" href="index.html#/catalog-detail" target="_blank">
+      <img src="screens/10-catalog-detail.png" alt="资产详情"/>
+      <div class="cap"><b>资产详情</b><span>catalog-detail</span></div>
+    </a><a class="card" href="index.html#/data-sources" target="_blank">
+      <img src="screens/11-data-sources.png" alt="数据源"/>
+      <div class="cap"><b>数据源</b><span>data-sources</span></div>
+    </a><a class="card" href="index.html#/standard" target="_blank">
+      <img src="screens/12-standard.png" alt="数据标准"/>
+      <div class="cap"><b>数据标准</b><span>standard</span></div>
+    </a><a class="card" href="index.html#/quality" target="_blank">
+      <img src="screens/13-quality.png" alt="数据质量"/>
+      <div class="cap"><b>数据质量</b><span>quality</span></div>
+    </a><a class="card" href="index.html#/security" target="_blank">
+      <img src="screens/14-security.png" alt="安全管控"/>
+      <div class="cap"><b>安全管控</b><span>security</span></div>
+    </a><a class="card" href="index.html#/lifecycle" target="_blank">
+      <img src="screens/15-lifecycle.png" alt="数据生命周期"/>
+      <div class="cap"><b>数据生命周期</b><span>lifecycle</span></div>
+    </a><a class="card" href="index.html#/lineage" target="_blank">
+      <img src="screens/16-lineage.png" alt="数据血缘"/>
+      <div class="cap"><b>数据血缘</b><span>lineage</span></div>
+    </a><a class="card" href="index.html#/standard-categories" target="_blank">
+      <img src="screens/17-standard-categories.png" alt="标准分类"/>
+      <div class="cap"><b>标准分类</b><span>standard-categories</span></div>
+    </a><a class="card" href="index.html#/standard-naming" target="_blank">
+      <img src="screens/18-standard-naming.png" alt="命名规范"/>
+      <div class="cap"><b>命名规范</b><span>standard-naming</span></div>
+    </a><a class="card" href="index.html#/standard-versions" target="_blank">
+      <img src="screens/19-standard-versions.png" alt="标准版本"/>
+      <div class="cap"><b>标准版本</b><span>standard-versions</span></div>
+    </a><a class="card" href="index.html#/quality-closure" target="_blank">
+      <img src="screens/20-quality-closure.png" alt="质量问题闭环"/>
+      <div class="cap"><b>质量问题闭环</b><span>quality-closure</span></div>
+    </a><a class="card" href="index.html#/security-policies" target="_blank">
+      <img src="screens/21-security-policies.png" alt="安全策略"/>
+      <div class="cap"><b>安全策略</b><span>security-policies</span></div>
+    </a><a class="card" href="index.html#/portal" target="_blank">
+      <img src="screens/22-portal.png" alt="平台门户"/>
+      <div class="cap"><b>平台门户</b><span>portal</span></div>
+    </a><a class="card" href="index.html#/system" target="_blank">
+      <img src="screens/23-system.png" alt="系统管理"/>
+      <div class="cap"><b>系统管理</b><span>system</span></div>
+    </a><a class="card" href="index.html#/task-center" target="_blank">
+      <img src="screens/24-task-center.png" alt="任务中心"/>
+      <div class="cap"><b>任务中心</b><span>task-center</span></div>
+    </a><a class="card" href="index.html#/scheduler" target="_blank">
+      <img src="screens/25-scheduler.png" alt="调度中心"/>
+      <div class="cap"><b>调度中心</b><span>scheduler</span></div>
+    </a><a class="card" href="index.html#/ops" target="_blank">
+      <img src="screens/26-ops.png" alt="运维中心"/>
+      <div class="cap"><b>运维中心</b><span>ops</span></div>
+    </a><a class="card" href="index.html#/observability" target="_blank">
+      <img src="screens/27-observability.png" alt="可观测"/>
+      <div class="cap"><b>可观测</b><span>observability</span></div>
+    </a><a class="card" href="index.html#/tickets" target="_blank">
+      <img src="screens/28-tickets.png" alt="工单中心"/>
+      <div class="cap"><b>工单中心</b><span>tickets</span></div>
+    </a><a class="card" href="index.html#/settings" target="_blank">
+      <img src="screens/29-settings.png" alt="系统设置"/>
+      <div class="cap"><b>系统设置</b><span>settings</span></div>
+    </a><a class="card" href="index.html#/scheduler-operations" target="_blank">
+      <img src="screens/30-scheduler-operations.png" alt="调度运维"/>
+      <div class="cap"><b>调度运维</b><span>scheduler-operations</span></div>
+    </a><a class="card" href="index.html#/scheduler-resources" target="_blank">
+      <img src="screens/31-scheduler-resources.png" alt="调度资源组"/>
+      <div class="cap"><b>调度资源组</b><span>scheduler-resources</span></div>
+    </a><a class="card" href="index.html#/task-center-operations" target="_blank">
+      <img src="screens/32-task-center-operations.png" alt="任务运维"/>
+      <div class="cap"><b>任务运维</b><span>task-center-operations</span></div>
+    </a><a class="card" href="index.html#/system-config-governance" target="_blank">
+      <img src="screens/33-system-config-governance.png" alt="治理配置"/>
+      <div class="cap"><b>治理配置</b><span>system-config-governance</span></div>
+    </a><a class="card" href="index.html#/system-config-mgw" target="_blank">
+      <img src="screens/34-system-config-mgw.png" alt="模型网关配置"/>
+      <div class="cap"><b>模型网关配置</b><span>system-config-mgw</span></div>
+    </a><a class="card" href="index.html#/system-config-sys" target="_blank">
+      <img src="screens/35-system-config-sys.png" alt="系统参数"/>
+      <div class="cap"><b>系统参数</b><span>system-config-sys</span></div>
+    </a><a class="card" href="index.html#/profile" target="_blank">
+      <img src="screens/36-profile.png" alt="个人中心"/>
+      <div class="cap"><b>个人中心</b><span>profile</span></div>
+    </a><a class="card" href="index.html#/integration" target="_blank">
+      <img src="screens/37-integration.png" alt="数据集成"/>
+      <div class="cap"><b>数据集成</b><span>integration</span></div>
+    </a><a class="card" href="index.html#/integration-checkpoints" target="_blank">
+      <img src="screens/38-integration-checkpoints.png" alt="同步位点"/>
+      <div class="cap"><b>同步位点</b><span>integration-checkpoints</span></div>
+    </a><a class="card" href="index.html#/integration-streams" target="_blank">
+      <img src="screens/39-integration-streams.png" alt="消息与 CDC"/>
+      <div class="cap"><b>消息与 CDC</b><span>integration-streams</span></div>
+    </a><a class="card" href="index.html#/develop" target="_blank">
+      <img src="screens/40-develop.png" alt="数据开发"/>
+      <div class="cap"><b>数据开发</b><span>develop</span></div>
+    </a><a class="card" href="index.html#/models" target="_blank">
+      <img src="screens/41-models.png" alt="模型管理"/>
+      <div class="cap"><b>模型管理</b><span>models</span></div>
+    </a><a class="card" href="index.html#/develop-sql-editor" target="_blank">
+      <img src="screens/42-develop-sql-editor.png" alt="SQL 编辑器"/>
+      <div class="cap"><b>SQL 编辑器</b><span>develop-sql-editor</span></div>
+    </a><a class="card" href="index.html#/develop-governance" target="_blank">
+      <img src="screens/43-develop-governance.png" alt="开发治理"/>
+      <div class="cap"><b>开发治理</b><span>develop-governance</span></div>
+    </a><a class="card" href="index.html#/models-governance" target="_blank">
+      <img src="screens/44-models-governance.png" alt="模型治理"/>
+      <div class="cap"><b>模型治理</b><span>models-governance</span></div>
+    </a><a class="card" href="index.html#/service" target="_blank">
+      <img src="screens/45-service.png" alt="数据服务"/>
+      <div class="cap"><b>数据服务</b><span>service</span></div>
+    </a><a class="card" href="index.html#/data-service-governance" target="_blank">
+      <img src="screens/46-data-service-governance.png" alt="数据服务治理"/>
+      <div class="cap"><b>数据服务治理</b><span>data-service-governance</span></div>
+    </a><a class="card" href="index.html#/metrics" target="_blank">
+      <img src="screens/47-metrics.png" alt="指标中心"/>
+      <div class="cap"><b>指标中心</b><span>metrics</span></div>
+    </a><a class="card" href="index.html#/reports" target="_blank">
+      <img src="screens/48-reports.png" alt="报表分析"/>
+      <div class="cap"><b>报表分析</b><span>reports</span></div>
+    </a><a class="card" href="index.html#/dashboards" target="_blank">
+      <img src="screens/49-dashboards.png" alt="看板"/>
+      <div class="cap"><b>看板</b><span>dashboards</span></div>
+    </a><a class="card" href="index.html#/metrics-governance" target="_blank">
+      <img src="screens/50-metrics-governance.png" alt="指标治理"/>
+      <div class="cap"><b>指标治理</b><span>metrics-governance</span></div>
+    </a><a class="card" href="index.html#/metrics-semantics" target="_blank">
+      <img src="screens/51-metrics-semantics.png" alt="语义模型"/>
+      <div class="cap"><b>语义模型</b><span>metrics-semantics</span></div>
+    </a><a class="card" href="index.html#/reports-subscriptions" target="_blank">
+      <img src="screens/52-reports-subscriptions.png" alt="报表订阅"/>
+      <div class="cap"><b>报表订阅</b><span>reports-subscriptions</span></div>
+    </a><a class="card" href="index.html#/reports-self-service" target="_blank">
+      <img src="screens/53-reports-self-service.png" alt="自助分析"/>
+      <div class="cap"><b>自助分析</b><span>reports-self-service</span></div>
+    </a><a class="card" href="index.html#/reports-designer" target="_blank">
+      <img src="screens/54-reports-designer.png" alt="报表设计"/>
+      <div class="cap"><b>报表设计</b><span>reports-designer</span></div>
+    </a><a class="card" href="index.html#/app-studio" target="_blank">
+      <img src="screens/55-app-studio.png" alt="应用工坊"/>
+      <div class="cap"><b>应用工坊</b><span>app-studio</span></div>
+    </a><a class="card" href="index.html#/app-market" target="_blank">
+      <img src="screens/56-app-market.png" alt="数据市场"/>
+      <div class="cap"><b>数据市场</b><span>app-market</span></div>
+    </a><a class="card" href="index.html#/app-home" target="_blank">
+      <img src="screens/57-app-home.png" alt="应用首页"/>
+      <div class="cap"><b>应用首页</b><span>app-home</span></div>
+    </a><a class="card" href="index.html#/ai" target="_blank">
+      <img src="screens/58-ai.png" alt="AI 工作台"/>
+      <div class="cap"><b>AI 工作台</b><span>ai</span></div>
+    </a><a class="card" href="index.html#/prompts" target="_blank">
+      <img src="screens/59-prompts.png" alt="Prompt 模板"/>
+      <div class="cap"><b>Prompt 模板</b><span>prompts</span></div>
+    </a><a class="card" href="index.html#/knowledge" target="_blank">
+      <img src="screens/60-knowledge.png" alt="知识中心"/>
+      <div class="cap"><b>知识中心</b><span>knowledge</span></div>
+    </a><a class="card" href="index.html#/ai-eval" target="_blank">
+      <img src="screens/61-ai-eval.png" alt="AI 评测"/>
+      <div class="cap"><b>AI 评测</b><span>ai-eval</span></div>
+    </a><a class="card" href="index.html#/agent-tasks" target="_blank">
+      <img src="screens/62-agent-tasks.png" alt="AI 任务"/>
+      <div class="cap"><b>AI 任务</b><span>agent-tasks</span></div>
+    </a><a class="card" href="index.html#/agent-governance" target="_blank">
+      <img src="screens/63-agent-governance.png" alt="AI 治理"/>
+      <div class="cap"><b>AI 治理</b><span>agent-governance</span></div>
+    </a><a class="card" href="index.html#/cockpit-executive" target="_blank">
+      <img src="screens/64-cockpit-executive.png" alt="领导驾驶舱"/>
+      <div class="cap"><b>领导驾驶舱</b><span>cockpit-executive</span></div>
+    </a><a class="card" href="index.html#/cockpit-governance" target="_blank">
+      <img src="screens/65-cockpit-governance.png" alt="治理驾驶舱"/>
+      <div class="cap"><b>治理驾驶舱</b><span>cockpit-governance</span></div>
+    </a><a class="card" href="index.html#/cockpit-security" target="_blank">
+      <img src="screens/66-cockpit-security.png" alt="安全驾驶舱"/>
+      <div class="cap"><b>安全驾驶舱</b><span>cockpit-security</span></div>
+    </a><a class="card" href="index.html#/cockpit-ops" target="_blank">
+      <img src="screens/67-cockpit-ops.png" alt="运维驾驶舱"/>
+      <div class="cap"><b>运维驾驶舱</b><span>cockpit-ops</span></div>
+    </a><a class="card" href="index.html#/cockpit-business" target="_blank">
+      <img src="screens/68-cockpit-business.png" alt="业务驾驶舱"/>
+      <div class="cap"><b>业务驾驶舱</b><span>cockpit-business</span></div>
+    </a><a class="card" href="index.html#/cockpit-department" target="_blank">
+      <img src="screens/69-cockpit-department.png" alt="科室驾驶舱"/>
+      <div class="cap"><b>科室驾驶舱</b><span>cockpit-department</span></div>
+    </a><a class="card" href="index.html#/cockpit-developer" target="_blank">
+      <img src="screens/70-cockpit-developer.png" alt="开发驾驶舱"/>
+      <div class="cap"><b>开发驾驶舱</b><span>cockpit-developer</span></div>
+    </a><a class="card" href="index.html#/cockpit-super" target="_blank">
+      <img src="screens/71-cockpit-super.png" alt="超级管理员驾驶舱"/>
+      <div class="cap"><b>超级管理员驾驶舱</b><span>cockpit-super</span></div>
+    </a><a class="card" href="index.html#/design" target="_blank">
+      <img src="screens/72-design.png" alt="设计规范"/>
+      <div class="cap"><b>设计规范</b><span>design</span></div>
+    </a></div>
+</body></html>

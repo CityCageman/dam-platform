@@ -1,0 +1,434 @@
+[
+  {
+    "route": "dashboard",
+    "label": "总览",
+    "title": "总览",
+    "file": "01-dashboard.png"
+  },
+  {
+    "route": "catalog",
+    "label": "资产目录",
+    "title": "资产目录",
+    "file": "02-catalog.png"
+  },
+  {
+    "route": "metadata",
+    "label": "元数据管理",
+    "title": "元数据管理",
+    "file": "03-metadata.png"
+  },
+  {
+    "route": "data-map",
+    "label": "数据地图",
+    "title": "数据地图",
+    "file": "04-data-map.png"
+  },
+  {
+    "route": "asset360",
+    "label": "资产 360",
+    "title": "资产 360",
+    "file": "05-asset360.png"
+  },
+  {
+    "route": "mdm",
+    "label": "主数据管理",
+    "title": "主数据管理",
+    "file": "06-mdm.png"
+  },
+  {
+    "route": "storage",
+    "label": "存储与计算",
+    "title": "存储与计算",
+    "file": "07-storage.png"
+  },
+  {
+    "route": "contract",
+    "label": "数据契约",
+    "title": "数据契约",
+    "file": "08-contract.png"
+  },
+  {
+    "route": "domains",
+    "label": "主题域",
+    "title": "主题域",
+    "file": "09-domains.png"
+  },
+  {
+    "route": "catalog-detail",
+    "label": "资产详情",
+    "title": "资产详情",
+    "file": "10-catalog-detail.png"
+  },
+  {
+    "route": "data-sources",
+    "label": "数据源",
+    "title": "数据源",
+    "file": "11-data-sources.png"
+  },
+  {
+    "route": "standard",
+    "label": "数据标准",
+    "title": "数据标准",
+    "file": "12-standard.png"
+  },
+  {
+    "route": "quality",
+    "label": "数据质量",
+    "title": "数据质量",
+    "file": "13-quality.png"
+  },
+  {
+    "route": "security",
+    "label": "安全管控",
+    "title": "安全管控",
+    "file": "14-security.png"
+  },
+  {
+    "route": "lifecycle",
+    "label": "数据生命周期",
+    "title": "数据生命周期",
+    "file": "15-lifecycle.png"
+  },
+  {
+    "route": "lineage",
+    "label": "数据血缘",
+    "title": "数据血缘",
+    "file": "16-lineage.png"
+  },
+  {
+    "route": "standard-categories",
+    "label": "标准分类",
+    "title": "标准分类",
+    "file": "17-standard-categories.png"
+  },
+  {
+    "route": "standard-naming",
+    "label": "命名规范",
+    "title": "命名规范",
+    "file": "18-standard-naming.png"
+  },
+  {
+    "route": "standard-versions",
+    "label": "标准版本",
+    "title": "标准版本",
+    "file": "19-standard-versions.png"
+  },
+  {
+    "route": "quality-closure",
+    "label": "质量问题闭环",
+    "title": "质量问题闭环",
+    "file": "20-quality-closure.png"
+  },
+  {
+    "route": "security-policies",
+    "label": "安全策略",
+    "title": "安全策略",
+    "file": "21-security-policies.png"
+  },
+  {
+    "route": "portal",
+    "label": "平台门户",
+    "title": "平台门户",
+    "file": "22-portal.png"
+  },
+  {
+    "route": "system",
+    "label": "系统管理",
+    "title": "系统管理",
+    "file": "23-system.png"
+  },
+  {
+    "route": "task-center",
+    "label": "任务中心",
+    "title": "任务中心",
+    "file": "24-task-center.png"
+  },
+  {
+    "route": "scheduler",
+    "label": "调度中心",
+    "title": "调度中心",
+    "file": "25-scheduler.png"
+  },
+  {
+    "route": "ops",
+    "label": "运维中心",
+    "title": "运维中心",
+    "file": "26-ops.png"
+  },
+  {
+    "route": "observability",
+    "label": "可观测",
+    "title": "可观测",
+    "file": "27-observability.png"
+  },
+  {
+    "route": "tickets",
+    "label": "工单中心",
+    "title": "工单中心",
+    "file": "28-tickets.png"
+  },
+  {
+    "route": "settings",
+    "label": "系统设置",
+    "title": "系统设置",
+    "file": "29-settings.png"
+  },
+  {
+    "route": "scheduler-operations",
+    "label": "调度运维",
+    "title": "调度运维",
+    "file": "30-scheduler-operations.png"
+  },
+  {
+    "route": "scheduler-resources",
+    "label": "调度资源组",
+    "title": "调度资源组",
+    "file": "31-scheduler-resources.png"
+  },
+  {
+    "route": "task-center-operations",
+    "label": "任务运维",
+    "title": "任务运维",
+    "file": "32-task-center-operations.png"
+  },
+  {
+    "route": "system-config-governance",
+    "label": "治理配置",
+    "title": "治理配置",
+    "file": "33-system-config-governance.png"
+  },
+  {
+    "route": "system-config-mgw",
+    "label": "模型网关配置",
+    "title": "模型网关配置",
+    "file": "34-system-config-mgw.png"
+  },
+  {
+    "route": "system-config-sys",
+    "label": "系统参数",
+    "title": "系统参数",
+    "file": "35-system-config-sys.png"
+  },
+  {
+    "route": "profile",
+    "label": "个人中心",
+    "title": "个人中心",
+    "file": "36-profile.png"
+  },
+  {
+    "route": "integration",
+    "label": "数据集成",
+    "title": "数据集成",
+    "file": "37-integration.png"
+  },
+  {
+    "route": "integration-checkpoints",
+    "label": "同步位点",
+    "title": "同步位点",
+    "file": "38-integration-checkpoints.png"
+  },
+  {
+    "route": "integration-streams",
+    "label": "消息与 CDC",
+    "title": "消息与 CDC",
+    "file": "39-integration-streams.png"
+  },
+  {
+    "route": "develop",
+    "label": "数据开发",
+    "title": "数据开发",
+    "file": "40-develop.png"
+  },
+  {
+    "route": "models",
+    "label": "模型管理",
+    "title": "模型管理",
+    "file": "41-models.png"
+  },
+  {
+    "route": "develop-sql-editor",
+    "label": "SQL 编辑器",
+    "title": "SQL 编辑器",
+    "file": "42-develop-sql-editor.png"
+  },
+  {
+    "route": "develop-governance",
+    "label": "开发治理",
+    "title": "开发治理",
+    "file": "43-develop-governance.png"
+  },
+  {
+    "route": "models-governance",
+    "label": "模型治理",
+    "title": "模型治理",
+    "file": "44-models-governance.png"
+  },
+  {
+    "route": "service",
+    "label": "数据服务",
+    "title": "数据服务",
+    "file": "45-service.png"
+  },
+  {
+    "route": "data-service-governance",
+    "label": "数据服务治理",
+    "title": "数据服务治理",
+    "file": "46-data-service-governance.png"
+  },
+  {
+    "route": "metrics",
+    "label": "指标中心",
+    "title": "指标中心",
+    "file": "47-metrics.png"
+  },
+  {
+    "route": "reports",
+    "label": "报表分析",
+    "title": "报表分析",
+    "file": "48-reports.png"
+  },
+  {
+    "route": "dashboards",
+    "label": "看板",
+    "title": "看板",
+    "file": "49-dashboards.png"
+  },
+  {
+    "route": "metrics-governance",
+    "label": "指标治理",
+    "title": "指标治理",
+    "file": "50-metrics-governance.png"
+  },
+  {
+    "route": "metrics-semantics",
+    "label": "语义模型",
+    "title": "语义模型",
+    "file": "51-metrics-semantics.png"
+  },
+  {
+    "route": "reports-subscriptions",
+    "label": "报表订阅",
+    "title": "报表订阅",
+    "file": "52-reports-subscriptions.png"
+  },
+  {
+    "route": "reports-self-service",
+    "label": "自助分析",
+    "title": "自助分析",
+    "file": "53-reports-self-service.png"
+  },
+  {
+    "route": "reports-designer",
+    "label": "报表设计",
+    "title": "报表设计",
+    "file": "54-reports-designer.png"
+  },
+  {
+    "route": "app-studio",
+    "label": "应用工坊",
+    "title": "应用工坊",
+    "file": "55-app-studio.png"
+  },
+  {
+    "route": "app-market",
+    "label": "数据市场",
+    "title": "数据市场",
+    "file": "56-app-market.png"
+  },
+  {
+    "route": "app-home",
+    "label": "应用首页",
+    "title": "应用首页",
+    "file": "57-app-home.png"
+  },
+  {
+    "route": "ai",
+    "label": "AI 工作台",
+    "title": "AI 工作台",
+    "file": "58-ai.png"
+  },
+  {
+    "route": "prompts",
+    "label": "Prompt 模板",
+    "title": "Prompt 模板",
+    "file": "59-prompts.png"
+  },
+  {
+    "route": "knowledge",
+    "label": "知识中心",
+    "title": "知识中心",
+    "file": "60-knowledge.png"
+  },
+  {
+    "route": "ai-eval",
+    "label": "AI 评测",
+    "title": "AI 评测",
+    "file": "61-ai-eval.png"
+  },
+  {
+    "route": "agent-tasks",
+    "label": "AI 任务",
+    "title": "AI 任务",
+    "file": "62-agent-tasks.png"
+  },
+  {
+    "route": "agent-governance",
+    "label": "AI 治理",
+    "title": "AI 治理",
+    "file": "63-agent-governance.png"
+  },
+  {
+    "route": "cockpit-executive",
+    "label": "领导驾驶舱",
+    "title": "领导驾驶舱",
+    "file": "64-cockpit-executive.png"
+  },
+  {
+    "route": "cockpit-governance",
+    "label": "治理驾驶舱",
+    "title": "治理驾驶舱",
+    "file": "65-cockpit-governance.png"
+  },
+  {
+    "route": "cockpit-security",
+    "label": "安全驾驶舱",
+    "title": "安全驾驶舱",
+    "file": "66-cockpit-security.png"
+  },
+  {
+    "route": "cockpit-ops",
+    "label": "运维驾驶舱",
+    "title": "运维驾驶舱",
+    "file": "67-cockpit-ops.png"
+  },
+  {
+    "route": "cockpit-business",
+    "label": "业务驾驶舱",
+    "title": "业务驾驶舱",
+    "file": "68-cockpit-business.png"
+  },
+  {
+    "route": "cockpit-department",
+    "label": "科室驾驶舱",
+    "title": "科室驾驶舱",
+    "file": "69-cockpit-department.png"
+  },
+  {
+    "route": "cockpit-developer",
+    "label": "开发驾驶舱",
+    "title": "开发驾驶舱",
+    "file": "70-cockpit-developer.png"
+  },
+  {
+    "route": "cockpit-super",
+    "label": "超级管理员驾驶舱",
+    "title": "超级管理员驾驶舱",
+    "file": "71-cockpit-super.png"
+  },
+  {
+    "route": "design",
+    "label": "设计规范",
+    "title": "设计规范",
+    "file": "72-design.png"
+  }
+]
